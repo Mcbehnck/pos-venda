@@ -1,0 +1,11 @@
+// Publicação na Cloudflare (Workers com arquivos estáticos).
+// O site é só a pasta dist gerada por "npm run build"; qualquer endereço sem arquivo abre o index.html,
+// para que /obras, /agenda etc. funcionem ao recarregar a página.
+{
+  "name": "esquadro",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
