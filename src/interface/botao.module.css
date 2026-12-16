@@ -1,0 +1,98 @@
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 48px;
+  padding: 0 var(--esp-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio-2);
+  font: var(--tipo-corpo-forte);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter var(--mov-rapido) var(--curva), background-color var(--mov-rapido) var(--curva);
+}
+.compacto {
+  min-height: var(--toque-min);
+  padding: 0 var(--esp-3);
+}
+.largo {
+  width: 100%;
+}
+.principal {
+  background: var(--marca-acao);
+  color: var(--marca-acao-texto);
+}
+.secundario {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda-campo);
+  color: var(--cor-texto);
+}
+.fantasma {
+  background: transparent;
+  color: var(--cor-texto);
+}
+.perigo {
+  background: var(--cor-perigo);
+  color: var(--cor-superficie);
+}
+.botao:active:not([aria-disabled]),
+.icone:active:not([aria-disabled]) {
+  filter: brightness(0.92);
+}
+.fantasma:hover:not([aria-disabled]),
+.secundario:hover:not([aria-disabled]) {
+  background: var(--cor-superficie-2);
+}
+.botao[aria-disabled]:not([aria-busy]),
+.icone[aria-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.botao[aria-busy] {
+  cursor: progress;
+}
+.oculto {
+  visibility: hidden;
+}
+.salvando {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 28px;
+}
+.girando {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -52px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--raio-2);
+}
+.icone.secundario {
+  border-color: var(--cor-borda-campo);
+}

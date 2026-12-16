@@ -1,0 +1,32 @@
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+.lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-3);
+}
+.curto {
+  max-width: 220px;
+}
+.erroGeral {
+  padding: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo-texto);
+}
+.acoes {
+  display: flex;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+.acoes > * {
+  flex: 1;
+}
+@media (min-width: 900px) {
+  .acoes > * {
+    flex: none;
+  }
+}

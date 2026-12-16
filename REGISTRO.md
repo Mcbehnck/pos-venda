@@ -2,9 +2,42 @@
 
 ## Status
 
-Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (casca no modo de demonstração).
+Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para aprovação no Pull Request da branch claude/etapa-3-casca.
 
 ## Histórico (mais recente no topo)
+
+- 2026-12-16 — Últimos ajustes do dono: selo de status volta a ter o filete colorido e o fundo; Hoje mostra o nome
+  completo da visita e o montador em selo (sem bairro), inclusive nas atrasadas; lista de Obras começa mais larga
+  (520 px) e a margem entre lista e obra se arrasta; Agenda mais limpa (sem linhas verticais, ocupação fina só onde há
+  visitas; no celular, uma linha por montador com ocupação e horários, e a linha do tempo do dia mantida, com nome completo
+  da visita e montador). Sem funções novas.
+- 2026-12-16 — Tela Fotos redesenhada para ocupar a tela (frontend-design): no computador, grade de blocos com capa 4:3
+  da obra (mínimo 220 px por coluna), busca ao lado do título, grupos "Com visita hoje" e "Outras obras"; no celular,
+  lista com capa de 56 px. Sem funções novas.
+- 2026-12-16 — Visual aprovado pelo dono depois do antes e depois: montador em selo no canto inferior direito da linha
+  da obra; topo da obra com um selo por montador (nome inteiro) e os ambientes dele ao lado; resumo por status recolhido
+  numa barra fina que abre ao tocar; linhas de Obras sem a régua compacta; selo de status só com ícone e nome. Filtro por
+  montador continua só dentro de Filtros (o atalho de fichas foi testado e descartado).
+- 2026-12-16 — Obras: lista ao lado da obra só a partir de 1440 px (abaixo disso a obra abre em página própria), lista
+  com 400 px e fotos da obra com no mínimo 128 px; barras de rolagem finas em todo o app. Sugestões para destacar os
+  montadores e deixar o visual menos carregado enviadas ao dono (ver Perguntas em aberto).
+- 2026-12-16 — Terceira rodada de ajustes do dono: no computador, as janelas de formulário (Enviar fotos, Visita feita,
+  Agendar, Filtros etc.) abrem no meio da tela, com 600 px; na Agenda, a Equipe da loja fica num bloco separado, com as mesmas colunas dos montadores (refeito com frontend-design depois da primeira versão, reprovada); Ajustes
+  no computador com menu à esquerda e a parte escolhida ocupando a tela (skill frontend-design).
+- 2026-12-16 — Segunda rodada de ajustes do dono: Obras no computador não rola mais além do fim; nos Filtros, as opções de
+  escolha única mostram um visto à direita no lugar do círculo; item ativo do menu lateral só com fundo escuro, sem faixa
+  azul; Hoje reorganizado numa grade de 4 colunas alinhada aos números do dia (skill frontend-design); fonte Esquadro Sans
+  (Atkinson Hyperlegible Next com o zero sem traço, licença OFL, ver src/estilos/fontes/LEIAME.md).
+- 2026-12-16 — Ajustes pedidos pelo dono depois de testar a etapa 3: nome do dia por extenso ("Terça, 15/12"); Hoje ocupa
+  telas largas, com as fotos em toda a largura embaixo; na obra, abas (Fotos, Visitas, Pendências, Ambientes, Dados) também
+  no computador, no lugar do índice lateral; chave inglesa como símbolo de montador e ao lado do nome dele; ao marcar a
+  entrega técnica como feita, a revisão programada já vem preenchida 5 meses depois. Os 4 alertas moderados e 1 alto do
+  `npm audit` são do vite-plugin-pwa (workbox-build), usado só para montar o app; revisar na etapa 4.
+- 2026-12-16 — Etapa 3 entregue: todas as telas da especificação funcionando com dados no aparelho (Dexie), fila de fotos com
+  compressão em Web Worker, .zip no aparelho, PWA instalável que abre sem conexão. Revisões em docs/revisao-etapa-3.md:
+  67 testes, 10 fluxos de ponta a ponta, WCAG 2.1 AA sem falhas pendentes (4 cores de loja, 2 temas), Lighthouse celular
+  95–100, JS inicial 150 KB gzip. Skills usadas: frontend-design, design:design-system (auditoria), design:ux-copy,
+  dataviz (números do dia, resumo por status, ocupação), design:accessibility-review, design:design-critique.
 
 - 2026-12-16 — Dono aprovou a etapa 2. Especificação escrita com design:design-handoff em docs/especificacao-interface.md.
 - 2026-12-16 — Etapa 2 entregue para aprovação: docs/design-system.md, docs/proposta-interface.md, docs/revisao-etapa-2.md e o
@@ -27,7 +60,7 @@ Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (
 - Um endereço de site para todas as lojas; marca da loja aparece depois do login.
 - Montador fica só no ambiente (a obra não tem montador próprio). Uma visita de montagem por montador cobre os ambientes dele naquela obra.
 - "Entrega" = entrega técnica (etapa 5): antes dela, problema é pendência; depois, assistência. Os 5 meses contam de quando ela foi feita.
-- Revisão programada = etapa 6, visita criada sozinha 5 meses após a entrega técnica feita, sem montador, hora inicial 08:00 ajustável.
+- Revisão programada = etapa 6, sem montador. Ao marcar a entrega técnica como feita, "Agendar a próxima visita" já vem com a revisão 5 meses depois da data da entrega técnica, às 08:00, e a pessoa pode ajustar (pedido do dono em 15/12; antes era criada sozinha).
 - Três categorias de problema: pendência do cliente (antes da montagem, tipos atuais do cliente), pendência de montagem (até a entrega técnica)
   e assistência (depois). Pendência de montagem e assistência usam os 5 tipos de montagem.
   Status Assistência = assistência aberta; Obra com pendência = qualquer pendência aberta (cliente ou montagem).
@@ -38,10 +71,17 @@ Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (
 - Nova obra no celular em 5 passos, um por tela.
 - A obra abre na aba Fotos (abaixo do cabeçalho com as informações da obra).
 - Proposta de interface da etapa 2 aprovada.
+- Branch da etapa 3: claude/etapa-3-casca.
 
 ## Perguntas em aberto
 
-(nenhuma)
+Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
+
+1. Tipo sugerido depois da entrega técnica é revisão; depois da revisão, revisão.
+2. Números do dia: "Fotos hoje" conta as fotos enviadas hoje.
+3. Nova pendência fora de uma visita, antes da entrega técnica, oferece os tipos do cliente e os de montagem; depois, só os de montagem (assistência).
+4. Nova obra exige só o nome do cliente e pelo menos 1 ambiente; endereço e datas são opcionais.
+5. Senha: o app não impõe regra própria de tamanho; vale a regra do Supabase (etapa 4).
 
 ## Sugestões fora do escopo
 
@@ -49,4 +89,7 @@ Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (
 
 ## Próximos passos
 
-1. Etapa 3: casca no modo de demonstração, seguindo docs/design-system.md e docs/especificacao-interface.md.
+1. Dono testa a casca e aprova o Pull Request da etapa 3.
+2. Depois da aprovação: roteiro de teste de usabilidade com a equipe de uma loja (design:user-research).
+3. Etapa 4: Supabase, com o passo a passo para o dono.
+4. Melhoria anotada: botão Voltar do Android fechar a janela aberta em vez de sair da tela.

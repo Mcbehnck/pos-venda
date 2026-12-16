@@ -1,0 +1,31 @@
+.area:empty {
+  display: none;
+}
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque-min);
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto);
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  text-decoration: none;
+}
+.barra[data-falhou] {
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo-texto);
+}
+.lateral .barra {
+  border-radius: var(--raio-2);
+  padding: var(--esp-2) var(--esp-3);
+}
+.ok {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}

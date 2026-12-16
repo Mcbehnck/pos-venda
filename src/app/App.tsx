@@ -1,0 +1,80 @@
+import { lazy, Suspense, type ReactNode } from 'react';
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router';
+import { ProvedorSessao, useSessao } from './sessao';
+import { ProvedorAvisos } from './avisos';
+import { Moldura } from '../telas/Moldura';
+import { Carregando } from '../telas/Carregando';
+
+const Entrar = lazy(() => import('../telas/acesso/Entrar'));
+const NovaSenha = lazy(() => import('../telas/acesso/NovaSenha'));
+const SeuNome = lazy(() => import('../telas/acesso/SeuNome'));
+const Hoje = lazy(() => import('../telas/hoje/Hoje'));
+const Obras = lazy(() => import('../telas/obras/Obras'));
+const NovaObra = lazy(() => import('../telas/novaObra/NovaObra'));
+const Agenda = lazy(() => import('../telas/agenda/Agenda'));
+const Fotos = lazy(() => import('../telas/fotos/Fotos'));
+const Fila = lazy(() => import('../telas/fotos/Fila'));
+const AjustesMoldura = lazy(() => import('../telas/ajustes/AjustesMoldura'));
+const Ajustes = lazy(() => import('../telas/ajustes/Ajustes'));
+const Clientes = lazy(() => import('../telas/ajustes/Clientes'));
+const Montadores = lazy(() => import('../telas/ajustes/Montadores'));
+const Conta = lazy(() => import('../telas/ajustes/Conta'));
+const Sobre = lazy(() => import('../telas/ajustes/Sobre'));
+
+export const PEDIU_NOME_ADIADO = 'esquadro-nome-adiado';
+
+function Protegida({ children }: { children: ReactNode }) {
+  const { sessao, carregando } = useSessao();
+  const local = useLocation();
+  if (carregando) return <Carregando />;
+  if (!sessao) return <Navigate to="/entrar" replace state={{ de: local.pathname }} />;
+  if (!sessao.usuario.nome && !sessionStorage.getItem(PEDIU_NOME_ADIADO)) return <Navigate to="/seu-nome" replace />;
+  return <>{children}</>;
+}
+
+const s = (el: ReactNode) => <Suspense fallback={<Carregando />}>{el}</Suspense>;
+
+const rotas = createBrowserRouter([
+  { path: '/entrar', element: s(<Entrar />) },
+  { path: '/nova-senha', element: s(<NovaSenha />) },
+  { path: '/seu-nome', element: s(<SeuNome />) },
+  {
+    path: '/',
+    element: (
+      <Protegida>
+        <Moldura />
+      </Protegida>
+    ),
+    children: [
+      { index: true, element: s(<Hoje />) },
+      { path: 'obras', element: s(<Obras />) },
+      { path: 'obras/nova', element: s(<NovaObra />) },
+      { path: 'obras/:id', element: s(<Obras />) },
+      { path: 'agenda', element: s(<Agenda />) },
+      { path: 'fotos', element: s(<Fotos />) },
+      { path: 'fila', element: s(<Fila />) },
+      {
+        path: 'ajustes',
+        element: s(<AjustesMoldura />),
+        children: [
+          { index: true, element: s(<Ajustes />) },
+          { path: 'clientes', element: s(<Clientes />) },
+          { path: 'montadores', element: s(<Montadores />) },
+          { path: 'conta', element: s(<Conta />) },
+          { path: 'sobre', element: s(<Sobre />) },
+        ],
+      },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+]);
+
+export function App() {
+  return (
+    <ProvedorSessao>
+      <ProvedorAvisos>
+        <RouterProvider router={rotas} />
+      </ProvedorAvisos>
+    </ProvedorSessao>
+  );
+}

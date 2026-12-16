@@ -1,0 +1,79 @@
+.area {
+  position: fixed;
+  left: var(--esp-4);
+  right: var(--esp-4);
+  bottom: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom) + var(--esp-3));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  pointer-events: none;
+}
+:global(.sem-barra) .area {
+  bottom: calc(env(safe-area-inset-bottom) + var(--esp-4));
+}
+@media (min-width: 900px) {
+  .area,
+  :global(.sem-barra) .area {
+    left: auto;
+    right: var(--esp-5);
+    bottom: var(--esp-5);
+    width: 400px;
+  }
+}
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+.lista:empty {
+  display: none;
+}
+.aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 52px;
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-2);
+  background: var(--cor-texto);
+  color: var(--cor-superficie);
+  box-shadow: var(--sombra-1);
+  font: var(--tipo-apoio);
+  animation: entrar var(--mov-rapido) var(--curva);
+}
+.icone {
+  flex: none;
+}
+.aviso[data-tipo='erro'] .icone {
+  color: var(--cor-perigo-fundo);
+}
+.texto {
+  flex: 1;
+  padding: var(--esp-1) 0;
+}
+.acao {
+  flex: none;
+  min-height: var(--toque-min);
+  padding: 0 var(--esp-3);
+  border: 0;
+  border-radius: var(--raio-2);
+  background: transparent;
+  color: inherit;
+  font: var(--tipo-corpo-forte);
+  text-decoration: underline;
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes entrar {
+    from {
+      opacity: 0;
+    }
+  }
+}

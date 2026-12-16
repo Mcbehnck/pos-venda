@@ -1,0 +1,154 @@
+.marcas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  position: relative;
+}
+/* a régua: linha de base com marcações */
+.marcas::before {
+  content: '';
+  position: absolute;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  top: 21px;
+  height: 2px;
+  background: var(--cor-linha);
+}
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-1);
+}
+.marca {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--tipo-detalhe);
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-texto-2);
+}
+.marca:disabled {
+  cursor: default;
+}
+.marca::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border: 1px dashed var(--cor-borda-campo);
+  background: var(--cor-superficie);
+  transition: background-color var(--mov-medio) var(--curva);
+}
+.item[data-estado='feita'] .marca {
+  color: var(--cor-superficie);
+}
+.item[data-estado='feita'] .marca::before {
+  border: 0;
+  background: var(--cor-texto);
+  animation: encher var(--mov-medio) var(--curva);
+}
+.item[data-estado='agendada'] .marca,
+.item[data-estado='hoje'] .marca {
+  color: var(--cor-texto);
+}
+.item[data-estado='agendada'] .marca::before,
+.item[data-estado='hoje'] .marca::before {
+  border: 2px solid var(--cor-texto);
+}
+.item[data-estado='hoje'] .marca::before {
+  border-color: var(--marca-texto);
+  box-shadow: 0 0 0 2px var(--cor-superficie), 0 0 0 4px var(--marca-texto);
+}
+.item[data-estado='atrasada'] .marca {
+  color: var(--cor-perigo);
+}
+.item[data-estado='atrasada'] .marca::before {
+  border: 2px solid var(--cor-perigo);
+}
+.item[data-atual] .marca {
+  font-weight: 700;
+}
+.nome {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font: var(--tipo-apoio);
+}
+.nomeEtapa {
+  font-weight: 600;
+}
+.quando {
+  color: var(--cor-texto-2);
+  font: var(--tipo-apoio-menor);
+}
+.item[data-estado='atrasada'] .quando {
+  color: var(--cor-perigo-texto);
+}
+.linhaAtual {
+  margin-top: var(--esp-1);
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+  text-align: center;
+}
+.linhaAtual [data-estado='atrasada'] {
+  color: var(--cor-perigo-texto);
+  font-weight: 600;
+}
+.forte {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .completa .nome {
+    display: flex;
+  }
+  .completa .linhaAtual {
+    display: none;
+  }
+}
+@keyframes encher {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item[data-estado='feita'] .marca::before {
+    animation: none;
+  }
+}
+
+.compacta {
+  display: inline-flex;
+  gap: 2px;
+}
+.traco {
+  width: 12px;
+  height: 4px;
+  background: var(--cor-superficie-2);
+  box-shadow: inset 0 0 0 1px var(--cor-linha);
+}
+.traco[data-estado='feita'] {
+  background: var(--cor-texto);
+  box-shadow: none;
+}
+.traco[data-estado='agendada'],
+.traco[data-estado='hoje'] {
+  background: var(--cor-texto-2);
+  box-shadow: none;
+}
+.traco[data-estado='atrasada'] {
+  background: var(--cor-perigo);
+  box-shadow: none;
+}

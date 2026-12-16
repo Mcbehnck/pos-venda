@@ -1,0 +1,75 @@
+.envio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+.rotulo {
+  font: var(--tipo-corpo-forte);
+  margin-bottom: var(--esp-2);
+}
+.novo {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+}
+.novo > :first-child {
+  flex: 1;
+}
+.novo button {
+  min-height: 52px;
+}
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-2);
+}
+.botoes button {
+  min-height: 56px;
+}
+.soltar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+  border: 2px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-2);
+  color: var(--cor-texto-2);
+}
+.soltar[data-arrastando] {
+  border-color: var(--marca-texto);
+  background: var(--cor-superficie-2);
+}
+.erro {
+  display: flex;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo-texto);
+}
+.nota {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-1);
+}
+.miniatura {
+  position: relative;
+}
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--raio-1);
+}
+.tirar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--cor-superficie);
+}

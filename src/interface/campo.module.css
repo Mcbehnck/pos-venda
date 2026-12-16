@@ -1,0 +1,101 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  min-width: 0;
+}
+.rotulo {
+  font: var(--tipo-corpo-forte);
+  color: var(--cor-texto);
+}
+.envoltorio {
+  position: relative;
+}
+.entrada {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--esp-3);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: var(--tipo-corpo);
+}
+textarea.entrada {
+  min-height: 96px;
+  resize: vertical;
+}
+.entrada:focus {
+  outline: none;
+  border-color: var(--cor-texto);
+  box-shadow: inset 0 0 0 1px var(--cor-texto);
+}
+.entrada:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+.entrada[aria-invalid='true'] {
+  border-color: var(--cor-perigo);
+  box-shadow: inset 0 0 0 1px var(--cor-perigo);
+}
+.entrada::placeholder {
+  color: var(--cor-texto-2);
+}
+.comIcone {
+  padding-left: 44px;
+}
+.comBotao {
+  padding-right: 96px;
+}
+.iconeCampo {
+  position: absolute;
+  left: var(--esp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cor-texto-2);
+  pointer-events: none;
+}
+.mostrar {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  bottom: 4px;
+  min-width: 84px;
+  border: 0;
+  border-radius: var(--raio-1);
+  background: transparent;
+  font: var(--tipo-corpo-forte);
+  color: var(--marca-texto);
+}
+.mostrar:hover {
+  background: var(--cor-superficie-2);
+}
+.botaoCampo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  text-align: left;
+}
+.botaoCampo[aria-disabled] {
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto-2);
+  cursor: not-allowed;
+}
+.marcador {
+  color: var(--cor-texto-2);
+}
+.dica {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.erro {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font: var(--tipo-apoio);
+  color: var(--cor-perigo-texto);
+}
+:global([data-tema='escuro']) .erro {
+  color: var(--cor-perigo-texto);
+}

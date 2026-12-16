@@ -1,0 +1,12 @@
+.faixa {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  height: 4px;
+  min-width: 100px;
+  border-radius: 2px;
+  background: var(--cor-superficie-2);
+  overflow: hidden;
+}
+.casa[data-ocupada] {
+  background: var(--cor-texto-2);
+}

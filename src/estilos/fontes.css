@@ -1,0 +1,22 @@
+/* Esquadro Sans: Atkinson Hyperlegible Next com o zero sem traço (ver fontes/LEIAME.md) */
+@font-face {
+  font-family: 'Esquadro Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fontes/esquadro-sans-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Esquadro Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./fontes/esquadro-sans-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Esquadro Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./fontes/esquadro-sans-700.woff2) format('woff2');
+}

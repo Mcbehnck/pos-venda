@@ -1,0 +1,191 @@
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+}
+.veu {
+  position: absolute;
+  inset: 0;
+  background: var(--cor-veu);
+  animation: aparecer var(--mov-medio) var(--curva);
+}
+.caixa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  outline: none;
+}
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  padding: calc(var(--esp-2) + env(safe-area-inset-top)) var(--esp-2) var(--esp-2) var(--esp-4);
+  border-bottom: 1px solid var(--cor-linha);
+  flex: none;
+}
+.titulos {
+  flex: 1;
+  min-width: 0;
+  padding: var(--esp-2) 0;
+}
+.sobretitulo {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.titulo {
+  font: var(--tipo-titulo-3);
+  outline: none;
+}
+.corpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--esp-4);
+}
+.rodape {
+  flex: none;
+  display: flex;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4) calc(var(--esp-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cor-linha);
+  background: var(--cor-superficie);
+}
+.rodape > * {
+  flex: 1;
+}
+
+/* celular: painel, folha e tela ocupam a tela inteira */
+.fundo[data-formato='painel'] .caixa,
+.fundo[data-formato='folha'] .caixa,
+.fundo[data-formato='tela'] .caixa,
+.fundo[data-formato='central'] .caixa {
+  width: 100%;
+  height: 100%;
+  animation: subir var(--mov-medio) var(--curva);
+}
+.fundo[data-formato='painel'] .caixa {
+  animation-name: deslizar;
+}
+.fundo[data-formato='alerta'] {
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-4);
+}
+.fundo[data-formato='alerta'] .caixa {
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--raio-3);
+  box-shadow: var(--sombra-1);
+  animation: escalar var(--mov-rapido) var(--curva);
+}
+.fundo[data-formato='alerta'] .cabecalho {
+  border-bottom: 0;
+  padding-top: var(--esp-3);
+}
+.fundo[data-formato='alerta'] .corpo {
+  padding-top: 0;
+}
+.fundo[data-formato='alerta'] .rodape {
+  border-top: 0;
+  border-radius: 0 0 var(--raio-3) var(--raio-3);
+  flex-wrap: wrap-reverse;
+}
+.fundo[data-formato='tela'] .caixa {
+  background: var(--visor-fundo);
+}
+
+@media (min-width: 900px) {
+  /* painel: janela no meio da tela, mais larga que a folha, para formulários */
+  .fundo[data-formato='painel'] {
+    align-items: center;
+    justify-content: center;
+    padding: var(--esp-6) var(--esp-4);
+  }
+  .fundo[data-formato='painel'] .caixa {
+    width: var(--largura-painel);
+    max-width: 100%;
+    height: auto;
+    max-height: min(880px, 100%);
+    border-radius: var(--raio-3);
+    box-shadow: var(--sombra-1);
+    animation: escalar var(--mov-rapido) var(--curva);
+  }
+  .fundo[data-formato='painel'] .cabecalho {
+    border-radius: var(--raio-3) var(--raio-3) 0 0;
+  }
+  .fundo[data-formato='painel'] .rodape {
+    border-radius: 0 0 var(--raio-3) var(--raio-3);
+  }
+  .fundo[data-formato='folha'],
+  .fundo[data-formato='central'] {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh var(--esp-4) var(--esp-4);
+  }
+  .fundo[data-formato='folha'] .caixa,
+  .fundo[data-formato='central'] .caixa {
+    width: 480px;
+    height: auto;
+    max-height: 80vh;
+    border-radius: var(--raio-3);
+    box-shadow: var(--sombra-1);
+    animation: escalar var(--mov-rapido) var(--curva);
+  }
+  .fundo[data-formato='central'] .caixa {
+    width: 640px;
+  }
+  .cabecalho {
+    padding-top: var(--esp-2);
+  }
+  .rodape {
+    padding-bottom: var(--esp-3);
+  }
+  .fundo[data-formato='folha'] .rodape,
+  .fundo[data-formato='central'] .rodape {
+    border-radius: 0 0 var(--raio-3) var(--raio-3);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes deslizar {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes escalar {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes deslizar {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes escalar {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.montador {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.icone {
+  flex: none;
+  align-self: center;
+}
+/* selo: o montador em destaque (lista de Obras e topo da obra) */
+.selo {
+  padding: 1px var(--esp-2) 1px 6px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-pilula);
+  color: var(--cor-texto);
+  font: var(--tipo-detalhe);
+}

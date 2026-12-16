@@ -1,0 +1,112 @@
+.indicador {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font: var(--tipo-titulo-3);
+  margin-bottom: var(--esp-3);
+}
+.barraPassos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  margin-bottom: var(--esp-4);
+}
+.barraPassos span {
+  height: 4px;
+  background: var(--cor-superficie-2);
+}
+.barraPassos span[data-feito] {
+  background: var(--cor-texto);
+}
+.rodape {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-linha);
+}
+.rodape > * {
+  flex: 1;
+}
+.espacoRodape {
+  height: 72px;
+}
+.secao + .secao {
+  margin-top: var(--esp-6);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--cor-linha);
+}
+.computador {
+  max-width: 720px;
+  padding-bottom: var(--esp-6);
+}
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--cor-texto);
+  font: var(--tipo-detalhe);
+}
+.criar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  margin-top: var(--esp-6);
+}
+.escolhido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-texto);
+}
+.escolhidoNome {
+  font: var(--tipo-corpo-forte);
+}
+.detalhe {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.nota {
+  color: var(--cor-texto-2);
+  margin-bottom: var(--esp-3);
+}
+.subtitulo {
+  font: var(--tipo-corpo-forte);
+  margin-top: var(--esp-2);
+}
+.resultados {
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+}
+.resultados li + li {
+  border-top: 1px solid var(--cor-linha);
+}
+.resultado {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--esp-2) var(--esp-4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.resultado:hover {
+  background: var(--cor-superficie-2);
+}

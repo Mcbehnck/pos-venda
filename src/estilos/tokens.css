@@ -1,0 +1,128 @@
+/* Tokens do design system (docs/design-system.md). Nada de valor fixo fora daqui. */
+:root {
+  --fonte: 'Esquadro Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --tipo-titulo-1: 700 28px/34px var(--fonte);
+  --tipo-titulo-2: 700 22px/28px var(--fonte);
+  --tipo-titulo-3: 600 18px/24px var(--fonte);
+  --tipo-corpo: 400 16px/24px var(--fonte);
+  --tipo-corpo-forte: 600 16px/24px var(--fonte);
+  --tipo-apoio: 400 14px/20px var(--fonte);
+  --tipo-detalhe: 600 13px/18px var(--fonte);
+  --tipo-numero: 700 32px/36px var(--fonte);
+  --tipo-rotulo-nav: 400 12px/16px var(--fonte);
+  --tipo-mini: 600 12px/16px var(--fonte);
+  --tipo-apoio-menor: 400 13px/18px var(--fonte);
+
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --toque-min: 44px;
+
+  --raio-1: 4px;
+  --raio-2: 8px;
+  --raio-3: 14px;
+  --raio-pilula: 999px;
+
+  --mov-rapido: 120ms;
+  --mov-medio: 220ms;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --altura-topo: 56px;
+  --altura-barra-inferior: 64px;
+  --largura-lateral: 248px;
+  --largura-lista: 520px;
+  --largura-painel: 600px;
+
+  /* visualizador de fotos: sempre escuro, nos dois temas */
+  --visor-fundo: #000000;
+  --visor-texto: #ffffff;
+  --visor-texto-2: #c4c9cf;
+  --visor-painel: #1b1e21;
+  --visor-painel-2: #25292d;
+  --visor-perigo: #f97066;
+  --visor-veu: rgb(0 0 0 / 0.5);
+
+  /* texto sobre avatar e sobre selo de perigo */
+  --cor-sobre-cheio: #ffffff;
+
+  /* 8 cores de avatar (texto branco ≥ 4.5:1 nos dois temas) */
+  --avatar-0: #545b63;
+  --avatar-1: #3f51b5;
+  --avatar-2: #8e3b9e;
+  --avatar-3: #b3261e;
+  --avatar-4: #9a4a00;
+  --avatar-5: #2e6b30;
+  --avatar-6: #00695c;
+  --avatar-7: #1565c0;
+}
+
+:root,
+[data-tema='claro'] {
+  color-scheme: light;
+  --cor-fundo: #f2f3f4;
+  --cor-superficie: #ffffff;
+  --cor-superficie-2: #e8eaec;
+  --cor-superficie-3: #d6dade;
+  --cor-linha: #d5d9dd;
+  --cor-borda-campo: #8a929a;
+  --cor-texto: #16191c;
+  --cor-texto-2: #545b63;
+  --cor-foco: #16191c;
+  --cor-perigo: #b42318;
+  --cor-perigo-fundo: #fdecea;
+  --cor-perigo-texto: #8a1c12;
+  --cor-sucesso: #0f7a33;
+  --cor-esquadro: #2b3036;
+  --cor-sobre-esquadro: #ffffff;
+  --cor-veu: rgb(0 0 0 / 0.4);
+  --sombra-1: 0 8px 24px rgb(0 0 0 / 0.14);
+
+  --status-aguardando_vistoria: #6a4ce2;
+  --status-em_producao: #ee7fac;
+  --status-obra_com_pendencia: #f2a600;
+  --status-liberada: #00b894;
+  --status-em_montagem: #257de0;
+  --status-assistencia: #ec4647;
+  --status-concluida: #008a17;
+}
+
+[data-tema='escuro'] {
+  color-scheme: dark;
+  --cor-fundo: #121416;
+  --cor-superficie: #1b1e21;
+  --cor-superficie-2: #25292d;
+  --cor-superficie-3: #353a40;
+  --cor-linha: #363b40;
+  --cor-borda-campo: #7b838c;
+  --cor-texto: #eceef0;
+  --cor-texto-2: #a6adb5;
+  --cor-foco: #eceef0;
+  --cor-perigo: #f97066;
+  --cor-perigo-fundo: #3a1714;
+  --cor-perigo-texto: #ffb4ab;
+  --cor-sucesso: #4ade80;
+  --cor-esquadro: #d7dbdf;
+  --cor-sobre-esquadro: #16191c;
+  --cor-veu: rgb(0 0 0 / 0.6);
+  --sombra-1: 0 8px 24px rgb(0 0 0 / 0.5);
+
+  --status-aguardando_vistoria: #9887ef;
+  --status-em_producao: #e24d8b;
+  --status-obra_com_pendencia: #d28e05;
+  --status-liberada: #00a888;
+  --status-em_montagem: #338ced;
+  --status-assistencia: #eb6263;
+  --status-concluida: #008a17;
+}
+
+/* cor da loja: definida em tempo de execução (marca/aplicarMarca.ts); grafite até lá */
+:root {
+  --marca-acao: var(--cor-esquadro);
+  --marca-acao-texto: var(--cor-sobre-esquadro);
+  --marca-texto: var(--cor-texto);
+}
