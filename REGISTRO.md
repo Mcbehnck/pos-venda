@@ -6,6 +6,10 @@ Etapas 1 e 2 aprovadas. Etapa 4 (Supabase) no PR 5, testada pelo dono com a loja
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Revisão de design geral (design:design-critique, docs/revisao-design-geral.md). Corrigidos os itens 1 a 5,
+  escolhidos pelo dono: sem "Nova obra" no topo de Obras no computador (já está na barra lateral); nome da loja menor
+  (18 px) e alinhado à esquerda no topo do celular; as 5 abas da obra cabem a partir de 360 px; linhas da Agenda sem
+  sobra de altura; visitas de hoje com o botão "Feita" com texto no computador. Primeiro acesso não pede o nome duas vezes.
 - 2026-12-16 — Etapa 4, testes do dono com o Supabase: corrigido erro ao agendar visita no Safari (a gravação no aparelho
   não espera nada dentro da transação). Ajustes de interface pedidos: listas vazias sem botão repetido (Obras, Fotos da
   obra, Clientes, Montadores); sem o botão flutuante "Enviar fotos" na obra no celular (a câmera da barra já abre o envio

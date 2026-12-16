@@ -156,6 +156,14 @@
   border-radius: 2px;
   background: var(--marca-acao, currentColor);
 }
+.logoNomeTopo {
+  align-items: flex-start;
+  gap: 4px;
+  font: 700 18px/24px var(--fonte);
+}
+.logoNomeTopo::after {
+  width: 20px;
+}
 .lateralLogo .logoNome {
   align-items: center;
 }

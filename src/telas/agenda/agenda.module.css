@@ -236,6 +236,11 @@
 .celulaConteudo > .agendarCelula:first-child {
   margin-top: 0;
 }
+/* abaixo das visitas, a área de agendar fica baixa: a linha do montador não sobra altura */
+.celulaConteudo > .agendarCelula:not(:first-child) {
+  flex: none;
+  min-height: 28px;
+}
 .celula:hover .agendarCelula,
 .agendarCelula:focus-visible {
   opacity: 1;

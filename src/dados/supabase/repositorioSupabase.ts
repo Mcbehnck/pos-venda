@@ -195,6 +195,11 @@ export function criarRepositorioSupabase(): Repositorio {
         if (online()) {
           const p = await puxarPerfil(cliente, uid).catch(() => null);
           if (p) s = validarPerfil(p.usuario, p.loja);
+          // nome e cor do avatar alterados aqui e ainda na fila de saída valem sobre o que veio do servidor
+          if (s) {
+            const pendentes = (await banco.saida.toArray()).map((i) => i.op).filter((o) => o.tipo === 'alterar' && o.tabela === 'usuarios' && o.id === uid);
+            for (const o of pendentes) if (o.tipo === 'alterar') s = { ...s, usuario: { ...s.usuario, ...(o.campos as Partial<Usuario>) } };
+          }
         }
         if (!s) {
           const usuario = await banco.usuarios.get(uid);

@@ -123,6 +123,17 @@
   font: var(--tipo-corpo);
   white-space: nowrap;
 }
+@media (max-width: 479px) {
+  .abas {
+    padding: 0;
+  }
+  .aba {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}
 .aba[aria-selected='true'] {
   color: var(--cor-texto);
   font-weight: 700;
