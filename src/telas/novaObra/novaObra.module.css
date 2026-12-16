@@ -116,5 +116,14 @@
 .barraPassos span { border-radius: var(--raio-pilula); }
 .resultados { border-radius: var(--raio-3); }
 
-@media (min-width:900px) { .computador { max-width:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--esp-4); align-items:start; } .computador .secao, .computador .secao + .secao { margin:0; padding:var(--esp-4); border:1px solid var(--cor-linha); border-radius:var(--raio-3); background:var(--cor-superficie); min-width:0; } .computador .resultados { max-height:320px; overflow:auto; } .computador .criar { grid-column:1/-1; margin-top:0; } .computador > p { grid-column:1/-1; } }
-@media (min-width:1500px) { .computador { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Colunas somente quando há espaço suficiente para os campos internos. */
+@media (min-width: 900px) {
+  .computador { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: var(--esp-4); }
+  .computador .secao, .computador .secao + .secao { margin: 0; padding: var(--esp-4); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); background: var(--cor-superficie); min-width: 0; }
+  .computador .resultados { max-height: 320px; overflow-y: auto; }
+  .computador .criar { margin-top: 0; flex-wrap: wrap; }
+  .computador .secao > * { min-width: 0; }
+  .computador .escolhido > div { min-width: 0; overflow-wrap: anywhere; }
+  .computador .numero { flex-shrink: 0; }
+}
