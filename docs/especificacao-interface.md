@@ -63,7 +63,7 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 
 - Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
 - Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
-- "Filtros · N" abre Filtros (página no celular, painel lateral no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
+- "Filtros · N" abre Filtros (página no celular, janela no meio da tela no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
 - Linha da obra (72–88 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`), cliente, próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone), selo de status, bairro · montadores, régua compacta (6 traços de 4 px).
 - Lista com altura de linha fixa e rolagem virtual acima de 100 obras.
 - Estados: carregando (6 linhas-esqueleto), vazio, sem resultado com filtros ("Limpar filtros"), erro com "Tentar de novo".
@@ -97,7 +97,7 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 
 ### Agendar visita, Visita feita, Pendência, Editar ambientes, Enviar fotos
 
-- Celular: página inteira com rodapé fixo de ação. Computador: painel lateral de 480 px à direita, com fundo escurecido.
+- Celular: página inteira com rodapé fixo de ação. Computador: janela no meio da tela, 600 px de largura e até 880 px de altura (o meio rola), com fundo escurecido.
 - Agendar visita: tipo com "Etapa N de 6" (sugerido pré-selecionado), data, hora (seletor de horários com Manhã/Tarde/Noite), montador só se tipo = Montagem, com a agenda do dia e o aviso "Livre" ou "Ocupado às hh:mm"; conflito bloqueia "Salvar" com a mensagem de conflito. Vindo de um montador na Agenda: tipo fixo Montagem e hora = primeiro horário livre.
 - Visita feita: "Encontrou pendências?" Sim/Não; com Sim, lista de tipos da fase em caixas de marcar, cada uma com ambiente e descrição opcional; "Agendar a próxima visita" marcada com o tipo seguinte (desmarcada depois da revisão). Depois da entrega técnica, vem preenchida com Revisão programada, 5 meses depois da data da entrega técnica, às 08:00. "Salvar visita" grava tudo junto.
 - Editar ambientes: arrastar para reordenar (com botões Subir/Descer para teclado e leitor de tela), renomear, remover; remover com fotos abre "Para qual ambiente elas vão?".
@@ -109,8 +109,8 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Dom a Sáb) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um cartão por montador e um "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
-- Computador: grade montadores × 7 dias + linha "Equipe da loja"; cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
+- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um cartão por montador e, separado por uma linha e com fundo `--cor-superficie-2`, o cartão "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
+- Computador: grade montadores × 7 dias + linha "Equipe da loja" em grupo próprio, separada por uma faixa de 12 px na cor do fundo e com fundo `--cor-superficie-2`; cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
 
 ### Busca global
 
@@ -118,7 +118,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 ### Ajustes, Cadastros, Conta, Painel do administrador
 
-- Ajustes: lista de seções (Tema, Clientes, Montadores, Conta, Sobre o app, Sair); modo de demonstração acrescenta "Restaurar dados de exemplo" e "Apagar todos os dados" (com confirmação de perigo; no computador, as contagens).
+- Ajustes: no celular, lista de seções (Aparência, Clientes, Montadores, Conta, Sobre o app, Sair), cada uma numa página. No computador, menu fixo de 280 px à esquerda (Geral: Aparência e dados; Cadastros: Clientes e Montadores, com a quantidade; Você: Conta e Sobre o app; Sair no pé) e a parte escolhida ocupando o resto da tela. Aparência e dados e Conta em duas colunas; Clientes e Montadores em grade de linhas (mínimo 320 px por coluna); modo de demonstração acrescenta "Restaurar dados de exemplo" e "Apagar todos os dados" (com confirmação de perigo; no computador, as contagens).
 - Clientes / Montadores: busca, linha com nome, telefone e "N obras"; formulário em página (celular) ou painel (computador); exclusão segue as regras de exclusão.
 - Conta: nome, 8 cores de avatar (botões de rádio 44 px), e-mail só leitura, "Alterar senha" (senha atual + nova), "Sair".
 - Painel do administrador: área própria, mesma moldura com itens Lojas e Sair; detalhes na etapa 5.
@@ -153,7 +153,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 | Elemento | Gatilho | Animação | Duração | Curva |
 | --- | --- | --- | --- | --- |
-| Folha / painel lateral | abrir / fechar | desliza da borda + fundo escurece | `--mov-medio` 220 ms | `cubic-bezier(.2,.8,.2,1)` |
+| Folha / painel | abrir / fechar | celular: sobe da borda; computador: cresce de 98% a 100% no meio + fundo escurece | `--mov-medio` 220 ms | `cubic-bezier(.2,.8,.2,1)` |
 | Janela central | abrir | aparece com leve escala 0,98→1 | `--mov-rapido` 120 ms | mesma |
 | Aviso | entrar / sair | sobe 8 px + opacidade | 120 ms | mesma |
 | Marca da régua | visita feita | a marca enche de baixo para cima | 220 ms | mesma |

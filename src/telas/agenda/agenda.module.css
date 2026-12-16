@@ -211,3 +211,34 @@
   opacity: 1;
   border-color: var(--cor-borda-campo);
 }
+
+/* Separação entre montadores e Equipe da loja */
+.cartao[data-equipe] {
+  position: relative;
+  margin-top: var(--esp-5);
+  background: var(--cor-superficie-2);
+}
+.cartao[data-equipe]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--esp-3) - 1px);
+  height: 1px;
+  background: var(--cor-borda-campo);
+}
+.grupoEquipe {
+  border-top: var(--esp-3) solid var(--cor-fundo);
+}
+.grupoEquipe .nomeLinha,
+.grupoEquipe .celula {
+  border-top: 1px solid var(--cor-linha);
+  background: color-mix(in srgb, var(--cor-superficie-2) 60%, transparent);
+}
+.grupoEquipe .celula[data-hoje] {
+  background: var(--cor-superficie-2);
+}
+.grupoEquipe .visita {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+}

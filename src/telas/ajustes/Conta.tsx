@@ -6,6 +6,7 @@ import { mensagemDeErro } from '../../dados/erros';
 import { iniciais } from '../../dominio/texto';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
+import { useComputador } from '../../app/tela';
 import { Pagina, Secao } from '../Pagina';
 import { useSalvar } from '../salvar';
 import { useSair } from './Ajustes';
@@ -15,6 +16,7 @@ import cssForm from '../formulario.module.css';
 const NOMES_COR = ['Grafite', 'Índigo', 'Roxo', 'Vermelho', 'Marrom', 'Verde', 'Verde-azulado', 'Azul'];
 
 export default function Conta() {
+  const computador = useComputador();
   const { usuario } = useSessaoAtiva();
   const { atualizar } = useSessao();
   const avisar = useAvisos();
@@ -35,71 +37,86 @@ export default function Conta() {
   }
 
   return (
-    <Pagina titulo="Conta" voltar="/ajustes">
-      <Secao titulo="Seu nome">
-        <div className={css.formulario}>
-          <Campo rotulo="Nome" autoComplete="name" valor={nome} onMudar={setNome} erro={salvarNome.erro} />
-          <div>
-            <Botao
-              variante="principal"
-              salvando={salvarNome.salvando}
-              disabled={!nome.trim() || nome.trim() === usuario.nome}
-              onClick={async () => {
-                if (await salvarNome.salvar(() => repo.alterarNome(nome))) {
-                  await atualizar();
-                  avisar('Nome salvo.');
+    <Pagina titulo="Conta" voltar={computador ? undefined : '/ajustes'} largura={computador ? 'ampla' : 'normal'}>
+      <div className={css.duasColunas}>
+        <div>
+          <Secao titulo="Seu nome">
+            <div className={css.formulario}>
+              <Campo rotulo="Nome" autoComplete="name" valor={nome} onMudar={setNome} erro={salvarNome.erro} />
+              <div>
+                <Botao
+                  variante="principal"
+                  salvando={salvarNome.salvando}
+                  disabled={!nome.trim() || nome.trim() === usuario.nome}
+                  onClick={async () => {
+                    if (await salvarNome.salvar(() => repo.alterarNome(nome))) {
+                      await atualizar();
+                      avisar('Nome salvo.');
+                    }
+                  }}
+                >
+                  Salvar nome
+                </Botao>
+              </div>
+            </div>
+          </Secao>
+          <Secao titulo="Cor do avatar">
+            <div role="radiogroup" aria-label="Cor do avatar" className={css.cores}>
+              {NOMES_COR.map((n, i) => (
+                <button
+                  key={n}
+                  type="button"
+                  role="radio"
+                  aria-checked={usuario.cor_avatar === i}
+                  aria-label={n}
+                  className={css.cor}
+                  style={{ background: `var(--avatar-${i})` }}
+                  onClick={() => void mudarCor(i)}
+                >
+                  {iniciais(usuario.nome || usuario.email)}
+                </button>
+              ))}
+            </div>
+          </Secao>
+          <Secao titulo="E-mail">
+            <p>{usuario.email}</p>
+          </Secao>
+        </div>
+        <div>
+          <Secao titulo="Alterar senha">
+            <form
+              className={css.formulario}
+              noValidate
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (await salvarSenha.salvar(() => repo.alterarSenha(atual, nova))) {
+                  setAtual('');
+                  setNova('');
+                  avisar('Senha alterada.');
                 }
               }}
             >
-              Salvar nome
+              <Campo rotulo="Senha atual" senha autoComplete="current-password" valor={atual} onMudar={setAtual} />
+              <Campo rotulo="Senha nova" senha autoComplete="new-password" valor={nova} onMudar={setNova} />
+              {salvarSenha.erro && (
+                <p role="alert" className={cssForm.erroGeral}>
+                  {salvarSenha.erro}
+                </p>
+              )}
+              <div>
+                <Botao type="submit" variante="secundario" salvando={salvarSenha.salvando}>
+                  Alterar senha
+                </Botao>
+              </div>
+            </form>
+          </Secao>
+          <Secao titulo="Sair">
+            <Botao variante="secundario" icone="sair" onClick={() => void sair()}>
+              Sair
             </Botao>
-          </div>
+          </Secao>
         </div>
-      </Secao>
-      <Secao titulo="Cor do avatar">
-        <div role="radiogroup" aria-label="Cor do avatar" className={css.cores}>
-          {NOMES_COR.map((n, i) => (
-            <button key={n} type="button" role="radio" aria-checked={usuario.cor_avatar === i} aria-label={n} className={css.cor} style={{ background: `var(--avatar-${i})` }} onClick={() => void mudarCor(i)}>
-              {iniciais(usuario.nome || usuario.email)}
-            </button>
-          ))}
-        </div>
-      </Secao>
-      <Secao titulo="E-mail">
-        <p>{usuario.email}</p>
-      </Secao>
-      <Secao titulo="Alterar senha">
-        <form
-          className={css.formulario}
-          noValidate
-          onSubmit={async (e) => {
-            e.preventDefault();
-            if (await salvarSenha.salvar(() => repo.alterarSenha(atual, nova))) {
-              setAtual('');
-              setNova('');
-              avisar('Senha alterada.');
-            }
-          }}
-        >
-          <Campo rotulo="Senha atual" senha autoComplete="current-password" valor={atual} onMudar={setAtual} />
-          <Campo rotulo="Senha nova" senha autoComplete="new-password" valor={nova} onMudar={setNova} />
-          {salvarSenha.erro && (
-            <p role="alert" className={cssForm.erroGeral}>
-              {salvarSenha.erro}
-            </p>
-          )}
-          <div>
-            <Botao type="submit" variante="secundario" salvando={salvarSenha.salvando}>
-              Alterar senha
-            </Botao>
-          </div>
-        </form>
-      </Secao>
-      <Secao titulo="Sair">
-        <Botao variante="secundario" icone="sair" onClick={() => void sair()}>
-          Sair
-        </Botao>
-      </Secao>
+      </div>
     </Pagina>
   );
 }

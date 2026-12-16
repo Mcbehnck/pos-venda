@@ -25,7 +25,7 @@ const SELETOR_FOCAVEL =
 let abertas = 0;
 
 /**
- * Janela modal. Celular: "painel" e "folha" ocupam a tela; computador: painel lateral de 480 px,
+ * Janela modal. Celular: "painel" e "folha" ocupam a tela; computador: painel no meio da tela (600 px),
  * folha e central no meio. Foco vai para o título, fica preso, Esc fecha e o foco volta para quem abriu.
  */
 export function Janela({ titulo, sobretitulo, formato = 'painel', onFechar, rodape, children, rotuloFechar = 'Fechar', semCabecalho, classeCorpo }: Props) {

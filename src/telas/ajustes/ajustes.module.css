@@ -106,3 +106,97 @@
 .sobre p + p {
   margin-top: var(--esp-2);
 }
+
+/* Computador: menu fixo à esquerda e a parte escolhida no resto da tela */
+.dividido {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  height: 100dvh;
+}
+.menu {
+  position: relative;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--esp-5) var(--esp-3) var(--esp-4);
+  border-right: 1px solid var(--cor-linha);
+}
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.menuTitulo {
+  font: var(--tipo-titulo-1);
+  padding: 0 var(--esp-3);
+  margin-bottom: var(--esp-3);
+}
+.menuGrupo {
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  color: var(--cor-texto-2);
+  padding: 0 var(--esp-3);
+  margin: var(--esp-4) 0 var(--esp-1);
+}
+.itemMenu {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--esp-3);
+  border: 0;
+  border-radius: var(--raio-2);
+  background: transparent;
+  color: var(--cor-texto);
+  font: var(--tipo-corpo);
+  text-decoration: none;
+  text-align: left;
+}
+.itemMenu:hover {
+  background: var(--cor-superficie-2);
+}
+.itemMenu[aria-current='page'] {
+  background: var(--cor-superficie-3);
+  font-weight: 700;
+}
+.itemMenuNome {
+  flex: 1;
+}
+.itemMenuContagem {
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
+  font-variant-numeric: tabular-nums;
+}
+.sairMenu {
+  margin-top: auto;
+}
+.painelAjustes {
+  position: relative;
+  overflow-y: auto;
+  padding-bottom: var(--esp-6);
+}
+@media (min-width: 900px) {
+  .duasColunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--esp-7);
+    max-width: 1280px;
+  }
+  .listaGrade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--esp-2);
+    border: 0;
+    background: transparent;
+  }
+  .listaGrade > li {
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio-2);
+    background: var(--cor-superficie);
+    overflow: hidden;
+  }
+  .listaGrade > li + li {
+    border-top: 1px solid var(--cor-linha);
+  }
+}

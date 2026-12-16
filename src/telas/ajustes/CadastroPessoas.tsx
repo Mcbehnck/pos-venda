@@ -123,6 +123,7 @@ function Formulario({ tipo, pessoa, onFechar }: { tipo: Tipo; pessoa: Pessoa; on
 }
 
 export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
+  const computador = useComputador();
   const dados = useDadosLoja();
   const { loja } = useSessaoAtiva();
   const [busca, setBusca] = useState('');
@@ -147,7 +148,8 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
   return (
     <Pagina
       titulo={t.titulo}
-      voltar="/ajustes"
+      voltar={computador ? undefined : '/ajustes'}
+      largura={computador ? 'ampla' : 'normal'}
       acoes={
         <Botao variante="principal" compacto icone="mais" onClick={() => setEditando(novo())}>
           Novo
@@ -170,7 +172,7 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       ) : lista.length === 0 ? (
         <Vazio texto={`Nada encontrado para "${busca}".`} />
       ) : (
-        <ul className={css.lista}>
+        <ul className={[css.lista, css.listaGrade].join(' ')}>
           {lista.map((p) => (
             <li key={p.id}>
               <button type="button" className={css.linhaCadastro} onClick={() => setEditando(p)}>

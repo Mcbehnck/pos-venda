@@ -98,12 +98,26 @@
 }
 
 @media (min-width: 900px) {
+  /* painel: janela no meio da tela, mais larga que a folha, para formulários */
   .fundo[data-formato='painel'] {
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: center;
+    padding: var(--esp-6) var(--esp-4);
   }
   .fundo[data-formato='painel'] .caixa {
     width: var(--largura-painel);
+    max-width: 100%;
+    height: auto;
+    max-height: min(880px, 100%);
+    border-radius: var(--raio-3);
     box-shadow: var(--sombra-1);
+    animation: escalar var(--mov-rapido) var(--curva);
+  }
+  .fundo[data-formato='painel'] .cabecalho {
+    border-radius: var(--raio-3) var(--raio-3) 0 0;
+  }
+  .fundo[data-formato='painel'] .rodape {
+    border-radius: 0 0 var(--raio-3) var(--raio-3);
   }
   .fundo[data-formato='folha'],
   .fundo[data-formato='central'] {

@@ -69,6 +69,34 @@ export default function Agenda() {
   if (dados) {
     const grupos: { id: Id | null; nome: string }[] = [...dados.montadores.map((m) => ({ id: m.id as Id | null, nome: m.nome })), { id: null, nome: EQUIPE }];
     if (computador) {
+      const linhaGrade = (g: { id: Id | null; nome: string }) => (
+        <tr key={g.id ?? 'equipe'}>
+          <th scope="row" className={css.nomeLinha}>
+            {g.id ? <NomeMontador nome={g.nome} /> : g.nome}
+          </th>
+          {semana.map((d) => {
+            const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
+            return (
+              <td key={d} className={css.celula} data-hoje={d === hoje || undefined}>
+                <Ocupacao visitas={vs} />
+                <ul className={css.visitasCelula}>
+                  {vs.map((v) => (
+                    <li key={v.id}>
+                      <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
+                        <span className="tabular">{v.hora}</span> {nomeCliente(dados, v)}
+                        <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={css.agendarCelula} onClick={() => setPedido({ montadorId: g.id, data: d })} aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}>
+                  + Agendar
+                </button>
+              </td>
+            );
+          })}
+        </tr>
+      );
       conteudo = (
         <div className={css.gradeRolagem}>
           <table className={css.grade}>
@@ -86,36 +114,8 @@ export default function Agenda() {
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {grupos.map((g) => (
-                <tr key={g.id ?? 'equipe'}>
-                  <th scope="row" className={css.nomeLinha}>
-                    {g.id ? <NomeMontador nome={g.nome} /> : g.nome}
-                  </th>
-                  {semana.map((d) => {
-                    const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
-                    return (
-                      <td key={d} className={css.celula} data-hoje={d === hoje || undefined}>
-                        <Ocupacao visitas={vs} />
-                        <ul className={css.visitasCelula}>
-                          {vs.map((v) => (
-                            <li key={v.id}>
-                              <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
-                                <span className="tabular">{v.hora}</span> {nomeCliente(dados, v)}
-                                <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        <button type="button" className={css.agendarCelula} onClick={() => setPedido({ montadorId: g.id, data: d })} aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}>
-                          + Agendar
-                        </button>
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
+            <tbody>{grupos.filter((g) => g.id !== null).map(linhaGrade)}</tbody>
+            <tbody className={css.grupoEquipe}>{grupos.filter((g) => g.id === null).map(linhaGrade)}</tbody>
           </table>
         </div>
       );
@@ -146,7 +146,7 @@ export default function Agenda() {
             {grupos.map((g) => {
               const vs = doDia.get(g.id) ?? [];
               return (
-                <li key={g.id ?? 'equipe'} className={css.cartao}>
+                <li key={g.id ?? 'equipe'} className={css.cartao} data-equipe={g.id === null || undefined}>
                   <div className={css.cartaoTopo}>
                     <span className={css.cartaoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
                     <Botao variante="secundario" compacto onClick={() => setPedido({ montadorId: g.id, data: dia })}>

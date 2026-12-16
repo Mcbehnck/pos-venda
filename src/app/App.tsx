@@ -14,6 +14,7 @@ const NovaObra = lazy(() => import('../telas/novaObra/NovaObra'));
 const Agenda = lazy(() => import('../telas/agenda/Agenda'));
 const Fotos = lazy(() => import('../telas/fotos/Fotos'));
 const Fila = lazy(() => import('../telas/fotos/Fila'));
+const AjustesMoldura = lazy(() => import('../telas/ajustes/AjustesMoldura'));
 const Ajustes = lazy(() => import('../telas/ajustes/Ajustes'));
 const Clientes = lazy(() => import('../telas/ajustes/Clientes'));
 const Montadores = lazy(() => import('../telas/ajustes/Montadores'));
@@ -52,11 +53,17 @@ const rotas = createBrowserRouter([
       { path: 'agenda', element: s(<Agenda />) },
       { path: 'fotos', element: s(<Fotos />) },
       { path: 'fila', element: s(<Fila />) },
-      { path: 'ajustes', element: s(<Ajustes />) },
-      { path: 'ajustes/clientes', element: s(<Clientes />) },
-      { path: 'ajustes/montadores', element: s(<Montadores />) },
-      { path: 'ajustes/conta', element: s(<Conta />) },
-      { path: 'ajustes/sobre', element: s(<Sobre />) },
+      {
+        path: 'ajustes',
+        element: s(<AjustesMoldura />),
+        children: [
+          { index: true, element: s(<Ajustes />) },
+          { path: 'clientes', element: s(<Clientes />) },
+          { path: 'montadores', element: s(<Montadores />) },
+          { path: 'conta', element: s(<Conta />) },
+          { path: 'sobre', element: s(<Sobre />) },
+        ],
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

@@ -45,11 +45,11 @@ export default function Ajustes() {
   const demo = repo.modo === 'demonstracao';
   const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
-  return (
-    <Pagina titulo="Ajustes">
-      <Secao titulo="Tema">
+  const tema = (
+    <>
+      <Secao titulo="Aparência">
         <Segmentado<PreferenciaTema>
-          rotulo="Aparência"
+          rotulo="Tema"
           opcoes={[
             { valor: 'claro', rotulo: 'Claro' },
             { valor: 'escuro', rotulo: 'Escuro' },
@@ -59,20 +59,10 @@ export default function Ajustes() {
           onMudar={definirTema}
         />
       </Secao>
-      <Secao titulo="Cadastros e conta">
-        <ul className={css.lista}>
-          <Item para="/ajustes/clientes" icone="obras" nome="Clientes" />
-          <Item para="/ajustes/montadores" icone="montador" nome="Montadores" />
-          <Item para="/ajustes/conta" icone="cadeado" nome="Conta" />
-          <Item para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
-          <li>
-            <button type="button" className={css.item} onClick={() => void sair()}>
-              <Icone nome="sair" />
-              <span>Sair</span>
-            </button>
-          </li>
-        </ul>
-      </Secao>
+    </>
+  );
+  const dados = (
+    <>
       {demo && (
         <Secao titulo="Modo de demonstração">
           <p className={css.nota}>Os dados ficam só neste aparelho.</p>
@@ -90,6 +80,36 @@ export default function Ajustes() {
             </Botao>
           </div>
         </Secao>
+      )}
+    </>
+  );
+
+  return (
+    <Pagina titulo={computador ? 'Aparência e dados' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
+      {computador ? (
+        <div className={css.duasColunas}>
+          <div>{tema}</div>
+          <div>{dados}</div>
+        </div>
+      ) : (
+        <>
+          {tema}
+          <Secao titulo="Cadastros e conta">
+            <ul className={css.lista}>
+              <Item para="/ajustes/clientes" icone="obras" nome="Clientes" />
+              <Item para="/ajustes/montadores" icone="montador" nome="Montadores" />
+              <Item para="/ajustes/conta" icone="cadeado" nome="Conta" />
+              <Item para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
+              <li>
+                <button type="button" className={css.item} onClick={() => void sair()}>
+                  <Icone nome="sair" />
+                  <span>Sair</span>
+                </button>
+              </li>
+            </ul>
+          </Secao>
+          {dados}
+        </>
       )}
       {confirmar === 'restaurar' && (
         <Confirmacao
