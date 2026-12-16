@@ -289,3 +289,36 @@
  .app[data-compacta] .lateralRodape > :not(.conta) { display: none; }
 }
 .recolher { min-height: var(--toque-min); border: 1px solid var(--cor-linha); border-radius: var(--raio-2); background: var(--cor-superficie); color: var(--cor-texto); font: var(--tipo-apoio); }
+
+/* Experimento: navegação horizontal, área de trabalho de ponta a ponta. */
+@media (min-width: 900px) {
+ .app, .app[data-compacta] { display: block; }
+ .lateral { position: sticky; top: 0; z-index: 35; height: auto; display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: var(--esp-2) var(--esp-4); padding: var(--esp-2) var(--esp-4); border-right: 0; border-bottom: 1px solid var(--cor-linha); overflow: visible; }
+ .lateralLogo { grid-column: 1; grid-row: 1; min-width: 100px; }
+ .lateral nav { grid-column: 2; grid-row: 1; min-width: 0; }
+ .lateralLista { flex-direction: row; overflow-x: auto; }
+ .lateralItem { white-space: nowrap; border-radius: var(--raio-pilula); }
+ .lateralItem[aria-current='page'] { background: var(--cor-produto); color: var(--cor-sobre-produto); }
+ .buscarLateral { grid-column: 3; grid-row: 1; }
+ .novaObra { grid-column: 4; grid-row: 1; padding-inline: var(--esp-3); white-space: nowrap; }
+ .lateralRodape { grid-column: 2 / -1; grid-row: 2; flex-direction: row; align-items: center; justify-content: flex-end; margin: 0; padding: 0; border: 0; }
+ .recolher { grid-column: 1; grid-row: 2; }
+ .conta { min-height: var(--toque-min); max-width: 240px; }
+ .app[data-compacta] .lateralLogo { background: none; }
+ .app[data-compacta] .lateralLogo img { display: revert; }
+ .app[data-compacta] .lateralRodape > :not(.conta) { display: revert; }
+ .app[data-compacta] .contaIdentidade { position: static; width: auto; height: auto; clip-path: none; overflow: hidden; }
+ .app[data-compacta] .lateralItem { padding-inline: var(--esp-3); }
+ .app[data-compacta] .buscarLateral { padding-inline: var(--esp-3); }
+ .app[data-compacta] .novaObra { min-width: var(--toque-min); }
+ .conteudo { min-width: 0; }
+}
+@media (min-width: 1440px) {
+ .lateral { grid-template-columns: auto minmax(0,1fr) auto auto auto auto; }
+ .lateralRodape { grid-column: 5; grid-row: 1; }
+ .recolher { grid-column: 6; grid-row: 1; }
+}
+@media (max-width: 899px) {
+ .inferior { border-radius: var(--raio-3) var(--raio-3) 0 0; box-shadow: var(--sombra-1); }
+ .inferiorItem[aria-current='page'] .inferiorIcone { background: var(--cor-superficie-2); border-radius: var(--raio-pilula); padding: var(--esp-1) var(--esp-3); }
+}
