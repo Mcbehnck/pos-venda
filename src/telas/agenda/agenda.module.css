@@ -290,3 +290,5 @@
 .visita { border-radius: var(--raio-2); padding: var(--esp-2); }
 .horaTempo, .horaVisita { font-variant-numeric: tabular-nums; }
 @media (hover: none) { .agendarCelula { opacity: 1; } }
+
+@media (min-width: 900px) { .gradeRolagem { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); } .celula { border-left: 1px solid var(--cor-linha); } .visita { border: 1px solid var(--cor-linha); background: var(--cor-fundo); } .navegacao { background: var(--cor-superficie); padding: var(--esp-2); border-radius: var(--raio-2); } }
