@@ -26,16 +26,30 @@ function lojaId(): Id {
   return atual.loja.id;
 }
 
-/** Grava no aparelho e põe na fila de saída, tudo ou nada. */
-async function gravar(tabelas: string[], acao: (fila: (op: Operacao) => Promise<unknown>) => Promise<void>) {
-  await banco.transaction('rw', [...new Set([...tabelas, 'saida'])].map((t) => banco.table(t)), () => acao(enfileirar));
+/**
+ * Grava no aparelho e põe na fila de saída, tudo ou nada. As leituras e validações vêm antes: dentro da transação só
+ * há gravações disparadas em sequência, sem esperar nada (o Safari fecha a transação se ela fica parada).
+ */
+async function gravar(tabelas: string[], escrever: () => unknown, ops: Operacao[]) {
+  await banco.transaction('rw', [...new Set([...tabelas, 'saida'])].map((t) => banco.table(t)), () => {
+    void escrever();
+    for (const op of ops) void enfileirar(op);
+  });
   agendar();
 }
 
-async function atualizarCapa(obraId: Id) {
-  const fotos = await banco.fotos.where('obra_id').equals(obraId).toArray();
+function salvarOuAlterar<T extends { id: Id }>(tabela: 'clientes' | 'montadores' | 'visitas', antes: T | undefined, depois: T): Operacao[] {
+  if (!antes) return [{ tipo: 'inserir', tabela, linha: depois as unknown as Linha }];
+  const campos = diferenca(antes as unknown as Linha, depois as unknown as Linha);
+  return Object.keys(campos).length ? [{ tipo: 'alterar', tabela, id: depois.id, campos }] : [];
+}
+
+/** Total e capa da obra sem a foto indicada (ou com uma foto a mais). */
+async function capaSem(obraId: Id, semId: Id | null, mais?: Foto): Promise<Pick<Obra, 'total_fotos' | 'capa_foto_id'>> {
+  const fotos = (await banco.fotos.where('obra_id').equals(obraId).toArray()).filter((f) => f.id !== semId && f.id !== mais?.id);
+  if (mais) fotos.push(mais);
   fotos.sort((a, b) => b.criada_em.localeCompare(a.criada_em));
-  await banco.obras.update(obraId, { total_fotos: fotos.length, capa_foto_id: fotos[0]?.id ?? null });
+  return { total_fotos: fotos.length, capa_foto_id: fotos[0]?.id ?? null };
 }
 
 async function validarConflito(v: Pick<Visita, 'id' | 'montador_id' | 'data' | 'hora'>) {
@@ -73,10 +87,10 @@ function validarPerfil(perfil: Linha & { papel: string; ativo: unknown }, loja: 
 }
 
 async function abrirSessao(s: Sessao) {
-  await banco.transaction('rw', [banco.usuarios, banco.lojas, banco.preferencias], async () => {
-    await banco.usuarios.put(s.usuario);
-    await banco.lojas.put(s.loja);
-    await banco.preferencias.put({ chave: CHAVE_USUARIO, valor: s.usuario.id });
+  await banco.transaction('rw', [banco.usuarios, banco.lojas, banco.preferencias], () => {
+    void banco.usuarios.put(s.usuario);
+    void banco.lojas.put(s.loja);
+    void banco.preferencias.put({ chave: CHAVE_USUARIO, valor: s.usuario.id });
   });
   atual = s;
   await iniciarSincronizacao(sb, s.loja.id);
@@ -157,10 +171,11 @@ export function criarRepositorioSupabase(): Repositorio {
       if (error) throw new Error(error.code === '23503' ? 'A obra ou o ambiente foi excluído.' : 'O servidor não aceitou a foto.');
       urls.set(foto.caminho_mini, { url: URL.createObjectURL(item.miniatura), vence: Number.MAX_SAFE_INTEGER });
       urls.set(foto.caminho, { url: URL.createObjectURL(item.comprimida), vence: Number.MAX_SAFE_INTEGER });
-      await banco.transaction('rw', [banco.fotos, banco.obras], async () => {
-        const ja = await banco.fotos.get(foto.id);
-        await banco.fotos.put(ja ?? foto);
-        await atualizarCapa(foto.obra_id);
+      const ja = await banco.fotos.get(foto.id);
+      const capa = await capaSem(foto.obra_id, null, ja ?? foto);
+      await banco.transaction('rw', [banco.fotos, banco.obras], () => {
+        void banco.fotos.put(ja ?? foto);
+        void banco.obras.update(foto.obra_id, capa);
       });
       progresso(1);
       agendar();
@@ -232,19 +247,14 @@ export function criarRepositorioSupabase(): Repositorio {
     async alterarNome(nome) {
       const s = atual!;
       const campos = { nome: nome.trim() };
-      await gravar(['usuarios'], async (fila) => {
-        await banco.usuarios.update(s.usuario.id, campos);
-        await fila({ tipo: 'alterar', tabela: 'usuarios', id: s.usuario.id, campos });
-      });
+      await gravar(['usuarios'], () => banco.usuarios.update(s.usuario.id, campos), [{ tipo: 'alterar', tabela: 'usuarios', id: s.usuario.id, campos }]);
       atual = { ...s, usuario: { ...s.usuario, ...campos } };
     },
     async alterarCorAvatar(cor) {
       const s = atual!;
-      await gravar(['usuarios'], async (fila) => {
-        await banco.usuarios.update(s.usuario.id, { cor_avatar: cor });
-        await fila({ tipo: 'alterar', tabela: 'usuarios', id: s.usuario.id, campos: { cor_avatar: cor } });
-      });
-      atual = { ...s, usuario: { ...s.usuario, cor_avatar: cor } };
+      const campos = { cor_avatar: cor };
+      await gravar(['usuarios'], () => banco.usuarios.update(s.usuario.id, campos), [{ tipo: 'alterar', tabela: 'usuarios', id: s.usuario.id, campos }]);
+      atual = { ...s, usuario: { ...s.usuario, ...campos } };
     },
     async alterarSenha(senhaAtual, nova) {
       if (!senhaAtual) throw new ErroDeRegra('Digite a senha atual.');
@@ -258,44 +268,26 @@ export function criarRepositorioSupabase(): Repositorio {
     },
 
     async salvarCliente(c: Cliente) {
-      await gravar(['clientes'], async (fila) => {
-        const antes = await banco.clientes.get(c.id);
-        const linha = { ...c, loja_id: lojaId() };
-        await banco.clientes.put(linha);
-        if (!antes) await fila({ tipo: 'inserir', tabela: 'clientes', linha });
-        else {
-          const campos = diferenca(antes as unknown as Linha, linha as unknown as Linha);
-          if (Object.keys(campos).length) await fila({ tipo: 'alterar', tabela: 'clientes', id: c.id, campos });
-        }
-      });
+      const antes = await banco.clientes.get(c.id);
+      const linha = { ...c, loja_id: lojaId() };
+      await gravar(['clientes'], () => banco.clientes.put(linha), salvarOuAlterar('clientes', antes, linha));
     },
     async excluirCliente(id) {
       const n = await banco.obras.where('cliente_id').equals(id).count();
       if (n > 0) throw new ErroDeRegra(`Não dá para excluir: há ${n} ${n === 1 ? 'obra' : 'obras'} deste cliente.`);
-      await gravar(['clientes'], async (fila) => {
-        await banco.clientes.delete(id);
-        await fila({ tipo: 'excluir', tabela: 'clientes', id });
-      });
+      await gravar(['clientes'], () => banco.clientes.delete(id), [{ tipo: 'excluir', tabela: 'clientes', id }]);
     },
     async salvarMontador(m: Montador) {
-      await gravar(['montadores'], async (fila) => {
-        const antes = await banco.montadores.get(m.id);
-        const linha = { ...m, loja_id: lojaId() };
-        await banco.montadores.put(linha);
-        if (!antes) await fila({ tipo: 'inserir', tabela: 'montadores', linha });
-        else {
-          const campos = diferenca(antes as unknown as Linha, linha as unknown as Linha);
-          if (Object.keys(campos).length) await fila({ tipo: 'alterar', tabela: 'montadores', id: m.id, campos });
-        }
-      });
+      const antes = await banco.montadores.get(m.id);
+      const linha = { ...m, loja_id: lojaId() };
+      await gravar(['montadores'], () => banco.montadores.put(linha), salvarOuAlterar('montadores', antes, linha));
     },
     async excluirMontador(id) {
-      await gravar(['montadores', 'ambientes', 'visitas'], async (fila) => {
-        await banco.ambientes.where('montador_id').equals(id).modify({ montador_id: null });
-        await banco.visitas.where('montador_id').equals(id).modify({ montador_id: null });
-        await banco.montadores.delete(id);
-        await fila({ tipo: 'excluir', tabela: 'montadores', id });
-      });
+      await gravar(['montadores', 'ambientes', 'visitas'], () => {
+        void banco.ambientes.where('montador_id').equals(id).modify({ montador_id: null });
+        void banco.visitas.where('montador_id').equals(id).modify({ montador_id: null });
+        void banco.montadores.delete(id);
+      }, [{ tipo: 'excluir', tabela: 'montadores', id }]);
     },
 
     async criarObra(d: DadosNovaObra) {
@@ -303,149 +295,116 @@ export function criarRepositorioSupabase(): Repositorio {
       if (erro) throw new ErroDeRegra(mensagemErroAmbientes(erro));
       const loja = lojaId();
       const obraId = novoId();
-      await gravar(['clientes', 'obras', 'ambientes', 'visitas'], async (fila) => {
-        const args: Linha = {
-          id: obraId, data_contrato: d.data_contrato, data_montagem: d.data_montagem, observacao: d.observacao, ...d.endereco,
-        };
-        let clienteId: Id;
-        if ('existenteId' in d.cliente) {
-          clienteId = d.cliente.existenteId;
-          args.cliente_id = clienteId;
-        } else {
-          clienteId = novoId();
-          const novo = { ...d.cliente.novo, id: clienteId };
-          await banco.clientes.add({ ...novo, loja_id: loja });
-          args.cliente_novo = novo;
-        }
-        const obra: Obra = {
-          id: obraId, loja_id: loja, cliente_id: clienteId, data_contrato: d.data_contrato, data_montagem: d.data_montagem,
-          observacao: d.observacao, criada_em: agora(), total_fotos: 0, capa_foto_id: null, ...d.endereco,
-        };
-        args.criada_em = obra.criada_em;
-        await banco.obras.add(obra);
-        await banco.ambientes.bulkAdd(d.ambientes.map((a) => ({ ...a, loja_id: loja, obra_id: obraId })));
-        args.ambientes = d.ambientes;
-        if (d.primeiraVisita) {
-          const v = novaVisitaRegistro(obraId, d.primeiraVisita);
-          await validarConflito(v);
-          await banco.visitas.add(v);
-          args.primeira_visita = visitaParaServidor(v);
-        }
-        await fila({ tipo: 'rpc', nome: 'criar_obra', args: { dados: args } });
-      });
+      const visita = d.primeiraVisita ? novaVisitaRegistro(obraId, d.primeiraVisita) : null;
+      if (visita) await validarConflito(visita);
+      const args: Linha = { id: obraId, data_contrato: d.data_contrato, data_montagem: d.data_montagem, observacao: d.observacao, ...d.endereco };
+      let clienteNovo: Cliente | null = null;
+      if ('existenteId' in d.cliente) args.cliente_id = d.cliente.existenteId;
+      else {
+        clienteNovo = { ...d.cliente.novo, id: novoId(), loja_id: loja };
+        args.cliente_novo = { ...d.cliente.novo, id: clienteNovo.id };
+      }
+      const obra: Obra = {
+        id: obraId, loja_id: loja, cliente_id: clienteNovo?.id ?? (args.cliente_id as Id), data_contrato: d.data_contrato,
+        data_montagem: d.data_montagem, observacao: d.observacao, criada_em: agora(), total_fotos: 0, capa_foto_id: null, ...d.endereco,
+      };
+      args.criada_em = obra.criada_em;
+      args.ambientes = d.ambientes;
+      if (visita) args.primeira_visita = visitaParaServidor(visita);
+      await gravar(['clientes', 'obras', 'ambientes', 'visitas'], () => {
+        if (clienteNovo) void banco.clientes.add(clienteNovo);
+        void banco.obras.add(obra);
+        void banco.ambientes.bulkAdd(d.ambientes.map((a) => ({ ...a, loja_id: loja, obra_id: obraId })));
+        if (visita) void banco.visitas.add(visita);
+      }, [{ tipo: 'rpc', nome: 'criar_obra', args: { dados: args } }]);
       return obraId;
     },
     async salvarObra(o) {
-      await gravar(['obras'], async (fila) => {
-        const antes = await banco.obras.get(o.id);
-        if (!antes) throw new ErroDeRegra('Esta obra não existe mais.');
-        const campos = diferenca(antes as unknown as Linha, o as unknown as Linha);
-        await banco.obras.put({ ...o, total_fotos: antes.total_fotos, capa_foto_id: antes.capa_foto_id });
-        if (Object.keys(campos).length) await fila({ tipo: 'alterar', tabela: 'obras', id: o.id, campos });
-      });
+      const antes = await banco.obras.get(o.id);
+      if (!antes) throw new ErroDeRegra('Esta obra não existe mais.');
+      const campos = diferenca(antes as unknown as Linha, o as unknown as Linha);
+      await gravar(['obras'], () => banco.obras.put({ ...o, total_fotos: antes.total_fotos, capa_foto_id: antes.capa_foto_id }),
+        Object.keys(campos).length ? [{ tipo: 'alterar', tabela: 'obras', id: o.id, campos }] : []);
     },
     async excluirObra(id) {
-      await gravar(['obras', 'ambientes', 'visitas', 'pendencias', 'fotos', 'filaFotos'], async (fila) => {
-        await banco.fotos.where('obra_id').equals(id).delete();
-        await banco.filaFotos.where('obra_id').equals(id).delete();
-        await banco.pendencias.where('obra_id').equals(id).delete();
-        await banco.visitas.where('obra_id').equals(id).delete();
-        await banco.ambientes.where('obra_id').equals(id).delete();
-        await banco.obras.delete(id);
-        await fila({ tipo: 'excluir', tabela: 'obras', id });
-      });
+      await gravar(['obras', 'ambientes', 'visitas', 'pendencias', 'fotos', 'filaFotos'], () => {
+        void banco.fotos.where('obra_id').equals(id).delete();
+        void banco.filaFotos.where('obra_id').equals(id).delete();
+        void banco.pendencias.where('obra_id').equals(id).delete();
+        void banco.visitas.where('obra_id').equals(id).delete();
+        void banco.ambientes.where('obra_id').equals(id).delete();
+        void banco.obras.delete(id);
+      }, [{ tipo: 'excluir', tabela: 'obras', id }]);
     },
     async salvarAmbientes(obraId, lista: NovoAmbiente[], destino) {
       const erro = validarAmbientes(lista);
       if (erro) throw new ErroDeRegra(mensagemErroAmbientes(erro));
       const loja = lojaId();
-      await gravar(['ambientes', 'fotos', 'pendencias', 'filaFotos'], async (fila) => {
-        const atuais = await banco.ambientes.where('obra_id').equals(obraId).toArray();
-        const ids = new Set(lista.map((a) => a.id));
-        for (const a of atuais.filter((x) => !ids.has(x.id))) {
-          const qtdFotos = await banco.fotos.where('ambiente_id').equals(a.id).count();
-          const qtdPend = await banco.pendencias.where('ambiente_id').equals(a.id).count();
+      const ids = new Set(lista.map((a) => a.id));
+      const removidos = (await banco.ambientes.where('obra_id').equals(obraId).toArray()).filter((x) => !ids.has(x.id));
+      for (const a of removidos) {
+        const usados = (await banco.fotos.where('ambiente_id').equals(a.id).count()) + (await banco.pendencias.where('ambiente_id').equals(a.id).count());
+        const para = destino[a.id];
+        if (usados > 0 && (!para || !ids.has(para))) throw new ErroDeRegra(`Escolha para qual ambiente vão as fotos de ${a.nome}.`);
+      }
+      await gravar(['ambientes', 'fotos', 'pendencias', 'filaFotos'], () => {
+        void banco.ambientes.bulkPut(lista.map((a) => ({ ...a, loja_id: loja, obra_id: obraId })));
+        for (const a of removidos) {
           const para = destino[a.id];
-          if ((qtdFotos > 0 || qtdPend > 0) && (!para || !ids.has(para))) throw new ErroDeRegra(`Escolha para qual ambiente vão as fotos de ${a.nome}.`);
-          if (para) {
-            await banco.fotos.where('ambiente_id').equals(a.id).modify({ ambiente_id: para });
-            await banco.pendencias.where('ambiente_id').equals(a.id).modify({ ambiente_id: para });
-            await banco.filaFotos.where('obra_id').equals(obraId).filter((f) => f.ambiente_id === a.id).modify({ ambiente_id: para });
+          if (para && ids.has(para)) {
+            void banco.fotos.where('ambiente_id').equals(a.id).modify({ ambiente_id: para });
+            void banco.pendencias.where('ambiente_id').equals(a.id).modify({ ambiente_id: para });
+            void banco.filaFotos.where('obra_id').equals(obraId).filter((f) => f.ambiente_id === a.id).modify({ ambiente_id: para });
           }
-          await banco.ambientes.delete(a.id);
+          void banco.ambientes.delete(a.id);
         }
-        await banco.ambientes.bulkPut(lista.map((a) => ({ ...a, loja_id: loja, obra_id: obraId })));
-        await fila({ tipo: 'rpc', nome: 'salvar_ambientes', args: { obra: obraId, lista, destino } });
-      });
+      }, [{ tipo: 'rpc', nome: 'salvar_ambientes', args: { obra: obraId, lista, destino } }]);
     },
 
     async agendarVisita(obraId, v, id) {
-      let registroId = id ?? novoId();
-      await gravar(['visitas', 'montadores'], async (fila) => {
-        const existente = id ? await banco.visitas.get(id) : undefined;
-        const registro = existente
-          ? { ...existente, tipo: v.tipo, data: v.data, hora: v.hora, montador_id: montadorParaTipo(v.tipo, v.montador_id), observacao: v.observacao }
-          : novaVisitaRegistro(obraId, v, registroId);
-        registroId = registro.id;
-        await validarConflito(registro);
-        await banco.visitas.put(registro);
-        if (!existente) await fila({ tipo: 'inserir', tabela: 'visitas', linha: registro as unknown as Linha });
-        else {
-          const campos = diferenca(existente as unknown as Linha, registro as unknown as Linha);
-          if (Object.keys(campos).length) await fila({ tipo: 'alterar', tabela: 'visitas', id: registro.id, campos });
-        }
-      });
-      return registroId;
+      const existente = id ? await banco.visitas.get(id) : undefined;
+      const registro: Visita = existente
+        ? { ...existente, tipo: v.tipo, data: v.data, hora: v.hora, montador_id: montadorParaTipo(v.tipo, v.montador_id), observacao: v.observacao }
+        : novaVisitaRegistro(obraId, v, id ?? novoId());
+      await validarConflito(registro);
+      await gravar(['visitas'], () => banco.visitas.put(registro), salvarOuAlterar('visitas', existente, registro));
+      return registro.id;
     },
     async excluirVisita(id) {
-      await gravar(['visitas', 'pendencias'], async (fila) => {
-        await banco.pendencias.filter((p) => p.visita_id === id).modify({ visita_id: null });
-        await banco.visitas.delete(id);
-        await fila({ tipo: 'excluir', tabela: 'visitas', id });
-      });
+      await gravar(['visitas', 'pendencias'], () => {
+        void banco.pendencias.filter((p) => p.visita_id === id).modify({ visita_id: null });
+        void banco.visitas.delete(id);
+      }, [{ tipo: 'excluir', tabela: 'visitas', id }]);
     },
     async registrarVisitaFeita(d: DadosVisitaFeita) {
-      await gravar(['visitas', 'pendencias', 'montadores'], async (fila) => {
-        const v = await banco.visitas.get(d.visitaId);
-        if (!v) throw new ErroDeRegra('Esta visita não existe mais.');
-        const feitaEm = agora();
-        await banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
-        const problemas = d.problemas.map((p) => ({ id: novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, descricao: p.descricao }));
-        await banco.pendencias.bulkAdd(
+      const v = await banco.visitas.get(d.visitaId);
+      if (!v) throw new ErroDeRegra('Esta visita não existe mais.');
+      const nova = d.proxima ? novaVisitaRegistro(v.obra_id, d.proxima) : null;
+      if (nova) await validarConflito(nova);
+      const feitaEm = agora();
+      const problemas = d.problemas.map((p) => ({ id: novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, descricao: p.descricao }));
+      await gravar(['visitas', 'pendencias'], () => {
+        void banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
+        void banco.pendencias.bulkAdd(
           problemas.map((p): Pendencia => ({ ...p, loja_id: v.loja_id, obra_id: v.obra_id, visita_id: v.id, aberta_em: feitaEm, resolvida_em: null })),
         );
-        let proxima: Linha | null = null;
-        if (d.proxima) {
-          const nova = novaVisitaRegistro(v.obra_id, d.proxima);
-          await validarConflito(nova);
-          await banco.visitas.add(nova);
-          proxima = visitaParaServidor(nova);
-        }
-        await fila({ tipo: 'rpc', nome: 'registrar_visita_feita', args: { visita: v.id, feita_em: feitaEm, problemas, proxima } });
-      });
+        if (nova) void banco.visitas.add(nova);
+      }, [{ tipo: 'rpc', nome: 'registrar_visita_feita', args: { visita: v.id, feita_em: feitaEm, problemas, proxima: nova ? visitaParaServidor(nova) : null } }]);
     },
     async novaPendencia(obraId, p: ProblemaRegistrado) {
-      await gravar(['pendencias'], async (fila) => {
-        const linha: Pendencia = {
-          id: novoId(), loja_id: lojaId(), obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
-          descricao: p.descricao, aberta_em: agora(), resolvida_em: null,
-        };
-        await banco.pendencias.add(linha);
-        await fila({ tipo: 'inserir', tabela: 'pendencias', linha: linha as unknown as Linha });
-      });
+      const linha: Pendencia = {
+        id: novoId(), loja_id: lojaId(), obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
+        descricao: p.descricao, aberta_em: agora(), resolvida_em: null,
+      };
+      await gravar(['pendencias'], () => banco.pendencias.add(linha), [{ tipo: 'inserir', tabela: 'pendencias', linha: linha as unknown as Linha }]);
     },
     async resolverPendencia(id) {
       const campos = { resolvida_em: agora() };
-      await gravar(['pendencias'], async (fila) => {
-        await banco.pendencias.update(id, campos);
-        await fila({ tipo: 'alterar', tabela: 'pendencias', id, campos });
-      });
+      await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
     },
     async reabrirPendencia(id) {
-      await gravar(['pendencias'], async (fila) => {
-        await banco.pendencias.update(id, { resolvida_em: null });
-        await fila({ tipo: 'alterar', tabela: 'pendencias', id, campos: { resolvida_em: null } });
-      });
+      const campos = { resolvida_em: null };
+      await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
     },
 
     async adicionarFotos(obraId, ambienteId, legenda, arquivos: FotoParaEnviar[]) {
@@ -463,19 +422,16 @@ export function criarRepositorioSupabase(): Repositorio {
     },
     async alterarFoto(f) {
       const campos = { ambiente_id: f.ambiente_id, legenda: f.legenda };
-      await gravar(['fotos'], async (fila) => {
-        await banco.fotos.update(f.id, campos);
-        await fila({ tipo: 'alterar', tabela: 'fotos', id: f.id, campos });
-      });
+      await gravar(['fotos'], () => banco.fotos.update(f.id, campos), [{ tipo: 'alterar', tabela: 'fotos', id: f.id, campos }]);
     },
     async excluirFoto(id) {
-      await gravar(['fotos', 'obras'], async (fila) => {
-        const f = await banco.fotos.get(id);
-        if (!f) return;
-        await banco.fotos.delete(id);
-        await atualizarCapa(f.obra_id);
-        await fila({ tipo: 'excluir', tabela: 'fotos', id });
-      });
+      const f = await banco.fotos.get(id);
+      if (!f) return;
+      const capa = await capaSem(f.obra_id, id);
+      await gravar(['fotos', 'obras'], () => {
+        void banco.fotos.delete(id);
+        void banco.obras.update(f.obra_id, capa);
+      }, [{ tipo: 'excluir', tabela: 'fotos', id }]);
     },
     async urlDaFoto(f, miniatura) {
       return pedirUrl(miniatura ? f.caminho_mini : f.caminho);
