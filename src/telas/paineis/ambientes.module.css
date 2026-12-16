@@ -74,3 +74,11 @@
 
 .item { border-radius: var(--raio-3); padding: var(--esp-3); }
 .linhaCampos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.linhaNome > :nth-child(2), .outro > :first-child { min-width: 0; }
+.alca { flex-shrink: 0; }
+@media (max-width: 479px) {
+  .linhaCampos { grid-template-columns: minmax(0,1fr); padding-left: 0; }
+  .outro { flex-wrap: wrap; }
+  .outro > :first-child { flex-basis: 100%; }
+}
