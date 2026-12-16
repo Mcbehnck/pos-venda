@@ -27,3 +27,8 @@
   background: var(--cor-superficie-3);
   color: var(--cor-texto);
 }
+
+@media (min-width: 900px) {
+  .grupo { height: var(--toque-min); align-items: stretch; }
+  .opcao { height: auto; }
+}
