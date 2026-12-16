@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — PR 14, revisão transversal aprofundada por inspeção estática: cabeçalho horizontal reestruturado sem altura de área de trabalho estimada; eixo único de margens; Hoje com ações adaptadas à largura das colunas; grade de Obras com nomes legíveis e cartões alinhados; painel individual com contatos/abas consistentes; Agenda mantém blocos independentes; Ajustes mantém listas e elimina coluna vazia em demonstração; Nova obra/endereço utiliza melhor a largura; formulários, diálogos, busca, envio e ambientes com proteções contra transbordamento. Preservadas funções, cores de loja, navegação móvel e temas. Sem acesso a checkout/navegador local (GitHub não resolve DNS no ambiente); npm test/typecheck/build, Lighthouse e inspeção visual não executados. Revisão manual via conector GitHub; sem merge.
+
 - 2026-12-16 — PR 14: correção do layout de Nova obra com seções largas empilhadas; login centralizado; fundo transparente entre as agendas de montadores e equipe; cadastros em lista com colunas de dados no desktop; altura e raio comuns de 44 px e token de raio nos controles do cabeçalho. Sem alteração de regras de negócio. Validação visual e testes pendentes.
 
 - 2026-12-16 — Feedback PR 14: grade de obras, ícone de pendências, Fotos apenas na navegação móvel, cadastros em cartões, Nova obra em colunas e sincronização compacta. Testes pendentes.
