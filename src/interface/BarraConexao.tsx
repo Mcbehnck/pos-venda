@@ -27,6 +27,10 @@ export function BarraConexao({ lateral }: { lateral?: boolean }) {
   const falhou = resumoFila(fila).falhas > 0;
   const alteracoes = useLiveQuery(() => banco.saida.count(), [], 0);
   const partes = [!conectado ? 'Sem conexão · alterações serão enviadas' : alteracoes > 0 ? 'Enviando alterações' : null, fotos].filter(Boolean);
+  if (lateral) {
+    const rotulo = partes.length ? partes.join(" · ") : "Tudo enviado";
+    return <div role="status" className={css.area}><Link to="/fila" className={css.indicador} aria-label={rotulo} title={rotulo} data-falhou={falhou || undefined}><Icone nome={!conectado ? "semConexao" : falhou ? "alerta" : partes.length ? "sincronizando" : "feito"} tamanho={20} className={conectado && !falhou && partes.length ? css.girando : undefined} /></Link><span className="so-leitor">{rotulo}</span></div>;
+  }
   return (
     <div role="status" className={[css.area, lateral ? css.lateral : ''].join(' ')}>
       {partes.length > 0 && (
