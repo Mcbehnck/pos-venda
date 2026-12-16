@@ -97,3 +97,7 @@ textarea.entrada {
 :global([data-tema='escuro']) .erro {
   color: var(--cor-perigo-texto);
 }
+
+.rotulo { font: var(--tipo-detalhe); }
+.campo { gap: var(--esp-2); }
+.entrada { transition: border-color var(--mov-rapido) var(--curva); }
