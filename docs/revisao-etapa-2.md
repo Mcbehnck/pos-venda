@@ -32,7 +32,7 @@ como único elemento marcante. A cor da loja aparece só em ações e no item at
 
 ## Acessibilidade (checagem de projeto; a auditoria completa vem na etapa 3)
 
-- Textos principais ≥ 4.5:1 nos dois temas; texto de apoio `#545B63` sobre branco 6.9:1 e `#A6ADB5` sobre `#1B1E21` 7.6:1.
+- Textos principais ≥ 4.5:1 nos dois temas; texto de apoio `#545B63` sobre branco 6.9:1 e `#A6ADB5` sobre `#1B1E21` 7.4:1.
 - Todos os alvos ≥ 44 px, exceto os filtros de ambiente (40 px de altura com folga lateral), que sobem para 44 px na especificação.
 - Status sempre com ícone + nome; régua com texto para leitor de tela.
 - Foco: anel grafite/branco, nunca a cor da loja.
