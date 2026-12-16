@@ -237,7 +237,7 @@ export default function Obras() {
 
   if (tela === 'largo') {
     return (
-      <div className={css.dividido}>
+      <div className={css.dividido} data-altura-janela>
         <div className={css.colunaLista}>
           <Pagina titulo="Obras" acoes={novaObra} largura="coluna">
             {conteudoLista}

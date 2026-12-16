@@ -15,7 +15,7 @@ do mesmo jeito em toda a interface (lista, obra, visita feita). Ela é a assinat
 
 ## 2. Tipografia
 
-Uma família só: **Atkinson Hyperlegible Next** (Google Fonts, licença OFL), hospedada no próprio app, subconjunto latino.
+Uma família só: **Esquadro Sans**, cópia da Atkinson Hyperlegible Next (licença OFL) com o zero sem o traço diagonal, hospedada no próprio app, subconjunto latino, pesos 400, 600 e 700 (ver `src/estilos/fontes/LEIAME.md`).
 Escolhida por legibilidade em tela pequena e sol forte (letras como I, l, 1 e 0, O bem diferentes), o que importa para
 CPF, telefone, CEP e números de rua.
 
@@ -40,6 +40,7 @@ Datas, horas e contagens usam `font-variant-numeric: tabular-nums` quando ficam 
 | `--cor-fundo` | `#F2F3F4` | `#121416` | Fundo da página |
 | `--cor-superficie` | `#FFFFFF` | `#1B1E21` | Listas, painéis, janelas |
 | `--cor-superficie-2` | `#E8EAEC` | `#25292D` | Campos, áreas selecionadas, régua vazia |
+| `--cor-superficie-3` | `#D6DADE` | `#353A40` | Item ativo do menu lateral |
 | `--cor-linha` | `#D5D9DD` | `#363B40` | Divisórias e bordas |
 | `--cor-texto` | `#16191C` | `#ECEEF0` | Texto principal |
 | `--cor-texto-2` | `#545B63` | `#A6ADB5` | Texto de apoio (≥ 4.5:1 nos dois temas) |

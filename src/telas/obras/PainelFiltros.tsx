@@ -5,6 +5,7 @@ import type { DadosLoja } from '../../dados/consultas/dadosLoja';
 import { Janela } from '../../interface/Janela';
 import { Botao } from '../../interface/Botao';
 import { IconeStatus } from '../../interface/Status';
+import { Icone } from '../../interface/Icone';
 import css from './obras.module.css';
 
 interface Props {
@@ -41,9 +42,10 @@ export default function PainelFiltros({ dados, filtros, busca, hoje, aplicar, on
   const opcao = (papel: 'radio' | 'checkbox', marcado: boolean, rotulo: React.ReactNode, contagem: number | null, aoTocar: () => void, chave: string) => {
     const botao = (
       <button key={chave} type="button" role={papel} aria-checked={marcado} className={css.opcaoFiltro} onClick={aoTocar}>
-        <Indicador marcado={marcado} />
-        <span>{rotulo}</span>
+        {papel === 'checkbox' && <Indicador marcado={marcado} />}
+        <span className={css.rotuloFiltro}>{rotulo}</span>
         {contagem !== null && <span className={css.contagemFiltro}>{contagem}</span>}
+        {papel === 'radio' && <span className={css.marcaRadio}>{marcado && <Icone nome="feito" tamanho={20} />}</span>}
       </button>
     );
     return papel === 'radio' ? botao : <li key={chave}>{botao}</li>;

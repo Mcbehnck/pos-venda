@@ -1,6 +1,6 @@
 /* Tokens do design system (docs/design-system.md). Nada de valor fixo fora daqui. */
 :root {
-  --fonte: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Esquadro Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --tipo-titulo-1: 700 28px/34px var(--fonte);
   --tipo-titulo-2: 700 22px/28px var(--fonte);
@@ -67,6 +67,7 @@
   --cor-fundo: #f2f3f4;
   --cor-superficie: #ffffff;
   --cor-superficie-2: #e8eaec;
+  --cor-superficie-3: #d6dade;
   --cor-linha: #d5d9dd;
   --cor-borda-campo: #8a929a;
   --cor-texto: #16191c;
@@ -95,6 +96,7 @@
   --cor-fundo: #121416;
   --cor-superficie: #1b1e21;
   --cor-superficie-2: #25292d;
+  --cor-superficie-3: #353a40;
   --cor-linha: #363b40;
   --cor-borda-campo: #7b838c;
   --cor-texto: #eceef0;

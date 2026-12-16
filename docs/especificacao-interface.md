@@ -57,7 +57,7 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 - Amanhã: só leitura, mesma linha sem botões.
 - Pendências abertas: tipo, cliente · ambiente, botão "Resolver" (marca resolvida na hora, com aviso e "Desfazer" no aviso por 4 s).
 - Fotos dos últimos 7 dias: grade 4 colunas (celular) / 8 (computador), miniaturas 1:1, carregamento preguiçoso; toque abre o visualizador com as fotos dessa lista.
-- Computador: coluna esquerda (Atrasadas, Hoje, Amanhã) e direita (Números, Pendências, Fotos).
+- Computador: grade de 4 colunas iguais, ocupando a largura da tela. No topo, os 4 números, um por coluna, nesta ordem: Visitas atrasadas, Visitas hoje, Pendências abertas, Fotos hoje. Embaixo, a agenda (Atrasadas, Hoje, Amanhã) ocupa as 2 colunas da esquerda e as Pendências as 2 da direita. As Fotos ficam embaixo, na largura toda; a partir de 1680 px, sobem para a direita, embaixo das Pendências. As atrasadas viram linhas com Visita feita e Reagendar à direita.
 
 ### Obras
 

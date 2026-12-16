@@ -104,6 +104,10 @@
     padding-bottom: var(--esp-6);
     min-width: 0;
   }
+  /* telas que ocupam a altura da janela e rolam por dentro (Obras com lista e obra lado a lado) */
+  .conteudo:has([data-altura-janela]) {
+    padding-bottom: 0;
+  }
   .lateral {
     position: sticky;
     top: 0;
@@ -188,9 +192,8 @@
   background: var(--cor-superficie-2);
 }
 .lateralItem[aria-current='page'] {
-  background: var(--cor-superficie-2);
+  background: var(--cor-superficie-3);
   font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--marca-acao);
 }
 .lateralItem .selo {
   position: static;

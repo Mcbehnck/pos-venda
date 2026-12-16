@@ -2,9 +2,6 @@
   font: var(--tipo-titulo-2);
   margin-bottom: var(--esp-3);
 }
-.numerosComputador {
-  display: none;
-}
 .numeros {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -34,7 +31,7 @@
 .numero[data-alerta] dd {
   color: var(--cor-perigo);
 }
-.numero:not([data-alerta]):last-child dd {
+.numero:not([data-alerta]):first-child dd {
   color: var(--cor-texto-2);
 }
 .lista,
@@ -159,40 +156,86 @@
   background: none;
   border-radius: var(--raio-1);
 }
+/* Computador: uma grade de 4 colunas iguais. Os 4 números ficam cada um sobre uma coluna; a agenda ocupa as 2 da
+   esquerda (embaixo de "Visitas atrasadas" e "Visitas hoje"), as pendências as 2 da direita (embaixo de "Pendências
+   abertas" e "Fotos hoje"). Assim toda borda de bloco cai numa linha da grade. */
 @media (min-width: 900px) {
-  .dataCelular,
-  .numerosCelular {
+  .dataCelular {
     display: none;
   }
-  .numerosComputador {
-    display: block;
+  .painel {
+    --vao: var(--esp-5);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'numeros numeros numeros numeros'
+      'agenda agenda pendencias pendencias'
+      'fotos fotos fotos fotos';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--vao);
+    align-items: start;
+  }
+  .areaNumeros {
+    grid-area: numeros;
     margin-top: var(--esp-2);
   }
+  .areaAgenda {
+    grid-area: agenda;
+  }
+  .areaPendencias {
+    grid-area: pendencias;
+  }
+  .areaFotos {
+    grid-area: fotos;
+  }
   .numeros {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--vao);
+    border: 0;
+    background: transparent;
+    overflow: visible;
   }
-  .colunas {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--esp-6);
+  .numero {
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio-2);
   }
-  .fotosLargura {
-    grid-column: 1 / -1;
+  .numero[data-alerta] {
+    border-color: var(--cor-perigo);
+    box-shadow: inset 3px 0 0 var(--cor-perigo);
   }
   .grade {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+  /* atrasadas viram linhas, como as de hoje e amanhã, com as ações à direita */
+  .cartao {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    min-height: 64px;
+    padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+  }
+  .cartaoLink {
+    flex: 1;
+    min-width: 0;
+  }
+  .cartaoAcoes {
+    margin-top: 0;
+    flex: none;
+  }
+  .cartaoAcoes > * {
+    flex: none;
   }
 }
-@media (min-width: 1280px) {
-  .colunas {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-}
+/* Telas largas: as fotos sobem para a coluna das pendências, embaixo delas */
 @media (min-width: 1680px) {
-  .colunas {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .painel {
+    grid-template-areas:
+      'numeros numeros numeros numeros'
+      'agenda agenda pendencias pendencias'
+      'agenda agenda fotos fotos';
+    grid-template-rows: auto auto 1fr;
   }
   .grade {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
 }

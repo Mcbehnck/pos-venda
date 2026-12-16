@@ -6,6 +6,10 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Segunda rodada de ajustes do dono: Obras no computador não rola mais além do fim; nos Filtros, as opções de
+  escolha única mostram um visto à direita no lugar do círculo; item ativo do menu lateral só com fundo escuro, sem faixa
+  azul; Hoje reorganizado numa grade de 4 colunas alinhada aos números do dia (skill frontend-design); fonte Esquadro Sans
+  (Atkinson Hyperlegible Next com o zero sem traço, licença OFL, ver src/estilos/fontes/LEIAME.md).
 - 2026-12-16 — Ajustes pedidos pelo dono depois de testar a etapa 3: nome do dia por extenso ("Terça, 15/12"); Hoje ocupa
   telas largas, com as fotos em toda a largura embaixo; na obra, abas (Fotos, Visitas, Pendências, Ambientes, Dados) também
   no computador, no lugar do índice lateral; chave inglesa como símbolo de montador e ao lado do nome dele; ao marcar a

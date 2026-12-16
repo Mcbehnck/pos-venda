@@ -81,24 +81,24 @@ export default function Hoje() {
 
   const numeros = (
     <dl className={css.numeros} aria-label="Números do dia">
-      <div className={css.numero}>
-        <dt>Visitas hoje</dt>
-        <dd>{deHoje.length}</dd>
-      </div>
-      <div className={css.numero}>
-        <dt>Fotos hoje</dt>
-        <dd>{fotosHoje}</dd>
-      </div>
-      <div className={css.numero}>
-        <dt>Pendências abertas</dt>
-        <dd>{abertas.length}</dd>
-      </div>
       <div className={css.numero} data-alerta={atrasadas.length > 0 || undefined}>
         <dt>Visitas atrasadas</dt>
         <dd>
           {atrasadas.length > 0 && <Icone nome="alerta" tamanho={24} />}
           {atrasadas.length}
         </dd>
+      </div>
+      <div className={css.numero}>
+        <dt>Visitas hoje</dt>
+        <dd>{deHoje.length}</dd>
+      </div>
+      <div className={css.numero}>
+        <dt>Pendências abertas</dt>
+        <dd>{abertas.length}</dd>
+      </div>
+      <div className={css.numero}>
+        <dt>Fotos hoje</dt>
+        <dd>{fotosHoje}</dd>
       </div>
     </dl>
   );
@@ -230,16 +230,11 @@ export default function Hoje() {
   return (
     <Pagina titulo={titulo} topoCelular={<LogoLoja />} largura="ampla">
       <p className={css.dataCelular}>{titulo}</p>
-      <div className={css.colunas}>
-        <div className={css.esquerda}>
-          <div className={css.numerosCelular}>{numeros}</div>
-          {agenda}
-        </div>
-        <div className={css.direita}>
-          <div className={css.numerosComputador}>{numeros}</div>
-          {lateral}
-        </div>
-        <div className={css.fotosLargura}>{fotos}</div>
+      <div className={css.painel}>
+        <div className={css.areaNumeros}>{numeros}</div>
+        <div className={css.areaAgenda}>{agenda}</div>
+        <div className={css.areaPendencias}>{lateral}</div>
+        <div className={css.areaFotos}>{fotos}</div>
       </div>
       <Suspense fallback={null}>
         {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
