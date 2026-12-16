@@ -57,6 +57,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Decisões (2026-12-16, respostas do dono)
 
+- 2026-12-16: mudanças vão em rodadas. Um PR aberto por rodada recebe todas as alterações (cada push atualiza o endereço de
+  teste da Cloudflare); o dono faz o merge quando a rodada estiver completa.
+
 - Nome do produto: Esquadro (marca neutra antes do login e ícone do app instalado).
 - Proposta da etapa 1 (stack, arquitetura, banco e pontos menores) aprovada.
 - Administrador só gerencia lojas e usuários; não abre obras, clientes nem fotos.
