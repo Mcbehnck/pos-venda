@@ -2,16 +2,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px var(--esp-2) 2px 6px;
-  border-left: 3px solid var(--cor-status);
-  border-radius: var(--raio-1);
-  background: var(--cor-superficie-2);
   color: var(--cor-texto);
   font: var(--tipo-detalhe);
   white-space: nowrap;
 }
 .compacto {
-  padding: 0 6px 0 4px;
+  gap: 4px;
   font: var(--tipo-mini);
 }
 .icone {

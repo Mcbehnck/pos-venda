@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
 import { NOME_STATUS, ORDEM_STATUS, type Status } from '../../dominio/status';
-import { situacaoEtapas } from '../../dominio/visitas';
 import { formatarDataHoraRelativa, formatarDataRelativa } from '../../dominio/datas';
 import { iniciais } from '../../dominio/texto';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -13,9 +12,9 @@ import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
 import { SeloStatus, IconeStatus } from '../../interface/Status';
-import { ReguaCompacta } from '../../interface/Regua';
 import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
+import { Ficha, Fichas } from '../../interface/Escolhas';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
 import css from './obras.module.css';
@@ -34,7 +33,6 @@ function Capa({ o, d }: { o: ResumoObra; d: DadosLoja }) {
 
 function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: string; ativa: boolean }) {
   const atrasada = o.proxima && o.proxima.data < hoje;
-  const situacao = situacaoEtapas(d.visitasDaObra.get(o.id) ?? [], hoje);
   return (
     <Link to={`/obras/${o.id}`} className={css.linha} aria-current={ativa ? 'page' : undefined}>
       <Capa o={o} d={d} />
@@ -51,13 +49,9 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
         </span>
         <span className={css.segunda}>
           <SeloStatus status={o.status} compacto />
-          <ReguaCompacta situacao={situacao} />
+          {o.montadores.length > 0 && <NomeMontador selo nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />}
         </span>
-        <span className={css.terceira}>
-          {o.bairro}
-          {o.bairro && o.montadores.length > 0 && ' · '}
-          {o.montadores.length > 0 && <NomeMontador nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />}
-        </span>
+        {o.bairro && <span className={css.terceira}>{o.bairro}</span>}
       </span>
     </Link>
   );
@@ -104,15 +98,24 @@ function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLo
 
 function ResumoStatus({ contagem, ativos, alternar }: { contagem: Record<Status, number>; ativos: Status[]; alternar: (s: Status) => void }) {
   const total = ORDEM_STATUS.reduce((s, k) => s + contagem[k], 0);
+  const [aberto, setAberto] = useState(() => lerPreferencia<boolean>('resumo-aberto', false));
+  const alternarAberto = () => {
+    setAberto(!aberto);
+    gravarPreferencia('resumo-aberto', !aberto);
+  };
   return (
     <section className={css.resumo} aria-label="Resumo por status">
-      <div className={css.barra} aria-hidden="true">
-        {ORDEM_STATUS.filter((s) => contagem[s] > 0).map((s) => (
-          <span key={s} style={{ flexGrow: contagem[s], background: `var(--status-${s})` }} />
-        ))}
-        {total === 0 && <span style={{ flexGrow: 1, background: 'var(--cor-superficie-2)' }} />}
-      </div>
-      <ul className={css.statusLista}>
+      <button type="button" className={css.resumoTopo} aria-expanded={aberto} aria-controls="resumo-status" onClick={alternarAberto}>
+        <span className={css.barra} aria-hidden="true">
+          {ORDEM_STATUS.filter((s) => contagem[s] > 0).map((s) => (
+            <span key={s} style={{ flexGrow: contagem[s], background: `var(--status-${s})` }} />
+          ))}
+          {total === 0 && <span style={{ flexGrow: 1, background: 'var(--cor-superficie-2)' }} />}
+        </span>
+        <span className={css.resumoTexto}>Por status</span>
+        <Icone nome="avancar" tamanho={18} className={css.resumoSeta} />
+      </button>
+      <ul className={css.statusLista} id="resumo-status" hidden={!aberto}>
         {ORDEM_STATUS.map((s) => (
           <li key={s}>
             <button type="button" className={css.statusItem} aria-pressed={ativos.includes(s)} onClick={() => alternar(s)}>
@@ -155,15 +158,11 @@ export default function Obras() {
 
   const ativos = quantidadeFiltrosAtivos(filtros);
   const alternarStatus = (s: Status) => setFiltros({ ...filtros, status: filtros.status.includes(s) ? filtros.status.filter((x) => x !== s) : [...filtros.status, s] });
+  const alternarMontador = (m: string) => setFiltros({ ...filtros, montadores: filtros.montadores.includes(m) ? filtros.montadores.filter((x) => x !== m) : [...filtros.montadores, m] });
   const fichas: { chave: string; rotulo: string; remover: () => void }[] = dados
     ? [
         ...(filtros.proxima !== 'qualquer' ? [{ chave: 'p', rotulo: NOME_PROXIMA[filtros.proxima], remover: () => setFiltros({ ...filtros, proxima: 'qualquer' }) }] : []),
         ...filtros.status.map((s) => ({ chave: s, rotulo: NOME_STATUS[s], remover: () => alternarStatus(s) })),
-        ...filtros.montadores.map((m) => ({
-          chave: m,
-          rotulo: m === SEM_MONTADOR ? 'Sem montador' : dados.montador.get(m)?.nome ?? 'Montador',
-          remover: () => setFiltros({ ...filtros, montadores: filtros.montadores.filter((x) => x !== m) }),
-        })),
         ...filtros.cidades.map((c) => ({ chave: c, rotulo: c, remover: () => setFiltros({ ...filtros, cidades: filtros.cidades.filter((x) => x !== c) }) })),
       ]
     : [];
@@ -172,6 +171,18 @@ export default function Obras() {
     <>
       <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
       {contagem && <ResumoStatus contagem={contagem} ativos={filtros.status} alternar={alternarStatus} />}
+      {dados && dados.montadores.length > 0 && (
+        <div className={css.montadoresFichas}>
+          <Fichas rotulo="Obras por montador">
+            {[...dados.montadores.map((m) => ({ id: m.id as string, nome: m.nome.split(' ')[0]! })), { id: SEM_MONTADOR as string, nome: 'Sem montador' }].map((m) => (
+              <Ficha key={m.id} ativa={filtros.montadores.includes(m.id)} onClick={() => alternarMontador(m.id)}>
+                {m.id !== SEM_MONTADOR && <Icone nome="montador" tamanho={14} />}
+                {m.nome}
+              </Ficha>
+            ))}
+          </Fichas>
+        </div>
+      )}
       <div className={css.filtrosLinha}>
         <Botao variante="secundario" compacto icone="filtro" onClick={() => setPainel(true)}>
           {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}

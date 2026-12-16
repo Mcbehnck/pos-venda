@@ -1,15 +1,40 @@
 .resumo {
-  margin-top: var(--esp-4);
-  padding: var(--esp-3);
-  border-radius: var(--raio-2);
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-linha);
+  margin-top: var(--esp-3);
+}
+.resumoTopo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-2);
+  font: var(--tipo-apoio);
+  text-align: left;
+}
+.resumoTexto {
+  flex: none;
+}
+.resumoSeta {
+  flex: none;
+  transition: transform var(--mov-rapido) var(--curva);
+}
+.resumoTopo[aria-expanded='true'] .resumoSeta {
+  transform: rotate(90deg);
 }
 .barra {
+  flex: 1;
   display: flex;
   gap: 2px;
-  height: 12px;
-  margin-bottom: var(--esp-2);
+  height: 8px;
+}
+.statusLista {
+  margin-top: var(--esp-1);
+}
+.montadoresFichas {
+  margin-top: var(--esp-1);
 }
 .barra span {
   flex-basis: 0;
@@ -167,8 +192,9 @@
 .segunda {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-2);
+  flex-wrap: wrap;
+  gap: var(--esp-1) var(--esp-3);
+  margin: 2px 0;
 }
 .terceira {
   font: var(--tipo-apoio);

@@ -78,14 +78,17 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const semTelefone = 'Cliente sem telefone cadastrado';
   const wa = cliente ? linkWhatsapp(cliente.telefone) : null;
 
-  const comMontador = ambientes.filter((a) => a.montador_id);
+  // um selo por montador, com os ambientes dele ao lado
+  const porMontador = new Map<string, string[]>();
+  for (const a of ambientes) if (a.montador_id) porMontador.set(a.montador_id, [...(porMontador.get(a.montador_id) ?? []), a.nome]);
   const montadoresPorAmbiente =
-    comMontador.length > 0 ? (
+    porMontador.size > 0 ? (
       <>
-        {comMontador.map((a, i) => (
-          <span key={a.id}>
-            {i > 0 && ' · '}
-            {a.nome}: <NomeMontador nome={dados.montador.get(a.montador_id!)?.nome ?? ''} />
+        <span className={css.montadoresRotulo}>{porMontador.size === 1 ? 'Montador' : 'Montadores'}</span>
+        {[...porMontador].map(([mid, ambs]) => (
+          <span key={mid} className={css.montadorObra}>
+            <NomeMontador selo nome={dados.montador.get(mid)?.nome ?? ''} />
+            <span className={css.montadorAmbientes}>{ambs.join(', ')}</span>
           </span>
         ))}
       </>
@@ -170,7 +173,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           <div className={css.cabecalhoTextos}>
             <SeloStatus status={status} />
             <p className={css.endereco}>{enderecoEmLinha(obra)}</p>
-            {montadoresPorAmbiente && <p className={css.montadores}>{montadoresPorAmbiente}</p>}
+            {montadoresPorAmbiente && <div className={css.montadores}>{montadoresPorAmbiente}</div>}
           </div>
           <div className={css.contatos}>
             <Contato href={cliente ? linkLigacao(cliente.telefone) : null} icone="ligar" rotulo="Ligar" motivo={semTelefone} />
