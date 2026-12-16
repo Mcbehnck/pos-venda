@@ -1,3 +1,4 @@
+import { useComputador } from '../../app/tela';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
@@ -40,6 +41,7 @@ function detalheVisita(v: Visita, d: DadosLoja) {
 }
 
 export default function Hoje() {
+  const computador = useComputador();
   const dados = useDadosLoja();
   const hoje = useHoje();
   const avisar = useAvisos();
@@ -51,7 +53,7 @@ export default function Hoje() {
   const titulo = formatarDiaCurto(hoje);
   if (!dados) {
     return (
-      <Pagina titulo={titulo} topoCelular={<LogoLoja />}>
+      <Pagina titulo={titulo} topoCelular={<LogoLoja topo />}>
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -147,7 +149,13 @@ export default function Hoje() {
                 <Icone nome="whatsapp" />
               </a>
             )}
-            <BotaoIcone icone="feito" rotulo={`Visita feita: ${c?.nome}`} variante="secundario" onClick={() => setFeita(v.id)} />
+            {computador ? (
+              <Botao variante="secundario" compacto icone="feito" aria-label={`Visita feita: ${c?.nome}`} onClick={() => setFeita(v.id)}>
+                Feita
+              </Botao>
+            ) : (
+              <BotaoIcone icone="feito" rotulo={`Visita feita: ${c?.nome}`} variante="secundario" onClick={() => setFeita(v.id)} />
+            )}
           </span>
         )}
       </li>
@@ -242,7 +250,7 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} topoCelular={<LogoLoja />} largura="ampla">
+    <Pagina titulo={titulo} topoCelular={<LogoLoja topo />} largura="ampla">
       <p className={css.dataCelular}>{titulo}</p>
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>

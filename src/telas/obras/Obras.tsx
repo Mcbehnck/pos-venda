@@ -1,3 +1,4 @@
+import { useComputador } from '../../app/tela';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
@@ -228,7 +229,8 @@ export default function Obras() {
     </>
   );
 
-  const novaObra = (
+  const computador = useComputador();
+  const novaObra = computador ? undefined : (
     <Botao variante="principal" compacto icone="mais" onClick={() => navigate('/obras/nova')}>
       Nova obra
     </Botao>

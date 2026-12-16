@@ -21,6 +21,10 @@ título que competem entre si.
 | 6 | Obra (1920 px) | Fotos com 133 px de largura deixam a área larga quase vazia | Baixa | Miniaturas crescerem até ~180 px em telas largas |
 | 7 | Agenda | "Hoje" com aparência de desativado na semana atual | Baixa | Manter, mas com o texto "Esta semana" mais claro ou esconder o botão na semana atual |
 
+## Corrigidos no PR 6
+
+Itens 1 a 5, escolhidos pelo dono. Itens 6 e 7 ficam como estão.
+
 ## O que funciona bem
 
 - Números do dia e lista de atrasadas no topo de Hoje: a primeira coisa que a equipe precisa ver.
