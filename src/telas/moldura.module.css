@@ -58,9 +58,10 @@
   align-items: center;
   justify-content: center;
 }
+/* Fotos: só o botão, centrado na barra, sem texto embaixo (o nome fica para leitores de tela) */
 .inferiorFotos .inferiorIcone {
-  width: 52px;
-  height: 40px;
+  width: 60px;
+  height: 48px;
   border-radius: var(--raio-2);
   background: var(--marca-acao);
   color: var(--marca-acao-texto);

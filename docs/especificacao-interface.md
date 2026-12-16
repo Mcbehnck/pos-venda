@@ -23,7 +23,7 @@ Por que: a equipe usa o celular dentro da obra, com uma mão; o computador é o 
 
 - Topo (56 px): título da tela ou logo da loja (só em Hoje), botão Buscar (44 × 44). Com `env(safe-area-inset-top)`.
 - Barra de conexão logo abaixo do topo, só quando há algo a dizer (sem conexão, fotos na fila, sincronizando). Toque abre a Fila de fotos.
-- Barra inferior (64 px + `env(safe-area-inset-bottom)`): Hoje, Obras, Fotos (botão central 52 × 40, fundo `--marca-acao`, selo com a quantidade na fila), Agenda, Ajustes. Item ativo: ícone e texto em `--marca-texto`, peso 700, `aria-current="page"`.
+- Barra inferior (64 px + `env(safe-area-inset-bottom)`): Hoje, Obras, Fotos (só o botão, 60 × 48, centrado, sem texto embaixo; nome "Fotos" para leitor de tela; fundo `--marca-acao`, selo com a quantidade na fila), Agenda, Ajustes. Item ativo: ícone e texto em `--marca-texto`, peso 700, `aria-current="page"`.
 - O conteúdo termina com espaço igual à altura da barra inferior + 16 px (e + 68 px quando há botão flutuante).
 
 ### Moldura do computador
@@ -49,6 +49,8 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 - Login de loja desativada ou usuário desativado: mensagem de loja desativada; não entra.
 
 ### Hoje
+
+Número "Visitas atrasadas" é tocável quando há atrasos: com uma, abre a obra dela; com várias, desce até a lista Atrasadas.
 
 Visitas no Hoje (atrasadas, hoje, amanhã): cliente; embaixo, o nome completo da visita e o selo do montador (o da visita; sem ele, os montadores da obra). Sem bairro.
 

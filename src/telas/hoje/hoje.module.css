@@ -31,6 +31,25 @@
 .numero[data-alerta] dd {
   color: var(--cor-perigo);
 }
+/* o quadro inteiro de "Visitas atrasadas" vira área de toque */
+.numero {
+  position: relative;
+}
+.numeroAcao {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.numeroAcao:hover {
+  background: color-mix(in srgb, var(--cor-perigo) 6%, transparent);
+}
+.numeroAcao:focus-visible {
+  outline-offset: -2px;
+}
 .numero:not([data-alerta]):first-child dd {
   color: var(--cor-texto-2);
 }

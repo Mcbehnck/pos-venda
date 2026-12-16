@@ -6,6 +6,8 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Hoje: tocar em "Visitas atrasadas" leva à visita (uma: abre a obra; várias: desce até a lista). Barra
+  inferior: Fotos vira só o botão centrado, sem texto embaixo.
 - 2026-12-16 — Tema saiu de Ajustes e virou três ícones (monitor, sol, lua) na barra lateral, acima do nome do
   usuário; no celular fica no topo de Ajustes. Site publicado na Cloudflare (Workers, `wrangler.jsonc`), com
   pré-visualização por branch: cada PR ganha um endereço de teste; o site principal só muda no merge para a main.

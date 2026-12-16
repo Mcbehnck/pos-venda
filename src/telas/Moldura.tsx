@@ -126,7 +126,7 @@ export function Moldura() {
                       <Icone nome={i.icone} />
                       {i.para === '/fotos' && <SeloFila />}
                     </span>
-                    <span>{i.nome}</span>
+                    <span className={i.para === '/fotos' ? 'so-leitor' : undefined}>{i.nome}</span>
                   </NavLink>
                 </li>
               ))}
