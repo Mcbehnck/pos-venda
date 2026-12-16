@@ -6,6 +6,16 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Etapa 4, primeira rodada: projeto Supabase criado pelo dono (São Paulo, Data API e RLS automática ligadas).
+  Banco em `supabase/migrations` (tabelas da proposta da etapa 1, RLS por `minha_loja()`, chaves estrangeiras com a loja
+  para nenhum registro apontar para outra loja, conflito de agenda e horários 07:00–19:00 checados no banco, total de
+  fotos e capa por gatilho, `exclusoes` e `arquivos_a_apagar` para a sincronização, RPCs `criar_obra`,
+  `salvar_ambientes` e `registrar_visita_feita` idempotentes, buckets privados `fotos` e `marcas`, Realtime). 46 testes de
+  isolamento e regras em `supabase/testes` (Postgres local). Repositório Supabase: grava no aparelho na hora e põe a
+  alteração numa fila de saída (só os campos alterados); a sincronização envia a fila em ordem, traz o que mudou desde a
+  última vez (Realtime, ao abrir, ao voltar o sinal e a cada 5 min) e, se o servidor recusar algo, avisa e refaz o
+  aparelho com o que está no servidor. Fotos sobem direto para o Storage com progresso. supabase-js carregado sob
+  demanda (JS inicial 150 KB gzip).
 - 2026-12-16 — Selo de status sem ícone e sem filete: só o nome, sobre fundo tingido com a cor do status. Obras: mesmo
   respiro entre cliente, status e montador. Obra: "Baixar .zip", "Agendar visita" e "Nova pendência" alinhados à esquerda.
 - 2026-12-16 — Agenda do celular não rola mais a página para o lado (um texto para leitor de tela da faixa da semana
@@ -95,6 +105,13 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 - Proposta de interface da etapa 2 aprovada.
 - Branch da etapa 3: claude/etapa-3-casca.
 
+- 2026-12-16 (etapa 4): Edge Functions (criar loja, convidar e desativar usuário) ficam para a etapa 5, junto com o
+  painel do administrador, que é quem as usa. Até lá a primeira loja e a primeira conta são criadas no painel do
+  Supabase com `supabase/primeira-loja.sql`. Arquivos de fotos e obras excluídas são apagados do Storage pelo próprio app
+  a partir da lista `arquivos_a_apagar`, mantida pelo banco (sem Edge Function).
+- 2026-12-16 (etapa 4): "feita em" da visita usa a hora do aparelho no momento do registro (limitada à hora do servidor),
+  para a contagem dos 5 meses não mudar quando a visita é registrada sem sinal.
+
 ## Perguntas em aberto
 
 Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
@@ -113,5 +130,5 @@ Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
 
 1. Dono testa a casca e aprova o Pull Request da etapa 3.
 2. Depois da aprovação: roteiro de teste de usabilidade com a equipe de uma loja (design:user-research).
-3. Etapa 4: Supabase, com o passo a passo para o dono.
+3. Etapa 4: dono roda o SQL, configura os endereços de login e cria a primeira loja; depois, teste no endereço do PR.
 4. Melhoria anotada: botão Voltar do Android fechar a janela aberta em vez de sair da tela.
