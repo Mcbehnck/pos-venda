@@ -74,7 +74,8 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 - Agendar visita: tipo com "Etapa N de 6" (sugerido pré-selecionado), data, hora (seletor de horários com Manhã/Tarde/Noite), montador só se tipo = Montagem, com a agenda do dia e o aviso "Livre" ou "Ocupado às hh:mm"; conflito bloqueia "Salvar" com a mensagem de conflito. Vindo de um montador na Agenda: tipo fixo Montagem e hora = primeiro horário livre.
 - Visita feita: "Encontrou pendências?" Sim/Não; com Sim, lista de tipos da fase em caixas de marcar, cada uma com ambiente e descrição opcional; "Agendar a próxima visita" marcada com o tipo seguinte (desmarcada depois da revisão). Depois da entrega técnica, vem preenchida com Revisão programada, 5 meses depois da data da entrega técnica, às 08:00. "Salvar visita" grava tudo junto.
 - Editar ambientes: arrastar para reordenar (com botões Subir/Descer para teclado e leitor de tela), renomear, remover; remover com fotos abre "Para qual ambiente elas vão?".
-- Enviar fotos: ambiente obrigatório (fichas + "+ Novo ambiente"), legenda opcional; celular: "Galeria" e "Tirar foto", depois "Tirar outra"; computador: "Escolher arquivos" e arrastar. Aviso final conta por ambiente.
+- Enviar fotos no celular. Escolha o ambiente ou crie um novo. Com um único ambiente, a seleção é automática. Toque em "Tirar foto" e, ao voltar da câmera, preencha a legenda opcional ao lado da miniatura. A foto mais recente aparece primeiro. "Tirar outra" mantém o ambiente e inicia uma legenda vazia. A galeria também permite legenda individual. Confirme em "Enviar" para adicionar à fila.
+- No computador, a legenda vale para os próximos arquivos escolhidos ou arrastados. O aviso final informa a quantidade por ambiente.
 
 ### Fotos (escolher a obra para enviar fotos)
 

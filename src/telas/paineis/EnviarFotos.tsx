@@ -52,7 +52,11 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
   useEffect(() => {
     if (!ambiente && ambientes.length === 1) setAmbiente(ambientes[0]!.id);
   }, [ambiente, ambientes]);
-  useEffect(() => () => fotos.forEach((f) => URL.revokeObjectURL(f.url)), []);
+  const urls = useRef(new Set<string>());
+  useEffect(() => {
+    const ativas = urls.current;
+    return () => ativas.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
 
   function adicionar(arquivos: File[]) {
     const imagens = arquivos.filter((a) => a.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(a.name));
@@ -63,7 +67,12 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
       return;
     }
     setErro(null);
-    setFotos((l) => [...l, ...imagens.map((arquivo) => ({ chave: crypto.randomUUID(), arquivo, ambienteId: ambiente, legenda: legenda.trim(), url: URL.createObjectURL(arquivo) }))]);
+    const novas = imagens.map((arquivo) => {
+      const url = URL.createObjectURL(arquivo);
+      urls.current.add(url);
+      return { chave: crypto.randomUUID(), arquivo, ambienteId: ambiente, legenda: celular ? '' : legenda.trim(), url };
+    });
+    setFotos((lista) => [...lista, ...novas]);
   }
   // fotos escolhidas antes do ambiente entram assim que ele é escolhido
   useEffect(() => {
@@ -106,12 +115,12 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
     if (!obraId || fotos.length === 0) return;
     const grupos = new Map<string, Escolhida[]>();
     for (const f of fotos) {
-      const k = `${f.ambienteId}|${f.legenda}`;
+      const k = `${f.ambienteId}|${f.legenda.trim()}`;
       grupos.set(k, [...(grupos.get(k) ?? []), f]);
     }
     const ok = await salvar(async () => {
       for (const g of grupos.values()) {
-        await repo.adicionarFotos(obraId, g[0]!.ambienteId, g[0]!.legenda, g.map((f) => ({ arquivo: f.arquivo, nome: f.arquivo.name })));
+        await repo.adicionarFotos(obraId, g[0]!.ambienteId, g[0]!.legenda.trim(), g.map((f) => ({ arquivo: f.arquivo, nome: f.arquivo.name })));
       }
     });
     if (ok) {
@@ -165,17 +174,18 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
             )}
           </div>
         )}
-        <Campo rotulo="Legenda (opcional)" valor={legenda} onMudar={setLegenda} dica="Vale para as próximas fotos que você escolher." />
+        {!celular && <Campo rotulo="Legenda (opcional)" valor={legenda} onMudar={setLegenda} dica="Vale para as próximas fotos que você escolher." />}
 
         <input ref={galeria} type="file" accept="image/*" multiple hidden onChange={(e) => (adicionar([...(e.target.files ?? [])]), (e.target.value = ''))} />
         <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => (adicionar([...(e.target.files ?? [])]), (e.target.value = ''))} />
 
         {celular ? (
           <div className={css.botoes}>
+            {!ambiente && <p className={css.instrucao}>Escolha o ambiente para tirar a foto.</p>}
             <Botao variante="secundario" icone="galeria" onClick={() => galeria.current?.click()} disabled={!obraId}>
               Galeria
             </Botao>
-            <Botao variante="principal" icone="camera" onClick={() => camera.current?.click()} disabled={!obraId}>
+            <Botao variante="principal" icone="camera" onClick={() => camera.current?.click()} disabled={!obraId || !ambiente || criando}>
               {fotos.length > 0 ? 'Tirar outra' : 'Tirar foto'}
             </Botao>
           </div>
@@ -210,20 +220,31 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
         {pendentes.length > 0 && <p className={css.nota}>{pendentes.length === 1 ? '1 foto espera' : `${pendentes.length} fotos esperam`} a escolha do ambiente.</p>}
 
         {fotos.length > 0 && (
-          <ul className={css.grade} aria-label="Fotos escolhidas">
-            {fotos.map((f) => (
-              <li key={f.chave} className={css.miniatura}>
-                <img src={f.url} alt={`${f.arquivo.name}, ${ambientes.find((a) => a.id === f.ambienteId)?.nome ?? ''}`} />
-                <BotaoIcone
-                  icone="fechar"
-                  rotulo={`Tirar ${f.arquivo.name}`}
-                  variante="secundario"
-                  className={css.tirar}
-                  onClick={() => {
-                    URL.revokeObjectURL(f.url);
-                    setFotos((l) => l.filter((x) => x.chave !== f.chave));
-                  }}
-                />
+          <ul className={celular ? css.lista : css.grade} aria-label="Fotos escolhidas">
+            {(celular ? [...fotos].reverse() : fotos).map((f, indice) => (
+              <li key={f.chave}>
+                <div className={css.miniatura}>
+                  <img src={f.url} alt={`${f.arquivo.name}, ${ambientes.find((a) => a.id === f.ambienteId)?.nome ?? ''}`} />
+                  <BotaoIcone
+                    icone="fechar"
+                    rotulo={`Tirar ${f.arquivo.name}`}
+                    variante="secundario"
+                    className={css.tirar}
+                    onClick={() => {
+                      URL.revokeObjectURL(f.url);
+                      urls.current.delete(f.url);
+                      setFotos((l) => l.filter((x) => x.chave !== f.chave));
+                    }}
+                  />
+                </div>
+                {celular && (
+                  <Campo
+                    rotulo="Legenda (opcional)"
+                    dica={`Foto ${fotos.length - indice} · ${ambientes.find((a) => a.id === f.ambienteId)?.nome ?? ''}`}
+                    valor={f.legenda}
+                    onMudar={(texto) => setFotos((lista) => lista.map((item) => item === f ? { ...item, legenda: texto } : item))}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -243,6 +264,8 @@ export default function EnviarFotos({ obraId: obraInicial, ambienteId, arquivosI
             if (id && id !== obraId) {
               setObraId(id);
               setAmbiente(null);
+              urls.current.forEach((url) => URL.revokeObjectURL(url));
+              urls.current.clear();
               setFotos([]);
             }
           }}
