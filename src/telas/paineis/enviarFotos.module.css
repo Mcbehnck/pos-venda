@@ -73,3 +73,6 @@
   right: 2px;
   background: var(--cor-superficie);
 }
+
+.soltar { border-radius: var(--raio-3); background: var(--cor-fundo); }
+.grade { gap: var(--esp-2); }
