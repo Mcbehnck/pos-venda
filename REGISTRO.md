@@ -2,10 +2,14 @@
 
 ## Status
 
-Etapa 1 concluída e aprovada. Etapa 2 (proposta de interface) em andamento. Nenhum código de app escrito.
+Etapa 1 concluída e aprovada. Etapa 2: proposta de interface pronta, aguardando aprovação do dono. Nenhum código de app escrito.
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Etapa 2 entregue para aprovação: docs/design-system.md, docs/proposta-interface.md, docs/revisao-etapa-2.md e o
+  canvas https://claude.ai/artifact/Bgczoz85E8AmuNKSZK5oD7. Skills usadas: frontend-design (direção e marca), design:design-system
+  (tokens, status, regra da cor da loja, catálogo), design:ux-copy (textos), dataviz (status validados para daltonismo com o
+  script da skill; números do dia, resumo e ocupação), design:design-critique (4 correções feitas).
 - 2026-12-16 — Dono aprovou a proposta da etapa 1 e escolheu o nome Esquadro. Início da etapa 2.
 - 2026-12-16 — Skills conferidas: as 9 estão disponíveis (frontend-design, design:design-system, design:ux-copy, dataviz,
   design:design-handoff, design:design-critique, design:accessibility-review, design:user-research, design:research-synthesis).
@@ -33,7 +37,8 @@ Etapa 1 concluída e aprovada. Etapa 2 (proposta de interface) em andamento. Nen
 
 ## Perguntas em aberto
 
-(nenhuma)
+- Nova obra no celular em 5 passos (proposta) ou uma página longa?
+- Obra abre na aba Fotos (proposta)?
 
 ## Sugestões fora do escopo
 
@@ -41,5 +46,6 @@ Etapa 1 concluída e aprovada. Etapa 2 (proposta de interface) em andamento. Nen
 
 ## Próximos passos
 
-1. Fechar as respostas e registrar as decisões aqui.
-2. Etapa 2: direção visual, design system, navegação e telas.
+1. Dono aprova a etapa 2 (ou pede ajustes).
+2. Especificação das telas com design:design-handoff em docs/especificacao-interface.md.
+3. Etapa 3: casca no modo de demonstração.
