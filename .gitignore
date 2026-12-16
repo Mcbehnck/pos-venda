@@ -7,3 +7,6 @@ coverage
 
 # configuração pública do site (endereço e chave publicável do Supabase)
 !.env.production
+
+# Cache incremental do TypeScript
+*.tsbuildinfo

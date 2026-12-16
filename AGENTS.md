@@ -1,52 +1,17 @@
-# AGENTS.md — orientações para o Codex no Topus
+# Topus — instruções para o Codex
 
-## Objetivo desta fase
+O dono alterna entre Claude e Codex. Antes de trabalhar, leia integralmente [CLAUDE.md](CLAUDE.md), [REGISTRO.md](REGISTRO.md), [README.md](README.md) e todos os documentos de `docs/`. Siga as regras compartilhadas e o procedimento de retomada em CLAUDE.md. A decisão mais recente do dono prevalece. Responda objetivamente em português brasileiro.
 
-Dar continuidade ao Topus, PWA multiempresa de pós-venda e montagem de móveis planejados, com foco **exclusivamente em melhorias estéticas e de usabilidade autorizadas pelo dono**. Não alterar funcionalidades, regras de negócio, entidades, campos nem fluxos sem autorização explícita.
+## Escopo
 
-## Fontes de verdade e precedência
+- Faça apenas as mudanças solicitadas. A fase visual prioriza consistência, legibilidade, hierarquia e usabilidade. Preserve funções, fluxos, entidades, campos, integrações e dependências. Registre sugestões separadamente.
+- Confira a disponibilidade das skills listadas em CLAUDE.md a cada rodada. Se faltarem, aplique os critérios manualmente e informe as limitações.
+- Consulte `src/estilos/tokens.css`, `base.css`, componentes de `src/interface/`, telas e configurações antes de editar. Preserve os temas, a identidade de cada loja, o contraste automático, as cores semânticas e os nomes acessíveis.
+- Respeite as fronteiras de `src/app/`, `src/dominio/` e `src/dados/`. Preserve React, TypeScript estrito, Supabase com RLS, Dexie, sincronização, fotos, service worker e Cloudflare.
 
-Antes de qualquer tarefa, leia:
-1. `CLAUDE.md` — regras permanentes originais (continuam válidas).
-2. `REGISTRO.md` — histórico e decisões; **a decisão mais recente prevalece** sobre especificações antigas.
-3. `README.md` — execução, testes e modo de demonstração.
-4. Todos os arquivos de `docs/`, especialmente `design-system.md`, `especificacao-interface.md` e revisões.
+## Entrega
 
-Consulte também `src/estilos/tokens.css`, `src/estilos/base.css`, `src/interface/`, `src/telas/`, `src/app/`, `src/dados/` e as configurações antes de mudar código. Se uma orientação documental conflitar com comportamento recente aprovado e registrado, preserve a decisão mais recente e sinalize o descompasso; não “corrija” a interface para uma proposta já superada.
-
-Este arquivo é um complemento operacional para o Codex, **não substitui nem replica integralmente** o `CLAUDE.md`.
-
-## Regras invariáveis
-
-- Responda em português do Brasil, objetivamente, sem inventar resultados nem capacidades.
-- Não pressupor que clientes ou montadores usam o aplicativo; não fixar marca de uma loja no produto. Usar **ambiente**, nunca “cômodo”.
-- Preservar TypeScript estrito, regras puras e testes, React, camada de repositório, Supabase e RLS por loja, Dexie, operações offline, fila e sincronização, fotos, PWA/service worker, Cloudflare e personalização visual de cada loja.
-- Nunca acessar ou alterar dados de produção para testes visuais; usar exclusivamente o **modo de demonstração**, sem variáveis Supabase, conforme `README.md`.
-- Sem `select`, controles nativos de data/hora, `alert` ou `confirm`; reutilizar componentes existentes.
-- Em celular, formulários com digitação ocupam a página e não recebem foco automático.
-- Compatibilidade: 360, 390, 768, 1280 e 1920 px, temas claro e escuro, diversas cores de loja, teclado e movimento reduzido.
-- WCAG 2.1 AA; Lighthouse móvel ≥ 90 em Desempenho, Acessibilidade e Boas práticas; JavaScript inicial ≤ 200 KB gzip. Medir e relatar, nunca presumir conformidade.
-
-## Design e implementação
-
-- Reutilizar tokens de `src/estilos/tokens.css` e componentes de `src/interface/`. `docs/design-system.md` explica as regras de contraste, cores de status fixas, tipografia, espaçamento e interação.
-- Conservar a cor e o logo configuráveis por loja, temas claro/escuro, estados de foco e textos acessíveis. Status não pode ser comunicado apenas por cor.
-- Preferir alterações pequenas e localizadas. Evitar refatorações funcionais ou alterações de dependências em rodadas puramente visuais.
-- Respeitar as decisões visuais mais recentes de `REGISTRO.md`, inclusive quando `docs/proposta-interface.md` ou `docs/especificacao-interface.md` ainda descreverem variantes anteriores.
-- As skills `frontend-design`, `design:design-system`, `design:ux-copy`, `dataviz`, `design:design-handoff`, `design:design-critique`, `design:accessibility-review`, `design:user-research` e `design:research-synthesis` são referências históricas do Claude, **não garantia de disponibilidade no Codex**. Antes de cada rodada, verifique skills/ferramentas efetivamente instaladas, use as adequadas se disponíveis e registre as utilizadas. Se indisponíveis, aplique as regras documentadas manualmente e informe a limitação; nunca alegue ter executado skill ausente.
-
-## Fluxo de entrega
-
-1. Ler as fontes e delimitar a alteração expressamente solicitada; não adicionar funcionalidades.
-2. Trabalhar em branch própria, sem commit direto na `main`; manter **um PR por rodada**, atualizando-o enquanto durar a rodada.
-3. Realizar comparação visual antes/depois quando houver ambiente de navegador/capturas disponível; verificar responsividade, dois temas, foco e cores de loja, usando dados de demonstração.
-4. Executar `npm test`, `npm run typecheck` e `npm run build` antes de concluir; executar testes adicionais pertinentes, inclusive `npm run test:banco` apenas quando aplicável e quando houver PostgreSQL. Documentar testes não executados e o motivo.
-5. Atualizar `REGISTRO.md` a cada entrega com status, alterações, decisões, testes e limitações; histórico mais recente no topo.
-6. No PR, explicar o que mudou, como conferir no preview, resultados de testes e auditoria, capturas quando possíveis e ferramentas/skills realmente utilizadas. **Nunca fazer merge nem habilitar auto-merge na main**: isso cabe exclusivamente ao dono.
-
-## Estado conhecido na transição
-
-- `REGISTRO.md` registra etapas 1–4 entregues; etapa 5 (administração) ainda não autorizada por esta fase de design.
-- O nome passou de Esquadro a **Topus**. Chaves locais `esquadro-…` e fonte Esquadro Sans foram mantidas intencionalmente para preservar dados; não renomear sem plano de migração e autorização.
-- Há documentação histórica com instruções visuais superadas (por exemplo: largura do painel Obras, apresentação de status, organização da Agenda móvel e localização de controles de tema). Usar primeiro as decisões mais recentes do registro e o código vigente.
-- A existência de código e registros de Lighthouse não equivale a nova medição. Uma rodada sem mudança de interface não exige capturas nem métricas inventadas.
+1. Confira a branch, os commits e o PR da rodada. Use uma branch própria e um único PR por rodada. Nunca faça merge, auto-merge ou commit direto na main.
+2. Em mudanças visuais, siga o modo de demonstração do README e a matriz de revisão em `docs/especificacao-interface.md`. Capture antes e depois quando possível, mantendo dados, largura e tema. Nunca acesse produção para testes visuais.
+3. Execute `npm test`, `npm run typecheck` e o build do README. Para mudanças de banco, execute também `npm run test:banco` em PostgreSQL local. Informe o que ficou sem testar e por quê.
+4. Atualize REGISTRO.md, com a nota mais recente no topo. Descreva no PR o que mudou, como conferir, testes, auditorias, capturas e ferramentas efetivamente usadas. Não atribua medições antigas à entrega atual.

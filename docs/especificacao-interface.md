@@ -1,35 +1,12 @@
-# Especificação da interface do Topus (etapa 2, aprovada)
+# Interface do Topus
 
-Aprovada pelo dono em 2026-12-16. Feita com a skill design:design-handoff a partir do canvas
-[Esquadro — proposta de interface](https://claude.ai/artifact/Bgczoz85E8AmuNKSZK5oD7), de `docs/design-system.md` e de
-`docs/proposta-interface.md`. Guia a etapa 3. Valores sempre por token (nomes em `docs/design-system.md`).
+## 1. Navegação
 
-## 1. Estrutura geral
+Consulte [Moldura.tsx](../src/telas/Moldura.tsx), [tela.ts](../src/app/tela.ts) e o [design system](design-system.md).
 
-### Pontos de quebra
-
-| Faixa | Nome | Estrutura |
-| --- | --- | --- |
-| 360–599 px | celular | coluna única, margem lateral `--esp-4`; barra inferior de 5 itens |
-| 600–899 px | celular largo / tablet em pé | igual ao celular; conteúdo limitado a 640 px centralizado; grades de fotos com 6 colunas |
-| 900–1439 px | computador | barra lateral de 248 px + conteúdo (máx. 1040 px); obra abre em página própria |
-| ≥ 1440 px | computador largo | Obras: lista 400 px + obra ao lado; Agenda semana em largura total |
-
-Fotos da obra: 4 colunas até 520 px de largura da obra; acima disso, colunas de no mínimo 128 px. Barras de rolagem finas (8 px), na cor `--cor-borda-campo`.
-
-Por que: a equipe usa o celular dentro da obra, com uma mão; o computador é o escritório, onde lista e obra lado a lado poupam idas e voltas.
-
-### Moldura do celular
-
-- Topo (56 px): título da tela ou logo da loja (só em Hoje), botão Buscar (44 × 44). Com `env(safe-area-inset-top)`.
-- Barra de conexão logo abaixo do topo, só quando há algo a dizer (sem conexão, fotos na fila, sincronizando). Toque abre a Fila de fotos.
-- Barra inferior (64 px + `env(safe-area-inset-bottom)`): Hoje, Obras, Fotos (só o botão, 60 × 48, centrado, sem texto embaixo; nome "Fotos" para leitor de tela; fundo `--marca-acao`, selo com a quantidade na fila), Agenda, Ajustes. Item ativo: ícone e texto em `--marca-texto`, peso 700, `aria-current="page"`.
-- O conteúdo termina com espaço igual à altura da barra inferior + 16 px (e + 68 px quando há botão flutuante).
-
-### Moldura do computador
-
-- Barra lateral 248 px: logo da loja (máx. 160 × 48), "Buscar obra" com `Ctrl K` (abre Busca global), botão "Nova obra", 5 itens, rodapé com estado de sincronização e conta (avatar + nome).
-- Item ativo: fundo `--cor-superficie-2` e filete interno de 3 px em `--marca-acao`.
+- Celular até 899 px. Barra inferior com Hoje, Obras, Fotos, Agenda e Ajustes. A câmera central abre o envio na obra atual ou a escolha de obra. Preserve áreas seguras e espaço abaixo do conteúdo.
+- Computador a partir de 900 px. Cabeçalho horizontal com navegação, alternância de rótulos, busca, Nova obra, tema e conta. Fotos fica fora do menu principal do computador.
+- A partir de 1440 px, Obras pode mostrar a lista e a obra lado a lado.
 
 ### Tema
 
@@ -37,7 +14,7 @@ Por que: a equipe usa o celular dentro da obra, com uma mão; o computador é o 
 
 ## 2. Telas
 
-Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/proposta-interface.md` §4.
+Use textos curtos em português brasileiro, dirigidos à equipe da loja. Mantenha ações, mensagens e validações existentes.
 
 ### Entrar, Nova senha, Seu nome
 
@@ -54,27 +31,14 @@ Número "Visitas atrasadas" é tocável quando há atrasos: com uma, abre a obra
 
 Visitas no Hoje (atrasadas, hoje, amanhã), sempre em três linhas: cliente; nome completo da visita; quem faz a visita (selo do montador ou selo neutro "Equipe da loja"). Sem bairro.
 
-Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
-
-- Números do dia: grade 2 × 2 (celular) ou 4 × 1 (computador), separada por linhas de 1 px; número `--tipo-numero`, rótulo `--tipo-apoio` abaixo. "Visitas atrasadas" > 0 em `--cor-perigo` com ícone; = 0 em `--cor-texto-2`.
-- Atrasadas: cartão por visita com quando (em `--cor-perigo`), cliente, tipo · montador · bairro, botões "Visita feita" (principal) e "Reagendar" (secundário). Seção some quando vazia.
-- Agenda de hoje: linha com hora (tabular, 48 px), cliente, detalhe; botões WhatsApp e Visita feita (44 × 44, ícone + `aria-label`). Toque na linha abre a obra. Vazio: "Nenhuma visita hoje.".
-- Amanhã: só leitura, mesma linha sem botões.
-- Pendências abertas: tipo, cliente · ambiente, botão "Resolver" (marca resolvida na hora, com aviso e "Desfazer" no aviso por 4 s).
-- Fotos dos últimos 7 dias: grade 4 colunas (celular) / 8 (computador), miniaturas 1:1, carregamento preguiçoso; toque abre o visualizador com as fotos dessa lista.
-- Computador: grade de 4 colunas iguais, ocupando a largura da tela. No topo, os 4 números, um por coluna, nesta ordem: Visitas atrasadas, Visitas hoje, Pendências abertas, Fotos hoje. Embaixo, a agenda (Atrasadas, Hoje, Amanhã) ocupa as 2 colunas da esquerda e as Pendências as 2 da direita. As Fotos ficam embaixo, na largura toda; a partir de 1680 px, sobem para a direita, embaixo das Pendências. As atrasadas viram linhas com Visita feita e Reagendar à direita.
+Preserve a data completa, os quatro indicadores, a agenda, as pendências e as fotos recentes. Destaque atrasos com texto e cor de perigo. Mantenha as ações de visita, reagendamento, contato e resolução de pendências. Adapte os painéis à largura disponível.
 
 ### Obras
 
-- Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
-- Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
-- "Filtros · N" abre Filtros (página no celular, janela no meio da tela no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
-- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente; 2ª linha: selo de status (só o nome, fundo tingido com a cor do status); 3ª linha: selo do montador (chave inglesa + primeiros nomes, borda `--cor-borda-campo`, cantos redondos). Sem bairro. As três linhas têm o mesmo respiro entre si (6 px). Próxima visita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone) à direita, centrada na altura da linha.
-- Resumo por status: barra fina (8 px) com "Por status" e seta; ao tocar, abre as contagens por status, que filtram. Aberto ou fechado fica salvo no aparelho.
-- Topo da obra: um selo por montador (nome inteiro) com os ambientes dele ao lado.
-- Telas largas (≥ 1440 px): lista e obra lado a lado. A lista começa com 520 px; a margem entre as duas se arrasta (de 340 px até deixar 520 px para a obra), com setas do teclado (24 px por toque), Home/End, e toque duplo volta ao padrão. A largura fica salva no aparelho.
-- Lista com altura de linha fixa e rolagem virtual acima de 100 obras.
-- Estados: carregando (6 linhas-esqueleto), vazio, sem resultado com filtros ("Limpar filtros"), erro com "Tentar de novo".
+- Busca, filtros salvos, fichas removíveis e resumo por status expansível. Mantenha as contagens e os nomes dos status.
+- Lista no celular, com rolagem virtual para listas grandes. Grade de cartões no computador. Preserve capa, cliente, status, montadores e próxima visita. No computador, Nova obra já fica no cabeçalho.
+- Na visão larga, o divisor começa com 520 px para a lista. Preserve o ajuste por arraste e teclado, a restauração da largura e a preferência local.
+- Preveja carregamento, erro, lista vazia e busca sem resultados. Evite repetir ações já disponíveis.
 
 ### Filtros
 
@@ -83,7 +47,7 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 ### Nova obra (5 passos no celular)
 
 - Celular: um passo por página, indicador "Passo N de 5" + nome do passo; rodapé fixo com "Voltar" e "Continuar" (no último, "Criar obra"). Os dados ficam guardados ao voltar. Nenhum campo ganha foco ao abrir.
-- Computador: uma página com as 5 seções em coluna (máx. 720 px) e "Criar obra" no fim.
+- Computador: uma página com as 5 seções em coluna (seções largas empilhadas) e "Criar obra" no fim.
 - Passo 1 Cliente: busca por nome, CPF ou telefone; lista de resultados; "Novo cliente" abre os campos (nome, CPF, telefone, e-mail, endereço).
 - Passo 2 Endereço da obra: copiado do cliente, editável; CEP preenche rua, bairro e cidade (ViaCEP); CEP não encontrado: "CEP não encontrado. Preencha o endereço."; sem conexão: campos liberados para digitar.
 - Passo 3 Obra: fechamento do contrato, data da montagem (calendário próprio), observação.
@@ -96,8 +60,9 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 - Cabeçalho: selo de status, nome do cliente (`--tipo-titulo-2`), endereço, montadores por ambiente; Ligar, WhatsApp e Mapa (3 colunas no celular, botões à direita no computador). Sem telefone: Ligar e WhatsApp desativados com motivo.
 - Régua: celular mostra marcas numeradas 1–6 + linha "Etapa N de 6 · Nome · quando"; computador mostra nomes e datas sob cada marca. Tocar numa marca sem visita abre Agendar visita daquele tipo; com visita, abre a visita.
 - Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
-- Abas (celular): Fotos (padrão) · Visitas · Pendências · Ambientes · Dados; roláveis na horizontal, sem quebra. Computador: Fotos no centro, demais como seções acessadas pelo índice à direita.
-- Fotos: fichas de filtro por ambiente ("Todos" + cada ambiente, 44 px, sem número); grupos por ambiente com "· N fotos" no título e botão "Baixar .zip" do ambiente; grade 4 colunas (celular) / 8 (computador); "Baixar .zip" da obra no topo, à esquerda; botão flutuante "Enviar fotos" no celular; área "Arraste as fotos para cá" no computador.
+- Abas nos dois formatos. Fotos abre por padrão, seguida de Visitas, Pendências, Ambientes e Dados.
+- Fotos agrupadas por ambiente, com filtros e download ZIP. No celular, a câmera da barra inferior abre o envio diretamente. No computador, preserve o envio por arraste.
+
 - Visitas: lista por data com tipo, data, hora, montador, feita/não feita; ações Alterar, Excluir, Visita feita.
 - Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência" no topo, à esquerda (o mesmo vale para "Agendar visita" na aba Visitas).
 - Ambientes: lista ordenada com montador e implantação; "Editar ambientes".
@@ -132,8 +97,9 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 ### Ajustes, Cadastros, Conta, Painel do administrador
 
-- Tema: três ícones (monitor = Sistema, sol = Claro, lua = Escuro), grupo de opções com setas do teclado. No computador, fica na barra lateral, acima do nome do usuário, ocupando a largura da barra; no celular, no topo de Ajustes (é a única tela sem barra lateral).
-- Ajustes: no celular, Tema no topo e lista de seções (Clientes, Montadores, Conta, Sobre o app, Sair), cada uma numa página. No computador, menu fixo de 280 px à esquerda (Geral: Dados de demonstração, só no modo de demonstração; Cadastros: Clientes e Montadores, com a quantidade; Você: Conta e Sobre o app; Sair no pé) e a parte escolhida ocupando o resto da tela. Conta em duas colunas; Clientes e Montadores em grade de linhas (mínimo 320 px por coluna); modo de demonstração acrescenta "Restaurar dados de exemplo" e "Apagar todos os dados" (com confirmação de perigo; no computador, as contagens).
+- Tema do sistema, claro e escuro. Controles no cabeçalho do computador e no topo de Ajustes no celular.
+- Ajustes organiza cadastros, conta, informações do aplicativo e saída. Preserve as listas no computador e as páginas individuais no celular. Restaurar e apagar dados de exemplo são ações exclusivas da demonstração.
+
 - Clientes / Montadores: busca, linha com nome, telefone e "N obras"; formulário em página (celular) ou painel (computador); exclusão segue as regras de exclusão.
 - Conta: nome, 8 cores de avatar (botões de rádio 44 px), e-mail só leitura, "Alterar senha" (senha atual + nova), "Sair".
 - Painel do administrador: área própria, mesma moldura com itens Lojas e Sair; detalhes na etapa 5.
@@ -143,7 +109,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 | Componente | Estado | Comportamento |
 | --- | --- | --- |
 | Botão principal | normal / pressionado / foco / desativado / salvando | `--marca-acao`; pressionado escurece 8% de luminosidade; foco anel `--cor-foco` 2 px com folga 2 px; desativado 40% opacidade + motivo; salvando: texto "Salvando…" e indicador, mantém a largura |
-| Campo | normal / foco / erro / desativado | borda 1 px `--cor-borda-campo`: `#8A929A` (claro, 3.15:1) ou `#7B838C` (escuro, 4.36:1), ajustados na etapa 3 para passar 3:1; foco borda 2 px `--cor-texto`; erro borda `--cor-perigo` + mensagem abaixo ligada por `aria-describedby` |
+| Campo | livre / foco / erro | Use `--cor-borda-campo`, foco visível e mensagem ligada por `aria-describedby`. |
 | Janela de escolha | aberta / com busca / vazia | celular: folha de baixo, tela cheia, título + fechar; computador: janela 480 px; opção vazia opcional no topo ("Nenhum") |
 | Calendário | dia / semana | semana começa no domingo; "Hoje" e "Limpar data" no rodapé |
 | Horários | livre / ocupado / escolhido | ocupado riscado com texto "ocupado"; escolhido com fundo `--marca-acao` |
@@ -154,7 +120,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 - Nome de cliente longo: 1 linha com reticências na lista; quebra livre na obra.
 - Endereço sem número ou sem complemento: omite a parte vazia e o separador.
-- Obra sem fotos: capa com iniciais; aba Fotos vazia com "Nenhuma foto ainda." e "Enviar fotos".
+- Obra sem fotos: capa com iniciais; estado vazio sem botão redundante.
 - Obra sem visitas: régua toda vazada; Próximo passo "Agendar Vistoria pré".
 - Muitos ambientes (> 6): fichas de filtro roláveis.
 - Muitos montadores na agenda do celular: lista rolável; Equipe da loja sempre por último.
@@ -162,7 +128,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 - Recusa do servidor: desfaz no aparelho e mostra aviso de erro.
 - Fotos falhando: selo vermelho no botão Fotos; Fila mostra "Falhou" com Reenviar e Descartar.
 - Tela de 360 px: régua compacta, abas roláveis, números do dia 2 × 2, botões de ação lado a lado com no mínimo 44 px.
-- Tela de 1920 px: conteúdo limitado; nenhuma linha de texto acima de ~80 caracteres.
+- Tela de 1920 px: aproveitar a largura preservando a legibilidade.
 
 ## 5. Movimento
 
@@ -178,10 +144,18 @@ Com `prefers-reduced-motion: reduce`: só opacidade, sem deslocamento nem escala
 
 ## 6. Acessibilidade
 
-- Ordem de foco segue a leitura: topo, barra de conexão, conteúdo, barra inferior (celular) ou barra lateral, conteúdo (computador).
+- Ordem de foco segue a leitura: topo, barra de conexão, conteúdo, barra inferior (celular) ou cabeçalho, conteúdo (computador).
 - Ao abrir janela: foco no título; Esc fecha; foco volta para quem abriu. Ao trocar de tela: foco no título da tela.
 - Botões de ícone com `aria-label` ("Buscar obra", "WhatsApp do cliente", "Visita feita", "Baixar fotos deste ambiente em .zip").
 - Avisos em `aria-live`; barra de conexão em `role="status"`; resultados de busca anunciam a quantidade.
 - Régua: `<ol>` com o estado de cada etapa em texto.
 - Contraste conferido com cores de loja claras, escuras e saturadas (regra em `docs/design-system.md`).
 - Tudo por teclado, inclusive reordenar ambientes (Subir/Descer) e o visualizador (setas, +/−, Esc).
+
+## 7. Revisão de mudanças visuais
+
+Use dados de demonstração em 360, 390, 768, 1280 e 1920 px, nos dois temas. Verifique também 900 e 1440 px se alterar a navegação ou o painel de Obras. Compare antes e depois com as mesmas condições.
+
+- Teste cores de loja claras, escuras e saturadas, nomes longos, listas vazias, erros e fila offline. Confira alvos de 44 px, teclado, foco, leitura por tecnologia assistiva e movimento reduzido.
+- Confira WCAG 2.1 AA com revisão manual e automação disponível. No build de demonstração, meça o JavaScript inicial (até 200 KB gzip) e o Lighthouse móvel (mínimo de 90 em Desempenho, Acessibilidade e Boas práticas).
+- Registre escopo, resultados e lacunas no PR. Diferencie testes automáticos, inspeção visual e medições.
