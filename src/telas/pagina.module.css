@@ -146,3 +146,11 @@
  .corpo, .pagina[data-largura='larga'] .corpo, .pagina[data-largura='total'] .corpo, .pagina[data-largura='ampla'] .corpo { padding-inline: var(--esp-5); }
  .secaoTopo { border-bottom: 1px solid var(--cor-linha); }
 }
+
+/* Um só eixo de margens para títulos e conteúdo, inclusive Agenda total. */
+@media (min-width: 900px) {
+  .pagina[data-largura] .topo { max-width: none; padding: var(--esp-3) var(--esp-5); min-height: var(--altura-topo); }
+  .pagina[data-largura] .corpo { max-width: none; padding-inline: var(--esp-5); }
+  .secaoTopo { min-height: var(--toque-min); }
+  .secaoTitulo { min-width: 0; overflow-wrap: anywhere; }
+}
