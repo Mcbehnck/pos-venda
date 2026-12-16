@@ -78,17 +78,23 @@ export default function Agenda() {
             const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
             return (
               <td key={d} className={css.celula} data-hoje={d === hoje || undefined}>
-                <Ocupacao visitas={vs} />
-                <ul className={css.visitasCelula}>
-                  {vs.map((v) => (
-                    <li key={v.id}>
-                      <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
-                        <span className="tabular">{v.hora}</span> {nomeCliente(dados, v)}
-                        <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {vs.length > 0 && (
+                  <>
+                    <Ocupacao visitas={vs} />
+                    <ul className={css.visitasCelula}>
+                      {vs.map((v) => (
+                        <li key={v.id}>
+                          <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
+                            <span>
+                              <span className={[css.horaVisita, 'tabular'].join(' ')}>{v.hora}</span> {nomeCliente(dados, v)}
+                            </span>
+                            <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <button type="button" className={css.agendarCelula} onClick={() => setPedido({ montadorId: g.id, data: d })} aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}>
                   + Agendar
                 </button>
@@ -142,19 +148,39 @@ export default function Agenda() {
       );
     } else {
       const doDia = agendaDoDia(dados.visitas, dia);
-      const linha = dados.visitas.filter((v) => v.data === dia).sort((a, b) => a.hora.localeCompare(b.hora));
-      const cartaoGrupo = (g: { id: Id | null; nome: string }) => {
+      // cada montador (e a Equipe da loja) é uma linha: nome, ocupação e as visitas do dia logo embaixo
+      const linhaGrupo = (g: { id: Id | null; nome: string }) => {
         const vs = doDia.get(g.id) ?? [];
         return (
-          <li key={g.id ?? 'equipe'} className={css.cartao}>
-            <div className={css.cartaoTopo}>
-              <span className={css.cartaoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
-              <Botao variante="secundario" compacto onClick={() => setPedido({ montadorId: g.id, data: dia })}>
-                Agendar
-              </Botao>
+          <li key={g.id ?? 'equipe'} className={css.grupo}>
+            <div className={css.grupoTopo}>
+              <span className={css.grupoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
+              {vs.length === 0 && <span className={css.livre}>Livre</span>}
+              <BotaoIcone icone="mais" rotulo={`Agendar para ${g.nome}`} onClick={() => setPedido({ montadorId: g.id, data: dia })} />
             </div>
-            <Ocupacao visitas={vs} />
-            <p className={css.cartaoResumo}>{vs.length === 0 ? 'Livre' : vs.map((v) => v.hora).join(' · ')}</p>
+            {vs.length > 0 && (
+              <>
+                <div className={css.ocupacaoGrupo}>
+                  <Ocupacao visitas={vs} />
+                </div>
+                <ul className={css.visitasGrupo}>
+                  {vs.map((v) => (
+                    <li key={v.id}>
+                      <Link to={`/obras/${v.obra_id}`} className={css.itemTempo} data-feita={v.feita || undefined}>
+                        <span className={[css.horaTempo, 'tabular'].join(' ')}>{v.hora}</span>
+                        <span className={css.textosTempo}>
+                          <strong>{nomeCliente(dados, v)}</strong>
+                          <span>
+                            {etapa(v.tipo).nome}
+                            {v.feita && ' · feita'}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </li>
         );
       };
@@ -179,29 +205,8 @@ export default function Agenda() {
           </ul>
           <h2 className={css.diaTitulo}>{formatarDiaCurto(dia)}</h2>
           <h3 className={css.grupoTitulo}>Montadores</h3>
-          <ul className={css.cartoes}>{grupos.filter((g) => g.id !== null).map(cartaoGrupo)}</ul>
-          <ul className={[css.cartoes, css.cartoesEquipe].join(' ')}>{grupos.filter((g) => g.id === null).map(cartaoGrupo)}</ul>
-          <h2 className={css.diaTitulo}>Linha do tempo</h2>
-          {linha.length === 0 ? (
-            <p className={css.vazio}>Nenhuma visita neste dia.</p>
-          ) : (
-            <ol className={css.linhaTempo}>
-              {linha.map((v) => (
-                <li key={v.id}>
-                  <Link to={`/obras/${v.obra_id}`} className={css.itemTempo} data-feita={v.feita || undefined}>
-                    <span className={[css.horaTempo, 'tabular'].join(' ')}>{v.hora}</span>
-                    <span className={css.textosTempo}>
-                      <strong>{nomeCliente(dados, v)}</strong>
-                      <span>
-                        {etapa(v.tipo).curto} · {v.montador_id ? <NomeMontador nome={dados.montador.get(v.montador_id)?.nome ?? ''} /> : EQUIPE}
-                        {v.feita && ' · feita'}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          )}
+          <ul className={css.grupos}>{grupos.filter((g) => g.id !== null).map(linhaGrupo)}</ul>
+          <ul className={[css.grupos, css.gruposEquipe].join(' ')}>{grupos.filter((g) => g.id === null).map(linhaGrupo)}</ul>
         </>
       );
     }

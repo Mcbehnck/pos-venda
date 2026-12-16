@@ -24,20 +24,23 @@ const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
 const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
 const Visualizador = lazy(() => import('../obra/Visualizador'));
 
+/** Visita no Hoje: nome completo da visita e o montador em selo (o da visita; sem ele, os montadores da obra).
+    Sem bairro, para ler de relance. */
 function detalheVisita(v: Visita, d: DadosLoja) {
-  const obra = d.obra.get(v.obra_id);
-  const montador = v.montador_id ? d.montador.get(v.montador_id)?.nome : null;
+  const montador = v.montador_id
+    ? d.montador.get(v.montador_id)?.nome
+    : d.resumos
+        .find((r) => r.id === v.obra_id)
+        ?.montadores.map((m) => m.nome)
+        .join(', ');
   return (
-    <>
-      {etapa(v.tipo).curto}
-      {montador && (
-        <>
-          {' · '}
-          <NomeMontador nome={montador} />
-        </>
-      )}
-      {obra?.bairro && ` · ${obra.bairro}`}
-    </>
+    <span className={css.detalhe}>
+      <span className={css.tipo}>
+        {etapa(v.tipo).nome}
+        {v.feita && <span className={css.feita}> · feita</span>}
+      </span>
+      {montador && <NomeMontador selo nome={montador} />}
+    </span>
   );
 }
 
@@ -112,10 +115,7 @@ export default function Hoje() {
           <span className={[css.hora, 'tabular'].join(' ')}>{v.hora}</span>
           <span className={css.linhaTextos}>
             <span className={css.cliente}>{c?.nome}</span>
-            <span className={css.detalhe}>
-              {detalheVisita(v, dados)}
-              {v.feita && ' · feita'}
-            </span>
+            {detalheVisita(v, dados)}
           </span>
         </Link>
         {comAcoes && !v.feita && (
@@ -154,7 +154,7 @@ export default function Hoje() {
                       <Icone nome="alerta" tamanho={16} /> {formatarDataRelativa(v.data, hoje)}, {v.hora}
                     </span>
                     <span className={css.cliente}>{c?.nome}</span>
-                    <span className={css.detalhe}>{detalheVisita(v, dados)}</span>
+                    {detalheVisita(v, dados)}
                   </Link>
                   <div className={css.cartaoAcoes}>
                     <Botao variante="principal" compacto onClick={() => setFeita(v.id)}>
@@ -191,7 +191,7 @@ export default function Hoje() {
                 <Link to={`/obras/${p.obra_id}`} className={css.linhaLink}>
                   <span className={css.linhaTextos}>
                     <span className={css.cliente}>{nomeDoTipo(p.tipo)}</span>
-                    <span className={css.detalhe}>
+                    <span className={css.detalhePendencia}>
                       {cliente(p.obra_id)?.nome} · {dados.ambiente.get(p.ambiente_id)?.nome}
                     </span>
                   </span>

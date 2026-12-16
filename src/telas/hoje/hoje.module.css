@@ -86,7 +86,21 @@
   white-space: nowrap;
 }
 .detalhe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-2);
+  margin-top: 2px;
+}
+.detalhePendencia {
   font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.tipo {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto);
+}
+.feita {
   color: var(--cor-texto-2);
 }
 .acoesLinha {

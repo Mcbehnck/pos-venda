@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
 import { NOME_STATUS, ORDEM_STATUS, type Status } from '../../dominio/status';
@@ -16,6 +16,7 @@ import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
+import { Divisor, LARGURA_LISTA_PADRAO } from './Divisor';
 import css from './obras.module.css';
 
 const PainelFiltros = lazy(() => import('./PainelFiltros'));
@@ -140,6 +141,8 @@ export default function Obras() {
   const [busca, setBusca] = useState('');
   const [filtros, setFiltrosEstado] = useState<Filtros>(() => ({ ...FILTROS_PADRAO, ...lerPreferencia<Partial<Filtros>>('filtros-obras', {}) }));
   const [painel, setPainel] = useState(false);
+  const [larguraLista, setLarguraLista] = useState(() => lerPreferencia<number>('largura-lista', LARGURA_LISTA_PADRAO));
+  useEffect(() => gravarPreferencia('largura-lista', larguraLista), [larguraLista]);
   const setFiltros = (f: Filtros) => {
     setFiltrosEstado(f);
     gravarPreferencia('filtros-obras', f);
@@ -241,12 +244,13 @@ export default function Obras() {
 
   if (tela === 'largo') {
     return (
-      <div className={css.dividido} data-altura-janela>
+      <div className={css.dividido} data-altura-janela style={{ '--largura-lista': `${larguraLista}px` } as CSSProperties}>
         <div className={css.colunaLista}>
           <Pagina titulo="Obras" acoes={novaObra} largura="coluna">
             {conteudoLista}
           </Pagina>
         </div>
+        <Divisor largura={larguraLista} onMudar={setLarguraLista} />
         <div className={css.colunaObra}>
           {id ? (
             <Suspense fallback={null}>

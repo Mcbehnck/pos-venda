@@ -50,6 +50,8 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 
 ### Hoje
 
+Visitas no Hoje (atrasadas, hoje, amanhã): cliente; embaixo, o nome completo da visita e o selo do montador (o da visita; sem ele, os montadores da obra). Sem bairro.
+
 Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
 
 - Números do dia: grade 2 × 2 (celular) ou 4 × 1 (computador), separada por linhas de 1 px; número `--tipo-numero`, rótulo `--tipo-apoio` abaixo. "Visitas atrasadas" > 0 em `--cor-perigo` com ícone; = 0 em `--cor-texto-2`.
@@ -68,6 +70,7 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 - Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente e próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone); 2ª linha: status (ícone colorido + nome); 3ª linha: bairro e, no canto direito, selo do montador (chave inglesa + primeiro nome, borda `--cor-borda-campo`, cantos redondos).
 - Resumo por status: barra fina (8 px) com "Por status" e seta; ao tocar, abre as contagens por status, que filtram. Aberto ou fechado fica salvo no aparelho.
 - Topo da obra: um selo por montador (nome inteiro) com os ambientes dele ao lado.
+- Telas largas (≥ 1440 px): lista e obra lado a lado. A lista começa com 520 px; a margem entre as duas se arrasta (de 340 px até deixar 520 px para a obra), com setas do teclado (24 px por toque), Home/End, e toque duplo volta ao padrão. A largura fica salva no aparelho.
 - Lista com altura de linha fixa e rolagem virtual acima de 100 obras.
 - Estados: carregando (6 linhas-esqueleto), vazio, sem resultado com filtros ("Limpar filtros"), erro com "Tentar de novo".
 
@@ -118,8 +121,8 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, os cartões dos montadores sob o título "Montadores" e, depois de um espaço de 24 px, o cartão "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
-- Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima); cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
+- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e as visitas do dia embaixo (hora, cliente, nome completo da visita). Sem linha do tempo separada.
+- Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima). Só linhas horizontais; dias em `--cor-texto-2`, hoje em negrito com sublinhado e coluna levemente tingida. Faixa de ocupação (4 px) só nas células com visitas; cada visita: hora em negrito + cliente, tipo embaixo. Passar o mouse numa célula mostra "+ Agendar".
 
 ### Busca global
 
