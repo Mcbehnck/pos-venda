@@ -12,16 +12,27 @@ Nenhum código escrito.
   Usada frontend-design para as opções de nome e marca neutra. Proposta da etapa 1 escrita:
   https://claude.ai/artifact/RXmXMHfVbtTun8CmZxPkQH. Perguntas enviadas ao dono.
 
-## Decisões
+## Decisões (2026-12-16, respostas do dono)
 
-(nenhuma fechada ainda)
+- Uma loja por login (sem vínculo de uma pessoa a várias lojas).
+- Só o administrador convida e desativa usuários.
+- Um endereço de site para todas as lojas; marca da loja aparece depois do login.
+- Montador fica só no ambiente (a obra não tem montador próprio). Uma visita de montagem por montador cobre os ambientes dele naquela obra.
+- "Entrega" = entrega técnica (etapa 5): antes dela, problema é pendência; depois, assistência. Os 5 meses contam de quando ela foi feita.
+- Revisão programada = etapa 6, visita criada sozinha 5 meses após a entrega técnica feita, sem montador, hora inicial 08:00 ajustável.
+- Três categorias de problema: pendência do cliente (antes da montagem, tipos atuais do cliente), pendência de montagem (até a entrega técnica)
+  e assistência (depois). Pendência de montagem e assistência usam os 5 tipos de montagem.
+  Status Assistência = assistência aberta; Obra com pendência = qualquer pendência aberta (cliente ou montagem).
+- Implantação cria status novo "Em produção": pelo menos um ambiente com data de implantação até hoje e nenhuma visita feita;
+  visita feita ou pendência passam na frente. Ordem proposta: Aguardando vistoria, Em produção, Obra com pendência, Liberada, Em montagem, Assistência, Concluída.
+- Link do mapa usa rua, número, bairro, cidade e CEP (sem estado fixo).
+- Conflitos: última gravação vence, por campo; exclusão vence edição.
 
 ## Perguntas em aberto
 
-Multiempresa: nome e marca neutra; pessoa em mais de uma loja; administrador abre dados da loja; equipe convida colegas; endereço do site.
-Ambientes: montador na obra e visitas de montagem; o que é "entrega"; revisão programada; problemas do cliente antes da montagem;
-status com as novas definições e tipos de pendência e assistência; implantação muda o status.
-Outros: estado no link do mapa; regra de conflitos.
+- Nome do produto (dono vai informar um nome próprio).
+- Administrador pode abrir dados de uma loja para suporte?
+- Aprovação da proposta de stack, arquitetura e banco.
 
 ## Sugestões fora do escopo
 
