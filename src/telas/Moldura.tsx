@@ -40,6 +40,7 @@ export function Moldura() {
   const hoje = useHoje();
   const navegar = useNavegarFotos();
   const [busca, setBusca] = useState(false);
+  const [compacta, setCompacta] = useState(false);
   const [envio, setEnvio] = useState<{ obraId?: string; ambienteId?: string } | null>(null);
   const local = useLocation();
 
@@ -69,7 +70,7 @@ export function Moldura() {
   return (
     <ProvedorDadosLoja hoje={hoje}>
       <ContextoAcoes.Provider value={acoes}>
-        <div className={css.app}>
+        <div className={css.app} data-compacta={compacta || undefined}>
           <a href="#conteudo" className={css.pular}>
             Pular para o conteúdo
           </a>
@@ -77,19 +78,20 @@ export function Moldura() {
             <div className={css.lateralLogo}>
               <MarcaProduto compacta />
             </div>
+            <button type="button" className={css.recolher} aria-expanded={!compacta} aria-label={compacta ? "Expandir navegação" : "Recolher navegação"} onClick={() => setCompacta(v => !v)}>{compacta ? "»" : "« Recolher"}</button>
             <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)}>
               <Icone nome="buscar" tamanho={20} />
               <span>Buscar obra</span>
               <kbd>Ctrl K</kbd>
             </button>
             <NavLink to="/obras/nova" className={css.novaObra}>
-              <Icone nome="mais" tamanho={20} /> Nova obra
+              <Icone nome="mais" tamanho={20} /> <span>Nova obra</span>
             </NavLink>
             <nav aria-label="Principal">
               <ul className={css.lateralLista}>
                 {ITENS.map((i) => (
                   <li key={i.para}>
-                    <NavLink to={i.para} end={i.fim} className={css.lateralItem} onClick={i.para === '/fotos' ? fotos : undefined}>
+                    <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome} onClick={i.para === '/fotos' ? fotos : undefined}>
                       <Icone nome={i.icone} />
                       <span>{i.nome}</span>
                       {i.para === '/fotos' && <SeloFila />}
@@ -101,7 +103,7 @@ export function Moldura() {
             <div className={css.lateralRodape}>
               <BarraConexao lateral />
               <SeletorTema />
-              <NavLink to="/ajustes/conta" className={css.conta}>
+              <NavLink to="/ajustes/conta" className={css.conta} title={`${usuario.nome || usuario.email} — ${loja.nome}`}>
                 <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
                 <span className={css.contaIdentidade}>
                   <span className={css.contaNome}>{usuario.nome || usuario.email}</span>
