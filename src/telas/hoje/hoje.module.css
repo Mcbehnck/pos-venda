@@ -366,3 +366,17 @@
   .painel { grid-template-areas: 'numeros numeros numeros numeros' 'agenda agenda agenda agenda' 'pendencias pendencias fotos fotos'; }
   .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (min-width: 900px) {
+ .cabecalho { margin-top: 0; margin-bottom: var(--esp-3); }
+ .numero { gap: var(--esp-2); padding: var(--esp-3); }
+ .numeros { gap: var(--esp-3); }
+ .painel { column-gap: var(--esp-3); grid-template-rows: auto auto auto; }
+ .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); margin-top: var(--esp-3); }
+ .vazio { padding: var(--esp-2); gap: var(--esp-1); }
+ .vazio svg { padding: var(--esp-1); }
+ .linha { min-height: 56px; }
+}
+@media (min-width: 1200px) {
+ .painel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
+}
