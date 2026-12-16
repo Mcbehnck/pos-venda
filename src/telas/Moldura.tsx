@@ -8,7 +8,7 @@ import { Icone, type NomeIcone } from '../interface/Icone';
 import { Avatar } from '../interface/Avatar';
 import { BarraConexao, resumoFila } from '../interface/BarraConexao';
 import { ContextoAcoes, type AcoesGlobais } from './acoes';
-import { LogoLoja } from './LogoLoja';
+import { MarcaProduto } from './acesso/MarcaProduto';
 import css from './moldura.module.css';
 
 const BuscaGlobal = lazy(() => import('./busca/BuscaGlobal'));
@@ -36,7 +36,7 @@ function SeloFila() {
 
 /** Moldura do app: barra inferior no celular, barra lateral no computador. */
 export function Moldura() {
-  const { usuario } = useSessaoAtiva();
+  const { usuario, loja } = useSessaoAtiva();
   const hoje = useHoje();
   const navegar = useNavegarFotos();
   const [busca, setBusca] = useState(false);
@@ -75,7 +75,7 @@ export function Moldura() {
           </a>
           <aside className={css.lateral} aria-label="Navegação">
             <div className={css.lateralLogo}>
-              <LogoLoja />
+              <MarcaProduto compacta />
             </div>
             <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)}>
               <Icone nome="buscar" tamanho={20} />
@@ -103,7 +103,10 @@ export function Moldura() {
               <SeletorTema />
               <NavLink to="/ajustes/conta" className={css.conta}>
                 <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
-                <span className={css.contaNome}>{usuario.nome || usuario.email}</span>
+                <span className={css.contaIdentidade}>
+                  <span className={css.contaNome}>{usuario.nome || usuario.email}</span>
+                  <span className={css.contaLoja}>{loja.nome}</span>
+                </span>
               </NavLink>
             </div>
           </aside>
