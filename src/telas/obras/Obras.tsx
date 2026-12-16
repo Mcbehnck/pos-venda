@@ -14,7 +14,6 @@ import { Icone } from '../../interface/Icone';
 import { SeloStatus, IconeStatus } from '../../interface/Status';
 import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
-import { Ficha, Fichas } from '../../interface/Escolhas';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
 import css from './obras.module.css';
@@ -49,9 +48,11 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
         </span>
         <span className={css.segunda}>
           <SeloStatus status={o.status} compacto />
+        </span>
+        <span className={css.terceira}>
+          <span className={css.bairro}>{o.bairro}</span>
           {o.montadores.length > 0 && <NomeMontador selo nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />}
         </span>
-        {o.bairro && <span className={css.terceira}>{o.bairro}</span>}
       </span>
     </Link>
   );
@@ -158,11 +159,15 @@ export default function Obras() {
 
   const ativos = quantidadeFiltrosAtivos(filtros);
   const alternarStatus = (s: Status) => setFiltros({ ...filtros, status: filtros.status.includes(s) ? filtros.status.filter((x) => x !== s) : [...filtros.status, s] });
-  const alternarMontador = (m: string) => setFiltros({ ...filtros, montadores: filtros.montadores.includes(m) ? filtros.montadores.filter((x) => x !== m) : [...filtros.montadores, m] });
   const fichas: { chave: string; rotulo: string; remover: () => void }[] = dados
     ? [
         ...(filtros.proxima !== 'qualquer' ? [{ chave: 'p', rotulo: NOME_PROXIMA[filtros.proxima], remover: () => setFiltros({ ...filtros, proxima: 'qualquer' }) }] : []),
         ...filtros.status.map((s) => ({ chave: s, rotulo: NOME_STATUS[s], remover: () => alternarStatus(s) })),
+        ...filtros.montadores.map((m) => ({
+          chave: m,
+          rotulo: m === SEM_MONTADOR ? 'Sem montador' : dados.montador.get(m)?.nome ?? 'Montador',
+          remover: () => setFiltros({ ...filtros, montadores: filtros.montadores.filter((x) => x !== m) }),
+        })),
         ...filtros.cidades.map((c) => ({ chave: c, rotulo: c, remover: () => setFiltros({ ...filtros, cidades: filtros.cidades.filter((x) => x !== c) }) })),
       ]
     : [];
@@ -171,18 +176,6 @@ export default function Obras() {
     <>
       <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
       {contagem && <ResumoStatus contagem={contagem} ativos={filtros.status} alternar={alternarStatus} />}
-      {dados && dados.montadores.length > 0 && (
-        <div className={css.montadoresFichas}>
-          <Fichas rotulo="Obras por montador">
-            {[...dados.montadores.map((m) => ({ id: m.id as string, nome: m.nome.split(' ')[0]! })), { id: SEM_MONTADOR as string, nome: 'Sem montador' }].map((m) => (
-              <Ficha key={m.id} ativa={filtros.montadores.includes(m.id)} onClick={() => alternarMontador(m.id)}>
-                {m.id !== SEM_MONTADOR && <Icone nome="montador" tamanho={14} />}
-                {m.nome}
-              </Ficha>
-            ))}
-          </Fichas>
-        </div>
-      )}
       <div className={css.filtrosLinha}>
         <Botao variante="secundario" compacto icone="filtro" onClick={() => setPainel(true)}>
           {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}

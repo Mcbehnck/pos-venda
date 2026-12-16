@@ -65,7 +65,9 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 - Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
 - Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
 - "Filtros · N" abre Filtros (página no celular, janela no meio da tela no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
-- Linha da obra (72–88 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`), cliente, próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone), selo de status, bairro · montadores, régua compacta (6 traços de 4 px).
+- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente e próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone); 2ª linha: status (ícone colorido + nome); 3ª linha: bairro e, no canto direito, selo do montador (chave inglesa + primeiro nome, borda `--cor-borda-campo`, cantos redondos).
+- Resumo por status: barra fina (8 px) com "Por status" e seta; ao tocar, abre as contagens por status, que filtram. Aberto ou fechado fica salvo no aparelho.
+- Topo da obra: um selo por montador (nome inteiro) com os ambientes dele ao lado.
 - Lista com altura de linha fixa e rolagem virtual acima de 100 obras.
 - Estados: carregando (6 linhas-esqueleto), vazio, sem resultado com filtros ("Limpar filtros"), erro com "Tentar de novo".
 

@@ -33,9 +33,7 @@
 .statusLista {
   margin-top: var(--esp-1);
 }
-.montadoresFichas {
-  margin-top: var(--esp-1);
-}
+
 .barra span {
   flex-basis: 0;
   min-width: 4px;
@@ -197,8 +195,15 @@
   margin: 2px 0;
 }
 .terceira {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
+}
+.bairro {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

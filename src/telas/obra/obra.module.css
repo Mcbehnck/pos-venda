@@ -23,9 +23,6 @@
   margin-top: var(--esp-2);
   font: var(--tipo-apoio);
 }
-.montadoresRotulo {
-  color: var(--cor-texto-2);
-}
 .montadorObra {
   display: inline-flex;
   align-items: center;

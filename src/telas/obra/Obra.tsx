@@ -84,7 +84,6 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const montadoresPorAmbiente =
     porMontador.size > 0 ? (
       <>
-        <span className={css.montadoresRotulo}>{porMontador.size === 1 ? 'Montador' : 'Montadores'}</span>
         {[...porMontador].map(([mid, ambs]) => (
           <span key={mid} className={css.montadorObra}>
             <NomeMontador selo nome={dados.montador.get(mid)?.nome ?? ''} />
