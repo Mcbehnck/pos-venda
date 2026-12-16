@@ -14,6 +14,7 @@ Nenhum código escrito.
 
 ## Decisões (2026-12-16, respostas do dono)
 
+- Administrador só gerencia lojas e usuários; não abre obras, clientes nem fotos.
 - Uma loja por login (sem vínculo de uma pessoa a várias lojas).
 - Só o administrador convida e desativa usuários.
 - Um endereço de site para todas as lojas; marca da loja aparece depois do login.
@@ -31,7 +32,6 @@ Nenhum código escrito.
 ## Perguntas em aberto
 
 - Nome do produto (dono vai informar um nome próprio).
-- Administrador pode abrir dados de uma loja para suporte?
 - Aprovação da proposta de stack, arquitetura e banco.
 
 ## Sugestões fora do escopo
