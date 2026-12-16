@@ -175,5 +175,5 @@
   opacity: 0.85;
 }
 
-.vazio { background: var(--cor-superficie); border: 1px dashed var(--cor-linha); border-radius: var(--raio-3); font: var(--tipo-apoio); }
+.vazio { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); font: var(--tipo-apoio); }
 .miniatura, .miniaturaVazia { border-radius: var(--raio-2); }

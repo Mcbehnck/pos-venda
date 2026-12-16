@@ -327,7 +327,6 @@
 }
 .vazio {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -335,12 +334,6 @@
   padding: var(--esp-5) var(--esp-2);
   color: var(--cor-texto-2);
   font: var(--tipo-apoio);
-}
-.vazio svg {
-  box-sizing: content-box;
-  padding: var(--esp-3);
-  background: var(--cor-superficie-2);
-  border-radius: var(--raio-3);
 }
 .vazio strong { font: var(--tipo-corpo-forte); color: var(--cor-texto); }
 .areaAgenda, .areaPendencias, .areaFotos { min-width: 0; }
@@ -373,8 +366,6 @@
  .numeros { gap: var(--esp-3); }
  .painel { column-gap: var(--esp-3); grid-template-rows: auto auto auto; }
  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); margin-top: var(--esp-3); }
- .vazio { padding: var(--esp-2); gap: var(--esp-1); }
- .vazio svg { padding: var(--esp-1); }
  .linha { min-height: 56px; }
 }
 @media (min-width: 1200px) {
@@ -387,8 +378,6 @@
 .numero dt { font-weight: 600; }
 .numero dd { font-size: 36px; line-height: 1.1; }
 .areaAgenda > section, .areaPendencias > section, .areaFotos > section { border-radius: var(--raio-2); }
-.vazio { align-items: flex-start; text-align: left; }
-.vazio svg { background: transparent; padding: 0; }
 @media (min-width: 900px) {
  .numeros { grid-template-columns: repeat(4,minmax(0,1fr)); }
  .painel { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
@@ -403,8 +392,6 @@
 .linhaLink { padding-left: var(--esp-2); }
 .lista { border-radius: var(--raio-2); }
 .detalhePendencia { overflow-wrap: anywhere; }
-.vazio { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
-.vazio p { flex-basis: 100%; }
 @container (max-width: 460px) {
   .linha, .cartao { flex-wrap: wrap; padding: var(--esp-2); }
   .linhaLink { flex-basis: 100%; padding: var(--esp-1) 0; }
