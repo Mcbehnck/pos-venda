@@ -21,10 +21,12 @@ interface Props {
   tipo?: TipoVisita;
   /** vindo de um montador na Agenda: tipo fixo Montagem e 1º horário livre */
   doMontador?: { montadorId: Id | null; data: string };
+  /** data já escolhida (Agenda, Equipe da loja) */
+  data?: string;
   onFechar: () => void;
 }
 
-export default function AgendarVisita({ obraId, visitaId, tipo, doMontador, onFechar }: Props) {
+export default function AgendarVisita({ obraId, visitaId, tipo, doMontador, data, onFechar }: Props) {
   const dados = useDadosLoja()!;
   const avisar = useAvisos();
   const { salvando, erro, salvar } = useSalvar();
@@ -40,7 +42,7 @@ export default function AgendarVisita({ obraId, visitaId, tipo, doMontador, onFe
       return { tipo: 'montagem', data: doMontador.data, hora: primeiroHorarioLivre(ocupados), montador_id: doMontador.montadorId };
     }
     const t = tipo ?? sugerido;
-    return { tipo: t, data: null, hora: null, montador_id: levaMontador(t) ? montadorSugerido(obraId) : null };
+    return { tipo: t, data: data ?? null, hora: null, montador_id: levaMontador(t) ? montadorSugerido(obraId) : null };
   });
   const [observacao, setObservacao] = useState(existente?.observacao ?? '');
   const [erros, setErros] = useState<{ data?: string; hora?: string }>({});

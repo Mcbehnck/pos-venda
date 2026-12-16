@@ -2,6 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import pacote from './package.json' with { type: 'json' };
 
 export default defineConfig({
   plugins: [
@@ -31,6 +32,7 @@ export default defineConfig({
       injectManifest: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
     }),
   ],
+  define: { __VERSAO__: JSON.stringify(pacote.version) },
   worker: { format: 'es' },
   build: { target: 'es2022' },
   test: { environment: 'node' },

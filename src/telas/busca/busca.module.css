@@ -1,0 +1,36 @@
+.lista {
+  margin-top: var(--esp-3);
+}
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-2);
+  cursor: pointer;
+  min-height: 56px;
+}
+.resultado[aria-selected='true'] {
+  background: var(--cor-superficie-2);
+  box-shadow: inset 3px 0 0 var(--marca-acao);
+}
+.linha1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+.cliente {
+  font: var(--tipo-corpo-forte);
+}
+.detalhe {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.bateu {
+  font: var(--tipo-detalhe);
+}
+.vazio {
+  padding: var(--esp-4) 0;
+  color: var(--cor-texto-2);
+}
