@@ -212,3 +212,10 @@
 .temaRotulo {
   font: var(--tipo-corpo-forte);
 }
+
+.lista, .listaGrade > li { border-radius: var(--raio-3); }
+.menuGrupo { font: var(--tipo-detalhe); }
+.itemMenu { font: var(--tipo-apoio); }
+.itemMenu[aria-current='page'] { font-weight: 700; }
+.textos { gap: var(--esp-1); }
+@media (min-width: 900px) { .menu { background: var(--cor-superficie); } .listaGrade { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); } }
