@@ -127,3 +127,9 @@
   .computador .escolhido > div { min-width: 0; overflow-wrap: anywhere; }
   .computador .numero { flex-shrink: 0; }
 }
+
+@media (min-width: 900px) {
+  .computador .secao { padding: var(--esp-3) var(--esp-4); }
+  .computador .resultado { min-height: var(--toque-min); padding: var(--esp-2) var(--esp-3); }
+  .computador .titulo { margin-bottom: var(--esp-3); }
+}
