@@ -2,9 +2,11 @@
 
 ## Estado atual
 
-Etapas 1 a 4 entregues. A próxima rodada depende de orientação visual do dono. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
+Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes
+
+- 2026-12-16 · Codex · `codex/foto-celular` — Ambiente antes da câmera e legenda opcional por foto após a captura. Desktop preservado. Passaram 73 testes, typecheck e build de demonstração. Playwright simulou duas capturas. axe sem violações no painel em cinco larguras e dois temas. Lighthouse móvel na entrada 97/100/100. Falta validar a câmera em aparelho físico.
 
 - 2026-12-16 · Codex · [PR #15](https://github.com/Mcbehnck/topus/pull/15) — Organização da documentação, instruções para alternar entre os assistentes e retirada do cache TypeScript do Git. Sem mudanças no aplicativo. 73 testes, typecheck e build de demonstração passaram. Entrada de 151,36 KB gzip. Revisão estática com Git e terminal. Skills de design do Claude indisponíveis. Sem nova auditoria visual, WCAG ou Lighthouse.
 - 2026-12-16 · [PR #14](https://github.com/Mcbehnck/topus/pull/14) integrado — Base monocromática, navegação horizontal no computador, grade de Obras e ajustes de densidade. Cores de loja e semânticas preservadas. Validação visual ainda pendente.

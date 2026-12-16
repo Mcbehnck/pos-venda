@@ -76,3 +76,23 @@
 
 .soltar { border-radius: var(--raio-3); background: var(--cor-fundo); }
 .grade { gap: var(--esp-2); }
+
+.instrucao {
+  grid-column: 1 / -1;
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.lista {
+  display: grid;
+  gap: var(--esp-4);
+}
+.lista li {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  gap: var(--esp-3);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.lista img {
+  max-height: 144px;
+}
