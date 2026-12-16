@@ -381,3 +381,24 @@
 .regua, .passo, .lista { border-radius: var(--raio-3); }
 .endereco { color: var(--cor-texto-2); }
 .passo[data-alerta] { background: var(--cor-perigo-fundo); }
+
+.cabecalhoTextos, .montadorObra, .itemTextos { min-width: 0; overflow-wrap: anywhere; }
+.montadorObra { flex-wrap: wrap; }
+.contatos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contato { min-width: 0; padding-inline: var(--esp-2); }
+.contato svg { flex-shrink: 0; }
+.passoAcoes, .fotosAcoes { flex-wrap: wrap; }
+@media (max-width: 479px) {
+  .contato { flex-direction: column; gap: var(--esp-1); font: var(--tipo-apoio); padding-block: var(--esp-2); }
+}
+@media (min-width: 900px) {
+  .cabecalho { padding: var(--esp-3); background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); }
+  .contatos { flex-shrink: 0; }
+  .abas { margin-top: var(--esp-3); padding: var(--esp-1); border: 1px solid var(--cor-linha); border-radius: var(--raio-2); background: var(--cor-superficie); }
+  .aba, .aba:first-child { padding-inline: var(--esp-3); min-height: var(--toque-min); border-radius: var(--raio-2); }
+  .aba[aria-selected='true'] { background: var(--cor-superficie-2); }
+  .aba[aria-selected='true']::after { display: none; }
+  .painelAba { padding-top: var(--esp-3); }
+  .fotosTopo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .soltar { padding: var(--esp-4); }
+}

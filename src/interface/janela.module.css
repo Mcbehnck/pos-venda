@@ -192,3 +192,9 @@
 
 .titulo { letter-spacing: -0.015em; }
 @media (min-width: 900px) { .fundo:not([data-formato='tela']) .caixa { border: 1px solid var(--cor-linha); } .corpo { padding: var(--esp-5); } .cabecalho { padding-left: var(--esp-5); } .rodape { padding-inline: var(--esp-5); } }
+
+.caixa, .corpo { min-width: 0; min-height: 0; }
+.rodape { flex-wrap: wrap; }
+.rodape > * { min-width: 0; }
+.fundo[data-formato='alerta'] .caixa { max-height: calc(100dvh - 2 * var(--esp-4)); }
+@media (min-width: 900px) { .fundo[data-formato='painel'] .caixa { max-height: 100%; } }

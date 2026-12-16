@@ -29,3 +29,9 @@
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
 }
+
+.indicador { display:grid; place-items:center; width:var(--toque-min); height:var(--toque-min); border:1px solid var(--cor-linha); border-radius:var(--raio-2); background:var(--cor-superficie); color:var(--cor-texto); }
+.indicador[data-falhou] { color:var(--cor-perigo-texto); }
+.girando { animation: girar 1.2s linear infinite; }
+@keyframes girar { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .girando { animation:none; } }

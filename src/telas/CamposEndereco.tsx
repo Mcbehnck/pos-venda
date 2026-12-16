@@ -24,7 +24,7 @@ export function CamposEndereco({ valor, onMudar, erros }: { valor: Endereco; onM
   }
 
   return (
-    <div className={css.grupo}>
+    <div className={[css.grupo, css.endereco].join(" ")}>
       <Campo rotulo="CEP" mascara="cep" autoComplete="postal-code" valor={valor.cep} onMudar={mudarCep} dica={buscando ? 'Buscando endereço…' : aviso} className={css.curto} />
       <Campo rotulo="Rua" autoComplete="address-line1" valor={valor.rua} onMudar={(v) => mud({ rua: v })} erro={erros?.rua} />
       <div className={css.lado}>

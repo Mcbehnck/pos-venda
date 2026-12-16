@@ -101,3 +101,6 @@ textarea.entrada {
 .rotulo { font: var(--tipo-detalhe); }
 .campo { gap: var(--esp-2); }
 .entrada { transition: border-color var(--mov-rapido) var(--curva); }
+
+.botaoCampo { min-width: 0; overflow-wrap: anywhere; }
+.botaoCampo svg, .erro svg { flex-shrink: 0; }

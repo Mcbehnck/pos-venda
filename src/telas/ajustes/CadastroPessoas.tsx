@@ -165,13 +165,13 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       ) : lista.length === 0 ? (
         <Vazio texto={`Nada encontrado para "${busca}".`} />
       ) : (
-        <ul className={[css.lista, css.listaGrade].join(' ')}>
+        <ul className={[css.lista, css.listaPessoas].join(' ')}>
           {lista.map((p) => (
             <li key={p.id}>
               <button type="button" className={css.linhaCadastro} onClick={() => setEditando(p)}>
                 <span className={css.textos}>
                   <span className={css.nome}>{p.nome}</span>
-                  <span className={css.detalhe}>{p.telefone || 'Sem telefone'}</span>
+                  <span className={css.detalhe}>{p.telefone || 'Sem telefone'}</span><span className={css.emailPessoa}>{p.email || 'Sem e-mail'}</span>
                 </span>
                 <span className={css.contagem}>{qtd(p) === 1 ? '1 obra' : `${qtd(p)} obras`}</span>
                 <Icone nome="avancar" tamanho={20} />

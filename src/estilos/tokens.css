@@ -24,8 +24,8 @@
   --toque-min: 44px;
 
   --raio-1: 4px;
-  --raio-2: 10px;
-  --raio-3: 14px;
+  --raio-2: 6px;
+  --raio-3: 10px;
   --raio-pilula: 999px;
 
   --mov-rapido: 120ms;
@@ -41,9 +41,9 @@
   /* visualizador de fotos: sempre escuro, nos dois temas */
   --visor-fundo: #000000;
   --visor-texto: #ffffff;
-  --visor-texto-2: #c4c9cf;
-  --visor-painel: #1b1e21;
-  --visor-painel-2: #25292d;
+  --visor-texto-2: #c8c8c8;
+  --visor-painel: #202020;
+  --visor-painel-2: #303030;
   --visor-perigo: #f97066;
   --visor-veu: rgb(0 0 0 / 0.5);
 
@@ -51,7 +51,7 @@
   --cor-sobre-cheio: #ffffff;
 
   /* 8 cores de avatar (texto branco ≥ 4.5:1 nos dois temas) */
-  --avatar-0: #545b63;
+  --avatar-0: #565656;
   --avatar-1: #3f51b5;
   --avatar-2: #8e3b9e;
   --avatar-3: #b3261e;
@@ -64,20 +64,20 @@
 :root,
 [data-tema='claro'] {
   color-scheme: light;
-  --cor-fundo: #f5f6f7;
+  --cor-fundo: #f4f4f4;
   --cor-superficie: #ffffff;
-  --cor-superficie-2: #e8eaec;
-  --cor-superficie-3: #d6dade;
-  --cor-linha: #d5d9dd;
-  --cor-borda-campo: #8a929a;
-  --cor-texto: #16191c;
-  --cor-texto-2: #545b63;
-  --cor-foco: #16191c;
+  --cor-superficie-2: #e8e8e8;
+  --cor-superficie-3: #d6d6d6;
+  --cor-linha: #d6d6d6;
+  --cor-borda-campo: #8c8c8c;
+  --cor-texto: #171717;
+  --cor-texto-2: #565656;
+  --cor-foco: #171717;
   --cor-perigo: #b42318;
   --cor-perigo-fundo: #fdecea;
   --cor-perigo-texto: #8a1c12;
   --cor-sucesso: #0f7a33;
-  --cor-produto: #2b3036;
+  --cor-produto: #292929;
   --cor-sobre-produto: #ffffff;
   --cor-veu: rgb(0 0 0 / 0.4);
   --sombra-1: 0 8px 24px rgb(0 0 0 / 0.14);
@@ -93,21 +93,21 @@
 
 [data-tema='escuro'] {
   color-scheme: dark;
-  --cor-fundo: #141618;
-  --cor-superficie: #1b1e21;
-  --cor-superficie-2: #25292d;
-  --cor-superficie-3: #353a40;
-  --cor-linha: #363b40;
-  --cor-borda-campo: #7b838c;
-  --cor-texto: #eceef0;
-  --cor-texto-2: #a6adb5;
-  --cor-foco: #eceef0;
+  --cor-fundo: #121212;
+  --cor-superficie: #1e1e1e;
+  --cor-superficie-2: #292929;
+  --cor-superficie-3: #383838;
+  --cor-linha: #414141;
+  --cor-borda-campo: #858585;
+  --cor-texto: #ededed;
+  --cor-texto-2: #ababab;
+  --cor-foco: #ededed;
   --cor-perigo: #f97066;
   --cor-perigo-fundo: #3a1714;
   --cor-perigo-texto: #ffb4ab;
   --cor-sucesso: #4ade80;
-  --cor-produto: #d7dbdf;
-  --cor-sobre-produto: #16191c;
+  --cor-produto: #dadada;
+  --cor-sobre-produto: #171717;
   --cor-veu: rgb(0 0 0 / 0.6);
   --sombra-1: 0 8px 24px rgb(0 0 0 / 0.5);
 

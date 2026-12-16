@@ -211,3 +211,12 @@
 .grade, .lista { border-radius: var(--raio-3); }
 .textos { gap: var(--esp-1); }
 @media (min-width: 900px) { .bloco { border-radius: var(--raio-3); } }
+
+@media (min-width: 900px) { .grade { grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: var(--esp-3); } .capa { aspect-ratio: 16 / 10; } .camera { opacity: 1; } .textos { padding: var(--esp-3); } }
+
+@media (min-width: 900px) {
+  .topo { flex-wrap: wrap; }
+  .busca { min-width: 0; }
+  .itemFila { gap: var(--esp-2) var(--esp-3); }
+}
+.acoesFila { flex-wrap: wrap; }

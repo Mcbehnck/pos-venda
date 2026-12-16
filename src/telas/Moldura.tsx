@@ -78,7 +78,7 @@ export function Moldura() {
             <div className={css.lateralLogo}>
               <MarcaProduto compacta />
             </div>
-            <button type="button" className={css.recolher} aria-expanded={!compacta} aria-label={compacta ? "Expandir navegação" : "Recolher navegação"} onClick={() => setCompacta(v => !v)}>{compacta ? "»" : "« Recolher"}</button>
+            <button type="button" className={css.recolher} aria-expanded={!compacta} aria-label={compacta ? "Mostrar rótulos da navegação" : "Ocultar rótulos da navegação"} onClick={() => setCompacta(v => !v)}>{compacta ? "Mostrar textos" : "Só ícones"}</button>
             <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)}>
               <Icone nome="buscar" tamanho={20} />
               <span>Buscar obra</span>
@@ -89,7 +89,7 @@ export function Moldura() {
             </NavLink>
             <nav aria-label="Principal">
               <ul className={css.lateralLista}>
-                {ITENS.map((i) => (
+                {ITENS.filter(i => i.para !== '/fotos').map((i) => (
                   <li key={i.para}>
                     <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome} onClick={i.para === '/fotos' ? fotos : undefined}>
                       <Icone nome={i.icone} />

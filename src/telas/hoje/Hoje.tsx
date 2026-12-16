@@ -113,7 +113,7 @@ export default function Hoje() {
         <dd>{deHoje.length}</dd>
       </div>
       <div className={css.numero}>
-        <dt>Pendências abertas <Icone nome="ferramenta" tamanho={20} /></dt>
+        <dt>Pendências abertas <Icone nome="pendencias" tamanho={20} /></dt>
         <dd>{abertas.length}</dd>
       </div>
       <div className={css.numero}>

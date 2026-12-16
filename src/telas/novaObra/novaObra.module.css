@@ -115,3 +115,21 @@
 .barraPassos { gap: var(--esp-1); }
 .barraPassos span { border-radius: var(--raio-pilula); }
 .resultados { border-radius: var(--raio-3); }
+
+
+/* Colunas somente quando há espaço suficiente para os campos internos. */
+@media (min-width: 900px) {
+  .computador { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: var(--esp-4); }
+  .computador .secao, .computador .secao + .secao { margin: 0; padding: var(--esp-4); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); background: var(--cor-superficie); min-width: 0; }
+  .computador .resultados { max-height: 320px; overflow-y: auto; }
+  .computador .criar { margin-top: 0; flex-wrap: wrap; }
+  .computador .secao > * { min-width: 0; }
+  .computador .escolhido > div { min-width: 0; overflow-wrap: anywhere; }
+  .computador .numero { flex-shrink: 0; }
+}
+
+@media (min-width: 900px) {
+  .computador .secao { padding: var(--esp-3) var(--esp-4); }
+  .computador .resultado { min-height: var(--toque-min); padding: var(--esp-2) var(--esp-3); }
+  .computador .titulo { margin-bottom: var(--esp-3); }
+}

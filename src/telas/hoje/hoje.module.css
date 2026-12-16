@@ -380,3 +380,42 @@
 @media (min-width: 1200px) {
  .painel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
 }
+
+/* Central de operações: indicadores em faixa única e três áreas de trabalho. */
+.numeros { gap: 1px; border: 1px solid var(--cor-linha); border-radius: var(--raio-3); background: var(--cor-linha); overflow: hidden; }
+.numero { border: 0; border-radius: 0; }
+.numero dt { font-weight: 600; }
+.numero dd { font-size: 36px; line-height: 1.1; }
+.areaAgenda > section, .areaPendencias > section, .areaFotos > section { border-radius: var(--raio-2); }
+.vazio { align-items: flex-start; text-align: left; }
+.vazio svg { background: transparent; padding: 0; }
+@media (min-width: 900px) {
+ .numeros { grid-template-columns: repeat(4,minmax(0,1fr)); }
+ .painel { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
+}
+@media (min-width: 1440px) {
+ .painel { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); grid-template-areas: 'numeros numeros numeros' 'agenda pendencias fotos'; }
+}
+
+/* Colunas com conteúdo variável: botões nunca comprimem o nome ou ultrapassam o cartão. */
+.areaAgenda, .areaPendencias, .areaFotos { container-type: inline-size; }
+.linhaTextos, .cartaoLink { min-width: 0; }
+.linhaLink { padding-left: var(--esp-2); }
+.lista { border-radius: var(--raio-2); }
+.detalhePendencia { overflow-wrap: anywhere; }
+.vazio { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.vazio p { flex-basis: 100%; }
+@container (max-width: 460px) {
+  .linha, .cartao { flex-wrap: wrap; padding: var(--esp-2); }
+  .linhaLink { flex-basis: 100%; padding: var(--esp-1) 0; }
+  .acoesLinha, .cartaoAcoes { margin-left: auto; flex-wrap: wrap; }
+  .cartaoLink { flex-basis: 100%; }
+}
+@media (min-width: 900px) {
+  .painel { grid-template-rows: auto auto auto; }
+  .areaFotos .grade { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { margin-top: var(--esp-3); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .painel { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'numeros' 'agenda' 'pendencias' 'fotos'; }
+}

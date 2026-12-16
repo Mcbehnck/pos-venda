@@ -6,6 +6,16 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — PR 14: base visual monocromática nos temas claro e escuro, inclusive visualizador de fotos. Preservadas cores semânticas dos status, alertas, avatares e identidade configurável da loja. Sem alteração funcional; validação visual pendente.
+
+- 2026-12-16 — PR 14, revisão transversal aprofundada por inspeção estática: cabeçalho horizontal reestruturado sem altura de área de trabalho estimada; eixo único de margens; Hoje com ações adaptadas à largura das colunas; grade de Obras com nomes legíveis e cartões alinhados; painel individual com contatos/abas consistentes; Agenda mantém blocos independentes; Ajustes mantém listas e elimina coluna vazia em demonstração; Nova obra/endereço utiliza melhor a largura; formulários, diálogos, busca, envio e ambientes com proteções contra transbordamento. Preservadas funções, cores de loja, navegação móvel e temas. Sem acesso a checkout/navegador local (GitHub não resolve DNS no ambiente); npm test/typecheck/build, Lighthouse e inspeção visual não executados. Revisão manual via conector GitHub; sem merge.
+
+- 2026-12-16 — PR 14: correção do layout de Nova obra com seções largas empilhadas; login centralizado; fundo transparente entre as agendas de montadores e equipe; cadastros em lista com colunas de dados no desktop; altura e raio comuns de 44 px e token de raio nos controles do cabeçalho. Sem alteração de regras de negócio. Validação visual e testes pendentes.
+
+- 2026-12-16 — Feedback PR 14: grade de obras, ícone de pendências, Fotos apenas na navegação móvel, cadastros em cartões, Nova obra em colunas e sincronização compacta. Testes pendentes.
+
+- 2026-12-16 — Experimento de layout: navegação horizontal no desktop, área de trabalho integral, paleta neutra azul-acinzentada, indicadores em faixa e painel de três colunas em monitores largos. Rotas e ações existentes preservadas; alternância de rótulos mantém controles de conta e tema. Sem merge; validação de build, acessibilidade e preview pendente.
+
 - 2026-12-16 — Ajuste de densidade no PR de revisão geral: largura útil ampliada, cabeçalhos e cartões compactos, agenda prioritária em Hoje e barra lateral recolhível. Controles de tema e conexão voltam a aparecer ao expandir a barra. Validação visual e testes pendentes.
 
 - 2026-12-16 — Revisão visual transversal autorizada: tokens, navegação, títulos, campos, estados vazios, janelas, Obras, Agenda, Fotos, Ajustes, acesso, criação de obra, busca, Hoje e painéis de ambientes/envio. Superfícies neutras e seleção sem filetes decorativos; cores de ação e status preservadas. Apenas CSS e documentação. Revisão estática; testes locais, Lighthouse, capturas e atualização PWA não verificados. Preview Cloudflare pendente; sem merge.
