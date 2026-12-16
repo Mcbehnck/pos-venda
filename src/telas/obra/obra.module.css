@@ -238,7 +238,7 @@
 }
 .contagem {
   color: var(--cor-texto-2);
-  font-weight: 400;
+  font: var(--tipo-apoio);
 }
 .semFotos {
   font: var(--tipo-apoio);

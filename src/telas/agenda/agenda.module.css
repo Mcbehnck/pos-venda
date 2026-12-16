@@ -104,20 +104,13 @@
 .ocupacaoGrupo {
   margin: var(--esp-1) var(--esp-3) var(--esp-1) 0;
 }
-.horasGrupo {
-  margin-top: var(--esp-1);
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-  font-variant-numeric: tabular-nums;
-}
-.linhaTempo {
-  border-left: 2px solid var(--cor-linha);
-  margin-left: var(--esp-2);
+.visitasGrupo {
+  margin-right: var(--esp-3);
 }
 .itemTempo {
   display: flex;
   gap: var(--esp-3);
-  padding: var(--esp-2) var(--esp-3);
+  padding: var(--esp-2) 0;
   color: inherit;
   text-decoration: none;
   border-radius: var(--raio-1);
@@ -138,10 +131,6 @@
   flex-direction: column;
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
-}
-.quemTempo {
-  margin-top: 2px;
-  color: var(--cor-texto);
 }
 .textosTempo strong {
   font: var(--tipo-corpo-forte);

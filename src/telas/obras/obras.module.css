@@ -176,6 +176,7 @@
 }
 .proxima {
   flex: none;
+  align-self: center; /* próxima visita centrada na altura da linha, junto à margem direita */
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -196,11 +197,12 @@
 }
 .terceira {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-2);
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
+  min-width: 0;
+}
+.terceira > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bairro {
   min-width: 0;

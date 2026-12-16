@@ -6,6 +6,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Agenda do celular: as visitas do dia ficam embaixo de cada montador e da Equipe da loja; a linha do tempo
+  separada saiu, a pedido do dono (a mesma informação continua visível, agrupada por pessoa). Obra: fichas de ambiente sem
+  número, título do grupo com "· N fotos". Obras: montador no lugar do bairro; próxima visita centrada à direita.
 - 2026-12-16 — Hoje: cada visita em três linhas fixas (cliente, visita, quem faz). Quem faz é o montador da visita ou
   a Equipe da loja; os montadores da obra deixaram de aparecer em visitas que não são deles.
 - 2026-12-16 — Hoje: tocar em "Visitas atrasadas" leva à visita (uma: abre a obra; várias: desce até a lista). Barra
@@ -60,6 +63,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
   https://claude.ai/artifact/RXmXMHfVbtTun8CmZxPkQH. Perguntas enviadas ao dono.
 
 ## Decisões (2026-12-16, respostas do dono)
+
+- 2026-12-16: dono pediu tirar a linha do tempo da Agenda do celular; as visitas do dia aparecem embaixo de cada
+  montador e da Equipe da loja.
 
 - 2026-12-16: mudanças vão em rodadas. Um PR aberto por rodada recebe todas as alterações (cada push atualiza o endereço de
   teste da Cloudflare); o dono faz o merge quando a rodada estiver completa.
