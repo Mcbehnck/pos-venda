@@ -254,3 +254,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.contaIdentidade {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.conta > :first-child { flex-shrink: 0; }
+.contaLoja {
+  font: var(--tipo-apoio-menor);
+  color: var(--cor-texto-2);
+  overflow-wrap: anywhere;
+}
