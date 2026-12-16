@@ -4,7 +4,7 @@ import { repo } from '../../app/repositorio';
 import { mensagemDeErro } from '../../dados/erros';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
-import { MarcaEsquadro } from './MarcaEsquadro';
+import { MarcaProduto } from './MarcaProduto';
 import css from './acesso.module.css';
 
 /** Aberta pelo link recebido por e-mail. */
@@ -39,7 +39,7 @@ export default function NovaSenha() {
   return (
     <main className={css.pagina}>
       <div className={css.cartao}>
-        <MarcaEsquadro />
+        <MarcaProduto />
         <h1 className={css.titulo}>Nova senha</h1>
         {pronto ? (
           <>

@@ -6,7 +6,7 @@ import { PEDIU_NOME_ADIADO } from '../../app/App';
 import { mensagemDeErro } from '../../dados/erros';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
-import { MarcaEsquadro } from './MarcaEsquadro';
+import { MarcaProduto } from './MarcaProduto';
 import css from './acesso.module.css';
 
 /** Depois do 1º login sem nome. "Agora não" pergunta de novo no próximo acesso. */
@@ -42,7 +42,7 @@ export default function SeuNome() {
   return (
     <main className={css.pagina}>
       <div className={css.cartao}>
-        <MarcaEsquadro />
+        <MarcaProduto />
         <h1 className={css.titulo}>Qual é o seu nome?</h1>
         <p className={css.nota}>Ele aparece nas fotos que você enviar.</p>
         <form onSubmit={salvar} className={css.formulario} noValidate>

@@ -1,4 +1,4 @@
--- Esquadro: banco, isolamento por loja (RLS), gatilhos, gravações atômicas e Storage.
+-- Topus: banco, isolamento por loja (RLS), gatilhos, gravações atômicas e Storage.
 -- Rodar uma vez no SQL Editor do Supabase. Pode ser rodado de novo sem duplicar nada só nas funções;
 -- as tabelas usam "if not exists".
 

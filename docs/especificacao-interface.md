@@ -1,4 +1,4 @@
-# Especificação da interface do Esquadro (etapa 2, aprovada)
+# Especificação da interface do Topus (etapa 2, aprovada)
 
 Aprovada pelo dono em 2026-12-16. Feita com a skill design:design-handoff a partir do canvas
 [Esquadro — proposta de interface](https://claude.ai/artifact/Bgczoz85E8AmuNKSZK5oD7), de `docs/design-system.md` e de
@@ -41,7 +41,7 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 
 ### Entrar, Nova senha, Seu nome
 
-- Coluna única, máx. 400 px, centralizada no computador. Marca Esquadro (56 px) + "Esquadro" + título.
+- Coluna única, máx. 400 px, centralizada no computador. Marca do produto (56 px) + "Topus" + título.
 - Campos com `<label>` visível, 52 px de altura, `--tipo-corpo`. Senha com botão Mostrar/Ocultar (`aria-pressed`).
 - Erro: caixa `role="alert"` acima do botão Entrar. Botão em "Entrando…" e desativado enquanto espera.
 - Esqueci minha senha: usa o e-mail digitado; sem e-mail, mostra erro no campo "Digite seu e-mail para receber o link.".

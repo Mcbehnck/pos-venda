@@ -2,10 +2,14 @@
 
 ## Status
 
-Etapas 1 e 2 aprovadas. Etapa 4 (Supabase) no PR 5, testada pelo dono com a loja Leal e Paracat; aguardando merge.
+Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o worker na Cloudflare e as URLs no Supabase.
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Nome do produto trocado de Esquadro para Topus a pedido do dono (título, PWA, tela de entrada, Sobre e
+  documentos). Chaves internas de armazenamento no aparelho ("esquadro-…") e a fonte Esquadro Sans ficaram como estão,
+  para ninguém perder a sessão, as preferências nem alterações ainda não enviadas. O nome do worker muda depois que o dono
+  renomear na Cloudflare.
 - 2026-12-16 — Revisão de design geral (design:design-critique, docs/revisao-design-geral.md). Corrigidos os itens 1 a 5,
   escolhidos pelo dono: sem "Nova obra" no topo de Obras no computador (já está na barra lateral); nome da loja menor
   (18 px) e alinhado à esquerda no topo do celular; as 5 abas da obra cabem a partir de 360 px; linhas da Agenda sem
@@ -95,7 +99,7 @@ Etapas 1 e 2 aprovadas. Etapa 4 (Supabase) no PR 5, testada pelo dono com a loja
 - 2026-12-16: mudanças vão em rodadas. Um PR aberto por rodada recebe todas as alterações (cada push atualiza o endereço de
   teste da Cloudflare); o dono faz o merge quando a rodada estiver completa.
 
-- Nome do produto: Esquadro (marca neutra antes do login e ícone do app instalado).
+- Nome do produto: Topus (antes Esquadro; marca neutra antes do login e ícone do app instalado).
 - Proposta da etapa 1 (stack, arquitetura, banco e pontos menores) aprovada.
 - Administrador só gerencia lojas e usuários; não abre obras, clientes nem fotos.
 - Uma loja por login (sem vínculo de uma pessoa a várias lojas).

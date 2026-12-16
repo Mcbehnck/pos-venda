@@ -25,7 +25,7 @@ export function Pagina({ titulo, topoCelular, voltar, acoes, children, largura =
   const { abrirBusca } = useAcoes();
   const h1 = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = `${titulo} · Esquadro`;
+    document.title = `${titulo} · Topus`;
     if (primeiraTela) {
       primeiraTela = false;
       return;

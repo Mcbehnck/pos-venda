@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       manifest: {
-        name: 'Esquadro',
-        short_name: 'Esquadro',
+        name: 'Topus',
+        short_name: 'Topus',
         description: 'Pós-venda e montagem de móveis planejados',
         lang: 'pt-BR',
         start_url: '/',

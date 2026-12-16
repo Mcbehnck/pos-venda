@@ -1,4 +1,4 @@
-/** Entidades do Esquadro. Campos conforme o documento de requisitos (fechados). */
+/** Entidades do Topus. Campos conforme o documento de requisitos (fechados). */
 
 export type Id = string;
 /** aaaa-mm-dd */
