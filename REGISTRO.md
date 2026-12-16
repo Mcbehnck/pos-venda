@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Transição para o Codex. Atualizado o AGENTS.md existente com as decisões do PR #14, a distinção entre seis etapas e sete status e o procedimento de validação em demonstração. Somente documentação. Vitest passou nos 73 testes, typecheck e build da PWA em demonstração passaram (entrada de 151,36 KB gzip). Revisão estática no terminal com Git. Skills de design do Claude indisponíveis. Sem capturas ou nova auditoria WCAG/Lighthouse nesta rodada documental. Aguardar a próxima orientação visual do dono.
+
 - 2026-12-16 — PR 14: base visual monocromática nos temas claro e escuro, inclusive visualizador de fotos. Preservadas cores semânticas dos status, alertas, avatares e identidade configurável da loja. Sem alteração funcional; validação visual pendente.
 
 - 2026-12-16 — PR 14, revisão transversal aprofundada por inspeção estática: cabeçalho horizontal reestruturado sem altura de área de trabalho estimada; eixo único de margens; Hoje com ações adaptadas à largura das colunas; grade de Obras com nomes legíveis e cartões alinhados; painel individual com contatos/abas consistentes; Agenda mantém blocos independentes; Ajustes mantém listas e elimina coluna vazia em demonstração; Nova obra/endereço utiliza melhor a largura; formulários, diálogos, busca, envio e ambientes com proteções contra transbordamento. Preservadas funções, cores de loja, navegação móvel e temas. Sem acesso a checkout/navegador local (GitHub não resolve DNS no ambiente); npm test/typecheck/build, Lighthouse e inspeção visual não executados. Revisão manual via conector GitHub; sem merge.
