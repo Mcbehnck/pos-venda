@@ -150,7 +150,7 @@
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
   border: 1px solid var(--cor-linha);
-  border-left: 3px solid var(--cor-perigo);
+  border-color: var(--cor-perigo);
 }
 .cartaoLink {
   display: flex;
@@ -282,7 +282,7 @@
   color: var(--cor-texto-2);
   font: var(--tipo-apoio);
 }
-.cabecalho p { text-transform: capitalize; }
+.cabecalho p::first-letter { text-transform: uppercase; }
 .tituloCelular {
   display: block;
   font: var(--tipo-titulo-1);
