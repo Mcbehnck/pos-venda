@@ -1,5 +1,5 @@
 import { useComputador } from '../../app/tela';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
 import { NOME_STATUS, ORDEM_STATUS, type Status } from '../../dominio/status';
@@ -8,7 +8,6 @@ import { iniciais } from '../../dominio/texto';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
 import { gravarPreferencia, lerPreferencia } from '../../dados/preferencias';
 import { useHoje } from '../../app/hoje';
-import { useTela } from '../../app/tela';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
@@ -17,7 +16,6 @@ import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
-import { Divisor, LARGURA_LISTA_PADRAO } from './Divisor';
 import css from './obras.module.css';
 
 const PainelFiltros = lazy(() => import('./PainelFiltros'));
@@ -63,7 +61,8 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
 function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLoja; hoje: string; ativa?: string }) {
   const ref = useRef<HTMLUListElement>(null);
   const [faixa, setFaixa] = useState({ ini: 0, fim: 40 });
-  const virtual = obras.length > VIRTUAL_ACIMA_DE;
+  const computador = useComputador();
+  const virtual = !computador && obras.length > VIRTUAL_ACIMA_DE;
   useEffect(() => {
     if (!virtual) return;
     const calcular = () => {
@@ -83,7 +82,7 @@ function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLo
   }, [virtual]);
   const visiveis = virtual ? obras.slice(faixa.ini, faixa.fim) : obras;
   return (
-    <ul ref={ref} className={css.lista} style={virtual ? { height: obras.length * ALTURA_LINHA, position: 'relative' } : undefined} aria-label="Obras">
+    <ul ref={ref} className={[css.lista, computador ? css.gradeObras : ''].join(' ')} style={virtual ? { height: obras.length * ALTURA_LINHA, position: 'relative' } : undefined} aria-label="Obras">
       {visiveis.map((o, k) => (
         <li
           key={o.id}
@@ -134,15 +133,13 @@ function ResumoStatus({ contagem, ativos, alternar }: { contagem: Record<Status,
 
 export default function Obras() {
   const { id } = useParams();
-  const tela = useTela();
   const dados = useDadosLoja();
   const hoje = useHoje();
   const navigate = useNavigate();
   const [busca, setBusca] = useState('');
   const [filtros, setFiltrosEstado] = useState<Filtros>(() => ({ ...FILTROS_PADRAO, ...lerPreferencia<Partial<Filtros>>('filtros-obras', {}) }));
   const [painel, setPainel] = useState(false);
-  const [larguraLista, setLarguraLista] = useState(() => lerPreferencia<number>('largura-lista', LARGURA_LISTA_PADRAO));
-  useEffect(() => gravarPreferencia('largura-lista', larguraLista), [larguraLista]);
+  const computador = useComputador();
   const setFiltros = (f: Filtros) => {
     setFiltrosEstado(f);
     gravarPreferencia('filtros-obras', f);
@@ -152,7 +149,7 @@ export default function Obras() {
   const contagem = useMemo(() => (dados ? resumoPorStatus(dados.resumos, filtros, busca, hoje) : null), [dados, filtros, busca, hoje]);
 
   // celular e computador estreito: a obra abre em página própria
-  if (id && tela !== 'largo') {
+  if (id) {
     return (
       <Suspense fallback={null}>
         <Obra id={id} />
@@ -229,37 +226,14 @@ export default function Obras() {
     </>
   );
 
-  const computador = useComputador();
   const novaObra = computador ? undefined : (
     <Botao variante="principal" compacto icone="mais" onClick={() => navigate('/obras/nova')}>
       Nova obra
     </Botao>
   );
 
-  if (tela === 'largo') {
-    return (
-      <div className={css.dividido} data-altura-janela style={{ '--largura-lista': `${larguraLista}px` } as CSSProperties}>
-        <div className={css.colunaLista}>
-          <Pagina titulo="Obras" acoes={novaObra} largura="coluna">
-            {conteudoLista}
-          </Pagina>
-        </div>
-        <Divisor largura={larguraLista} onMudar={setLarguraLista} />
-        <div className={css.colunaObra}>
-          {id ? (
-            <Suspense fallback={null}>
-              <Obra id={id} key={id} embutida />
-            </Suspense>
-          ) : (
-            <p className={css.escolha}>Escolha uma obra na lista.</p>
-          )}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <Pagina titulo="Obras" acoes={novaObra}>
+    <Pagina titulo="Obras" acoes={novaObra} largura="ampla">
       {conteudoLista}
     </Pagina>
   );
