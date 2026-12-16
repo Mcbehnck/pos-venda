@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { repo } from '../../app/repositorio';
 import { useSessao } from '../../app/sessao';
 import { useAvisos } from '../../app/avisos';
-import { definirTema, useTema, type PreferenciaTema } from '../../app/tema';
 import { useComputador } from '../../app/tela';
 import { useContagensGerais } from '../../dados/consultas/dadosLoja';
-import { Segmentado } from '../../interface/Escolhas';
+import { SeletorTema } from '../../interface/SeletorTema';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { Botao } from '../../interface/Botao';
 import { Confirmacao } from '../../interface/Confirmacao';
@@ -36,7 +35,6 @@ export function useSair() {
 }
 
 export default function Ajustes() {
-  const { preferencia } = useTema();
   const sair = useSair();
   const avisar = useAvisos();
   const computador = useComputador();
@@ -45,22 +43,6 @@ export default function Ajustes() {
   const demo = repo.modo === 'demonstracao';
   const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
-  const tema = (
-    <>
-      <Secao titulo="Aparência">
-        <Segmentado<PreferenciaTema>
-          rotulo="Tema"
-          opcoes={[
-            { valor: 'claro', rotulo: 'Claro' },
-            { valor: 'escuro', rotulo: 'Escuro' },
-            { valor: 'sistema', rotulo: 'Sistema' },
-          ]}
-          valor={preferencia}
-          onMudar={definirTema}
-        />
-      </Secao>
-    </>
-  );
   const dados = (
     <>
       {demo && (
@@ -84,16 +66,22 @@ export default function Ajustes() {
     </>
   );
 
+  if (computador && !demo) return <Navigate to="/ajustes/clientes" replace />;
+
   return (
-    <Pagina titulo={computador ? 'Aparência e dados' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
+    <Pagina titulo={computador ? 'Dados de demonstração' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
       {computador ? (
         <div className={css.duasColunas}>
-          <div>{tema}</div>
           <div>{dados}</div>
         </div>
       ) : (
         <>
-          {tema}
+          <div className={css.temaCelular}>
+            <span className={css.temaRotulo} aria-hidden="true">
+              Tema
+            </span>
+            <SeletorTema />
+          </div>
           <Secao titulo="Cadastros e conta">
             <ul className={css.lista}>
               <Item para="/ajustes/clientes" icone="obras" nome="Clientes" />

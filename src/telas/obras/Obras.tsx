@@ -37,24 +37,23 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
     <Link to={`/obras/${o.id}`} className={css.linha} aria-current={ativa ? 'page' : undefined}>
       <Capa o={o} d={d} />
       <span className={css.textos}>
-        <span className={css.primeira}>
-          <span className={css.cliente}>{o.cliente}</span>
-          {o.proxima && (
-            <span className={[css.proxima, atrasada ? css.atrasada : ''].join(' ')}>
-              {atrasada && <Icone nome="alerta" tamanho={14} />}
-              {atrasada ? <span className="so-leitor">Atrasada: </span> : null}
-              {o.proxima.data === hoje ? formatarDataHoraRelativa(o.proxima.data, o.proxima.hora, hoje) : formatarDataRelativa(o.proxima.data, hoje)}
-            </span>
-          )}
-        </span>
+        <span className={css.cliente}>{o.cliente}</span>
         <span className={css.segunda}>
           <SeloStatus status={o.status} compacto />
         </span>
-        <span className={css.terceira}>
-          <span className={css.bairro}>{o.bairro}</span>
-          {o.montadores.length > 0 && <NomeMontador selo nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />}
-        </span>
+        {o.montadores.length > 0 && (
+          <span className={css.terceira}>
+            <NomeMontador selo nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />
+          </span>
+        )}
       </span>
+      {o.proxima && (
+        <span className={[css.proxima, atrasada ? css.atrasada : ''].join(' ')}>
+          {atrasada && <Icone nome="alerta" tamanho={14} />}
+          {atrasada ? <span className="so-leitor">Atrasada: </span> : null}
+          {o.proxima.data === hoje ? formatarDataHoraRelativa(o.proxima.data, o.proxima.hora, hoje) : formatarDataRelativa(o.proxima.data, hoje)}
+        </span>
+      )}
     </Link>
   );
 }

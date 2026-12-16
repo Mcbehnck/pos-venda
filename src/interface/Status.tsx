@@ -13,11 +13,10 @@ export const ICONE_STATUS: Record<Status, NomeIcone> = {
   concluida: 'marca',
 };
 
-/** Selo de status: ícone + nome, cor só no ícone e no filete (texto sempre em --cor-texto). */
+/** Selo de status: só o nome, fundo tingido com a cor do status (texto sempre em --cor-texto). */
 export function SeloStatus({ status, compacto }: { status: Status; compacto?: boolean }) {
   return (
     <span className={[css.selo, compacto ? css.compacto : ''].join(' ')} style={{ '--cor-status': `var(--status-${status})` } as React.CSSProperties}>
-      <Icone nome={ICONE_STATUS[status]} tamanho={compacto ? 14 : 16} className={css.icone} />
       {NOME_STATUS[status]}
     </span>
   );

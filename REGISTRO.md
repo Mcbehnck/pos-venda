@@ -6,6 +6,22 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Selo de status sem ícone e sem filete: só o nome, sobre fundo tingido com a cor do status. Obras: mesmo
+  respiro entre cliente, status e montador. Obra: "Baixar .zip", "Agendar visita" e "Nova pendência" alinhados à esquerda.
+- 2026-12-16 — Agenda do celular não rola mais a página para o lado (um texto para leitor de tela da faixa da semana
+  alargava a página).
+- 2026-12-16 — Agenda do celular: as visitas do dia ficam embaixo de cada montador e da Equipe da loja; a linha do tempo
+  separada saiu, a pedido do dono (a mesma informação continua visível, agrupada por pessoa). Obra: fichas de ambiente sem
+  número, título do grupo com "· N fotos". Obras: montador no lugar do bairro; próxima visita centrada à direita.
+- 2026-12-16 — Hoje: cada visita em três linhas fixas (cliente, visita, quem faz). Quem faz é o montador da visita ou
+  a Equipe da loja; os montadores da obra deixaram de aparecer em visitas que não são deles.
+- 2026-12-16 — Hoje: tocar em "Visitas atrasadas" leva à visita (uma: abre a obra; várias: desce até a lista). Barra
+  inferior: Fotos vira só o botão centrado, sem texto embaixo.
+- 2026-12-16 — Tema saiu de Ajustes e virou três ícones (monitor, sol, lua) na barra lateral, acima do nome do
+  usuário; no celular fica no topo de Ajustes. Site publicado na Cloudflare (Workers, `wrangler.jsonc`), com
+  pré-visualização por branch: cada PR ganha um endereço de teste; o site principal só muda no merge para a main.
+  Configuração no painel: build `npm run build`, deploy `npx wrangler deploy`, preview `npx wrangler preview`,
+  Preview URLs ligados e token de API próprio nas abas Production e Previews Base.
 - 2026-12-16 — Últimos ajustes do dono: selo de status volta a ter o filete colorido e o fundo; Hoje mostra o nome
   completo da visita e o montador em selo (sem bairro), inclusive nas atrasadas; lista de Obras começa mais larga
   (520 px) e a margem entre lista e obra se arrasta; Agenda mais limpa (sem linhas verticais, ocupação fina só onde há
@@ -51,6 +67,12 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
   https://claude.ai/artifact/RXmXMHfVbtTun8CmZxPkQH. Perguntas enviadas ao dono.
 
 ## Decisões (2026-12-16, respostas do dono)
+
+- 2026-12-16: dono pediu tirar a linha do tempo da Agenda do celular; as visitas do dia aparecem embaixo de cada
+  montador e da Equipe da loja.
+
+- 2026-12-16: mudanças vão em rodadas. Um PR aberto por rodada recebe todas as alterações (cada push atualiza o endereço de
+  teste da Cloudflare); o dono faz o merge quando a rodada estiver completa.
 
 - Nome do produto: Esquadro (marca neutra antes do login e ícone do app instalado).
 - Proposta da etapa 1 (stack, arquitetura, banco e pontos menores) aprovada.

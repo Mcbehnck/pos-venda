@@ -159,16 +159,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-}
-.primeira {
-  display: flex;
-  align-items: baseline;
-  gap: var(--esp-2);
+  align-items: flex-start;
+  gap: 6px; /* mesmo respiro entre cliente, status e montador */
 }
 .cliente {
-  flex: 1;
-  min-width: 0;
+  max-width: 100%;
   font: var(--tipo-corpo-forte);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -176,6 +171,7 @@
 }
 .proxima {
   flex: none;
+  align-self: center; /* próxima visita centrada na altura da linha, junto à margem direita */
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -192,21 +188,16 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--esp-1) var(--esp-3);
-  margin: 2px 0;
 }
 .terceira {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-2);
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-}
-.bairro {
+  max-width: 100%;
   min-width: 0;
+}
+.terceira > * {
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .dividido {
   display: grid;

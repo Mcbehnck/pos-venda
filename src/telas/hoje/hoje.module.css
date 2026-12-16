@@ -31,6 +31,25 @@
 .numero[data-alerta] dd {
   color: var(--cor-perigo);
 }
+/* o quadro inteiro de "Visitas atrasadas" vira área de toque */
+.numero {
+  position: relative;
+}
+.numeroAcao {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.numeroAcao:hover {
+  background: color-mix(in srgb, var(--cor-perigo) 6%, transparent);
+}
+.numeroAcao:focus-visible {
+  outline-offset: -2px;
+}
 .numero:not([data-alerta]):first-child dd {
   color: var(--cor-texto-2);
 }
@@ -85,13 +104,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.detalhe {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--esp-1) var(--esp-2);
-  margin-top: 2px;
-}
 .detalhePendencia {
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
@@ -99,6 +111,17 @@
 .tipo {
   font: var(--tipo-apoio);
   color: var(--cor-texto);
+}
+.quem {
+  display: flex;
+  margin-top: var(--esp-1);
+}
+.equipe {
+  padding: 1px var(--esp-2);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-pilula);
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
 }
 .feita {
   color: var(--cor-texto-2);

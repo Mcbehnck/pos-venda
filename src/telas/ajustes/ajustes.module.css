@@ -200,3 +200,15 @@
     border-top: 1px solid var(--cor-linha);
   }
 }
+
+/* celular: tema em três ícones no topo de Ajustes (no computador fica na barra lateral, acima do nome) */
+.temaCelular {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+.temaRotulo {
+  font: var(--tipo-corpo-forte);
+}

@@ -27,7 +27,7 @@ function nomeCliente(d: DadosLoja, v: Visita) {
   return d.cliente.get(d.obra.get(v.obra_id)?.cliente_id ?? '')?.nome ?? '';
 }
 
-/** Agenda: um dia no celular (montadores, Equipe da loja, linha do tempo); semana no computador (montadores × dias). */
+/** Agenda: um dia no celular (montadores e Equipe da loja, cada um com as visitas embaixo); semana no computador (montadores × dias). */
 export default function Agenda() {
   const dados = useDadosLoja();
   const hoje = useHoje();
@@ -157,8 +157,7 @@ export default function Agenda() {
       );
     } else {
       const doDia = agendaDoDia(dados.visitas, dia);
-      const linha = dados.visitas.filter((v) => v.data === dia).sort((a, b) => a.hora.localeCompare(b.hora));
-      // cada montador (e a Equipe da loja) é uma linha: nome, ocupação e horários; o detalhe fica na linha do tempo
+      // cada montador (e a Equipe da loja) é uma linha: nome, ocupação e as visitas do dia logo embaixo
       const linhaGrupo = (g: { id: Id | null; nome: string }) => {
         const vs = doDia.get(g.id) ?? [];
         return (
@@ -171,8 +170,25 @@ export default function Agenda() {
             {vs.length > 0 && (
               <div className={css.ocupacaoGrupo}>
                 <Ocupacao visitas={vs} />
-                <p className={css.horasGrupo}>{vs.map((v) => v.hora).join(' · ')}</p>
               </div>
+            )}
+            {vs.length > 0 && (
+              <ul className={css.visitasGrupo}>
+                {vs.map((v) => (
+                  <li key={v.id}>
+                    <Link to={`/obras/${v.obra_id}`} className={css.itemTempo} data-feita={v.feita || undefined}>
+                      <span className={[css.horaTempo, 'tabular'].join(' ')}>{v.hora}</span>
+                      <span className={css.textosTempo}>
+                        <strong>{nomeCliente(dados, v)}</strong>
+                        <span>
+                          {etapa(v.tipo).nome}
+                          {v.feita && ' · feita'}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </li>
         );
@@ -200,28 +216,6 @@ export default function Agenda() {
           <h3 className={css.grupoTitulo}>Montadores</h3>
           <ul className={css.grupos}>{grupos.filter((g) => g.id !== null).map(linhaGrupo)}</ul>
           <ul className={[css.grupos, css.gruposEquipe].join(' ')}>{grupos.filter((g) => g.id === null).map(linhaGrupo)}</ul>
-          <h2 className={css.diaTitulo}>Linha do tempo</h2>
-          {linha.length === 0 ? (
-            <p className={css.vazio}>Nenhuma visita neste dia.</p>
-          ) : (
-            <ol className={css.linhaTempo}>
-              {linha.map((v) => (
-                <li key={v.id}>
-                  <Link to={`/obras/${v.obra_id}`} className={css.itemTempo} data-feita={v.feita || undefined}>
-                    <span className={[css.horaTempo, 'tabular'].join(' ')}>{v.hora}</span>
-                    <span className={css.textosTempo}>
-                      <strong>{nomeCliente(dados, v)}</strong>
-                      <span>
-                        {etapa(v.tipo).nome}
-                        {v.feita && ' · feita'}
-                      </span>
-                      <span className={css.quemTempo}>{v.montador_id ? <NomeMontador nome={dados.montador.get(v.montador_id)?.nome ?? ''} /> : EQUIPE}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          )}
         </>
       );
     }

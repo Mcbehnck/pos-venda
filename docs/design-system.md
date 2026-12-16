@@ -64,8 +64,9 @@ claro sobre `#FFFFFF`: tudo passa, pior par para daltonismo ΔE 8.3; escuro sobr
 | 6 | Assistência | `#EC4647` | `#EB6263` | ferramenta com cruz |
 | 7 | Concluída | `#008A17` | `#008A17` | marca de feito |
 
-Regras: o status sempre aparece com **ícone + nome**, nunca só pela cor. No tema claro, três cores ficam abaixo de 3:1
-sobre o branco; por isso o texto do selo usa sempre `--cor-texto` e a cor fica só no ícone e na barra lateral do selo.
+Regras: o status sempre aparece com o **nome escrito**, nunca só pela cor. O selo de status mostra só o nome, sobre um
+fundo tingido com a cor do status (`color-mix` de 22% da cor com `--cor-superficie`); o texto usa sempre `--cor-texto`,
+o que mantém contraste AA nos dois temas. Onde o status aparece sem selo (resumo por status, filtros), vai com o ícone.
 
 ### Cor da loja: regra de ajuste automático (contraste AA)
 
@@ -121,7 +122,7 @@ A cor da loja nunca é usada para status, foco ou perigo.
 | Confirmação | normal e perigo (lista quantidades e "não dá para desfazer") | `role="alertdialog"`, foco inicial no botão de cancelar |
 | Avisos | sucesso e erro, até 3 empilhados, somem em 4 s, pausam com foco ou mouse | região `aria-live="polite"` (erro: `assertive`) |
 | Estados de lista | carregando (esqueleto de tamanho fixo), vazio (o que é + como começar), erro + "Tentar de novo" | `aria-busy` no carregando |
-| Selo de status | ícone + nome, 7 status | texto real, nunca só cor |
+| Selo de status | nome sobre fundo tingido com a cor do status, 7 status | texto real, nunca só cor |
 | Régua de etapas | 6 marcas; feita, agendada, atrasada, sem visita; compacta (lista) e completa (obra) | lista ordenada com o estado de cada etapa em texto |
 | Barra de conexão | "Sem conexão · alterações serão enviadas"; fila de fotos com contagem | `role="status"` |
 | Campo | texto, máscara (CPF, telefone, CEP), área de texto, campo que abre janela (data, hora, escolha); erro abaixo do campo | `<label>` sempre visível, erro ligado por `aria-describedby` |

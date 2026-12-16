@@ -93,11 +93,11 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
       <div className={css.fotosTopo}>
         {ambientes.length > 1 && (
           <Fichas rotulo="Filtrar por ambiente">
-            <Ficha ativa={filtro === null} onClick={() => setFiltro(null)} contagem={fotos.length}>
+            <Ficha ativa={filtro === null} onClick={() => setFiltro(null)}>
               Todos
             </Ficha>
             {ambientes.map((a) => (
-              <Ficha key={a.id} ativa={filtro === a.id} onClick={() => setFiltro(a.id)} contagem={fotos.filter((f) => f.ambiente_id === a.id).length}>
+              <Ficha key={a.id} ativa={filtro === a.id} onClick={() => setFiltro(a.id)}>
                 {a.nome}
               </Ficha>
             ))}
@@ -133,7 +133,8 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
           <section key={g.ambiente.id} className={css.grupoFotos} aria-labelledby={`amb-${g.ambiente.id}`}>
             <div className={css.grupoTopo}>
               <h3 id={`amb-${g.ambiente.id}`} className={css.grupoTitulo}>
-                {g.ambiente.nome} <span className={css.contagem}>{g.fotos.length}</span>
+                {g.ambiente.nome}
+                <span className={css.contagem}> · {g.fotos.length === 1 ? '1 foto' : `${g.fotos.length} fotos`}</span>
               </h3>
               {g.fotos.length > 0 && (
                 <BotaoIcone

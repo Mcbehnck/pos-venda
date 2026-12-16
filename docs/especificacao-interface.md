@@ -23,7 +23,7 @@ Por que: a equipe usa o celular dentro da obra, com uma mão; o computador é o 
 
 - Topo (56 px): título da tela ou logo da loja (só em Hoje), botão Buscar (44 × 44). Com `env(safe-area-inset-top)`.
 - Barra de conexão logo abaixo do topo, só quando há algo a dizer (sem conexão, fotos na fila, sincronizando). Toque abre a Fila de fotos.
-- Barra inferior (64 px + `env(safe-area-inset-bottom)`): Hoje, Obras, Fotos (botão central 52 × 40, fundo `--marca-acao`, selo com a quantidade na fila), Agenda, Ajustes. Item ativo: ícone e texto em `--marca-texto`, peso 700, `aria-current="page"`.
+- Barra inferior (64 px + `env(safe-area-inset-bottom)`): Hoje, Obras, Fotos (só o botão, 60 × 48, centrado, sem texto embaixo; nome "Fotos" para leitor de tela; fundo `--marca-acao`, selo com a quantidade na fila), Agenda, Ajustes. Item ativo: ícone e texto em `--marca-texto`, peso 700, `aria-current="page"`.
 - O conteúdo termina com espaço igual à altura da barra inferior + 16 px (e + 68 px quando há botão flutuante).
 
 ### Moldura do computador
@@ -50,7 +50,9 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 
 ### Hoje
 
-Visitas no Hoje (atrasadas, hoje, amanhã): cliente; embaixo, o nome completo da visita e o selo do montador (o da visita; sem ele, os montadores da obra). Sem bairro.
+Número "Visitas atrasadas" é tocável quando há atrasos: com uma, abre a obra dela; com várias, desce até a lista Atrasadas.
+
+Visitas no Hoje (atrasadas, hoje, amanhã), sempre em três linhas: cliente; nome completo da visita; quem faz a visita (selo do montador ou selo neutro "Equipe da loja"). Sem bairro.
 
 Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
 
@@ -67,7 +69,7 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 - Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
 - Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
 - "Filtros · N" abre Filtros (página no celular, janela no meio da tela no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
-- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente e próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone); 2ª linha: status (ícone colorido + nome); 3ª linha: bairro e, no canto direito, selo do montador (chave inglesa + primeiro nome, borda `--cor-borda-campo`, cantos redondos).
+- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente; 2ª linha: selo de status (só o nome, fundo tingido com a cor do status); 3ª linha: selo do montador (chave inglesa + primeiros nomes, borda `--cor-borda-campo`, cantos redondos). Sem bairro. As três linhas têm o mesmo respiro entre si (6 px). Próxima visita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone) à direita, centrada na altura da linha.
 - Resumo por status: barra fina (8 px) com "Por status" e seta; ao tocar, abre as contagens por status, que filtram. Aberto ou fechado fica salvo no aparelho.
 - Topo da obra: um selo por montador (nome inteiro) com os ambientes dele ao lado.
 - Telas largas (≥ 1440 px): lista e obra lado a lado. A lista começa com 520 px; a margem entre as duas se arrasta (de 340 px até deixar 520 px para a obra), com setas do teclado (24 px por toque), Home/End, e toque duplo volta ao padrão. A largura fica salva no aparelho.
@@ -95,9 +97,9 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 - Régua: celular mostra marcas numeradas 1–6 + linha "Etapa N de 6 · Nome · quando"; computador mostra nomes e datas sob cada marca. Tocar numa marca sem visita abre Agendar visita daquele tipo; com visita, abre a visita.
 - Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
 - Abas (celular): Fotos (padrão) · Visitas · Pendências · Ambientes · Dados; roláveis na horizontal, sem quebra. Computador: Fotos no centro, demais como seções acessadas pelo índice à direita.
-- Fotos: fichas de filtro por ambiente ("Todos" + cada ambiente, 44 px); grupos por ambiente com contagem e botão "Baixar .zip" do ambiente; grade 4 colunas (celular) / 8 (computador); "Baixar .zip" da obra no topo; botão flutuante "Enviar fotos" no celular; área "Arraste as fotos para cá" no computador.
+- Fotos: fichas de filtro por ambiente ("Todos" + cada ambiente, 44 px, sem número); grupos por ambiente com "· N fotos" no título e botão "Baixar .zip" do ambiente; grade 4 colunas (celular) / 8 (computador); "Baixar .zip" da obra no topo, à esquerda; botão flutuante "Enviar fotos" no celular; área "Arraste as fotos para cá" no computador.
 - Visitas: lista por data com tipo, data, hora, montador, feita/não feita; ações Alterar, Excluir, Visita feita.
-- Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência".
+- Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência" no topo, à esquerda (o mesmo vale para "Agendar visita" na aba Visitas).
 - Ambientes: lista ordenada com montador e implantação; "Editar ambientes".
 - Dados: endereço, contrato, montagem, observação, editáveis; "Excluir obra" (perigo) só no computador.
 
@@ -121,7 +123,7 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e os horários. Depois, a linha do tempo do dia: hora, cliente, nome completo da visita e o montador (ou Equipe da loja).
+- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e, embaixo do nome, as visitas do dia (hora, cliente, nome completo da visita). Sem linha do tempo separada (decisão do dono).
 - Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima). Só linhas horizontais; dias em `--cor-texto-2`, hoje em negrito com sublinhado e coluna levemente tingida. Faixa de ocupação (4 px) só nas células com visitas; cada visita: hora em negrito + cliente, tipo embaixo. Passar o mouse numa célula mostra a área de agendar (borda tracejada e "+" no meio), que ocupa todo o espaço livre da célula: a célula inteira num dia vazio, o espaço abaixo das visitas num dia com visitas.
 
 ### Busca global
@@ -130,7 +132,8 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 ### Ajustes, Cadastros, Conta, Painel do administrador
 
-- Ajustes: no celular, lista de seções (Aparência, Clientes, Montadores, Conta, Sobre o app, Sair), cada uma numa página. No computador, menu fixo de 280 px à esquerda (Geral: Aparência e dados; Cadastros: Clientes e Montadores, com a quantidade; Você: Conta e Sobre o app; Sair no pé) e a parte escolhida ocupando o resto da tela. Aparência e dados e Conta em duas colunas; Clientes e Montadores em grade de linhas (mínimo 320 px por coluna); modo de demonstração acrescenta "Restaurar dados de exemplo" e "Apagar todos os dados" (com confirmação de perigo; no computador, as contagens).
+- Tema: três ícones (monitor = Sistema, sol = Claro, lua = Escuro), grupo de opções com setas do teclado. No computador, fica na barra lateral, acima do nome do usuário, ocupando a largura da barra; no celular, no topo de Ajustes (é a única tela sem barra lateral).
+- Ajustes: no celular, Tema no topo e lista de seções (Clientes, Montadores, Conta, Sobre o app, Sair), cada uma numa página. No computador, menu fixo de 280 px à esquerda (Geral: Dados de demonstração, só no modo de demonstração; Cadastros: Clientes e Montadores, com a quantidade; Você: Conta e Sobre o app; Sair no pé) e a parte escolhida ocupando o resto da tela. Conta em duas colunas; Clientes e Montadores em grade de linhas (mínimo 320 px por coluna); modo de demonstração acrescenta "Restaurar dados de exemplo" e "Apagar todos os dados" (com confirmação de perigo; no computador, as contagens).
 - Clientes / Montadores: busca, linha com nome, telefone e "N obras"; formulário em página (celular) ou painel (computador); exclusão segue as regras de exclusão.
 - Conta: nome, 8 cores de avatar (botões de rádio 44 px), e-mail só leitura, "Alterar senha" (senha atual + nova), "Sair".
 - Painel do administrador: área própria, mesma moldura com itens Lojas e Sair; detalhes na etapa 5.
