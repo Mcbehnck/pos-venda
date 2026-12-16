@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider, useLocation, useRouteError } from 'react-router';
+import { ehArquivoAntigo, recarregarParaVersaoNova } from './versaoNova';
 import { ProvedorSessao, useSessao } from './sessao';
 import { ProvedorAvisos, useAvisos } from './avisos';
 import { aoRecusar } from '../dados/eventos';
@@ -33,14 +34,22 @@ function Protegida({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/** Erro ao abrir uma tela: se for arquivo da versão anterior, recarrega; senão, mostra o erro. */
+function ErroDeTela(): ReactNode {
+  const erro = useRouteError();
+  if (ehArquivoAntigo(erro) && recarregarParaVersaoNova()) return <Carregando />;
+  throw erro;
+}
+
 const s = (el: ReactNode) => <Suspense fallback={<Carregando />}>{el}</Suspense>;
 
 const rotas = createBrowserRouter([
-  { path: '/entrar', element: s(<Entrar />) },
-  { path: '/nova-senha', element: s(<NovaSenha />) },
-  { path: '/seu-nome', element: s(<SeuNome />) },
+  { path: '/entrar', element: s(<Entrar />), errorElement: <ErroDeTela /> },
+  { path: '/nova-senha', element: s(<NovaSenha />), errorElement: <ErroDeTela /> },
+  { path: '/seu-nome', element: s(<SeuNome />), errorElement: <ErroDeTela /> },
   {
     path: '/',
+    errorElement: <ErroDeTela />,
     element: (
       <Protegida>
         <Moldura />
