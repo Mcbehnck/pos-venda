@@ -6,6 +6,12 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Removida a faixa lateral interna do indicador de visitas atrasadas, mantendo fundo, texto e borda vermelhos uniformes. Validação visual pendente.
+
+- 2026-12-16 — Ajuste solicitado no preview de Hoje: removidos os destaques amarelos dos cards de visitas e uniformizado o fundo de Amanhã com os demais painéis, nos dois temas. Mantido o alerta de atraso. Validação local pendente.
+
+- 2026-12-16 — Revisão visual de Hoje autorizada pelo dono: cabeçalho com data completa, indicadores com ícones e destaque de visitas, painéis de agenda/pendências/fotos e estados vazios. Mantidas consultas, ações e regras. Testes locais, auditoria visual, Lighthouse e atualização da PWA não verificados nesta sessão; preview Cloudflare pendente. Sem merge.
+
 - 2026-12-16 — Identidade visual fornecida pelo dono: logotipo e símbolo T vetorizados a partir das referências, sem sombra decorativa; versão clara no tema escuro, favicon e ícones PWA atualizados. Mesmo PR de identidade. Validação visual e testes locais pendentes.
 
 - 2026-12-16 — Rodada visual solicitada pelo dono: marca Topus no topo da barra lateral e de Hoje no celular; nome da empresa abaixo do usuário no rodapé e identificação em Ajustes → Conta, com logo da loja quando configurado. Cores por loja e regras de negócio preservadas. Alterações em branch separada, pendentes de revisão. Testes, build, Lighthouse e capturas não executados nesta sessão de integração GitHub; skills específicas de design não utilizadas. Preview depende do build da Cloudflare.
