@@ -300,3 +300,5 @@
 
 .lista { border-radius: var(--raio-3); }
 .resumo { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); padding: var(--esp-2) var(--esp-3); }
+
+@media (min-width: 900px) { .dividido { height: var(--altura-area-trabalho, 100dvh); } .colunaLista { background: var(--cor-superficie); } .linha { height: 84px; } .capa { width: 48px; height: 48px; } .lista { border-radius: 0; border-inline: 0; } .textos { gap: var(--esp-1); } .resumo { background: var(--cor-fundo); } }
