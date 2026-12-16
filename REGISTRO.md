@@ -34,11 +34,12 @@ Etapa 1 concluída e aprovada. Etapa 2: proposta de interface pronta, aguardando
   visita feita ou pendência passam na frente. Ordem proposta: Aguardando vistoria, Em produção, Obra com pendência, Liberada, Em montagem, Assistência, Concluída.
 - Link do mapa usa rua, número, bairro, cidade e CEP (sem estado fixo).
 - Conflitos: última gravação vence, por campo; exclusão vence edição.
+- Nova obra no celular em 5 passos, um por tela.
+- A obra abre na aba Fotos (abaixo do cabeçalho com as informações da obra).
 
 ## Perguntas em aberto
 
-- Nova obra no celular em 5 passos (proposta) ou uma página longa?
-- Obra abre na aba Fotos (proposta)?
+- Aprovação geral da proposta da etapa 2.
 
 ## Sugestões fora do escopo
 

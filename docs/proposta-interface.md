@@ -92,7 +92,7 @@ Tocar numa marca sem visita abre "Agendar visita" daquele tipo. Na lista de obra
 
 Nenhum texto se dirige a montador ou cliente: o montador aparece só como nome, telefone e agenda.
 
-## 5. Pontos que dependem de você
+## 5. Decisões do dono
 
-1. Nova obra no celular em 5 passos (um por tela) ou uma página longa com as 5 seções. Proposta: 5 passos.
-2. Na obra, a primeira aba aberta é Fotos (função central). Proposta: sim.
+1. Nova obra no celular em 5 passos, um por tela.
+2. Na obra, a primeira aba aberta é Fotos.
