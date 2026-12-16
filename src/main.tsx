@@ -5,8 +5,10 @@ import './estilos/base.css';
 import { iniciarTema } from './app/tema';
 import { App } from './app/App';
 import { registrarServiceWorker } from './app/pwa';
+import { ouvirArquivosAntigos } from './app/versaoNova';
 
 iniciarTema();
+ouvirArquivosAntigos();
 createRoot(document.getElementById('raiz')!).render(
   <StrictMode>
     <App />
