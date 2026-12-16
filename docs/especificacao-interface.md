@@ -52,7 +52,7 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 
 Número "Visitas atrasadas" é tocável quando há atrasos: com uma, abre a obra dela; com várias, desce até a lista Atrasadas.
 
-Visitas no Hoje (atrasadas, hoje, amanhã): cliente; embaixo, o nome completo da visita e o selo do montador (o da visita; sem ele, os montadores da obra). Sem bairro.
+Visitas no Hoje (atrasadas, hoje, amanhã), sempre em três linhas: cliente; nome completo da visita; quem faz a visita (selo do montador ou selo neutro "Equipe da loja"). Sem bairro.
 
 Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
 

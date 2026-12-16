@@ -6,6 +6,8 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Hoje: cada visita em três linhas fixas (cliente, visita, quem faz). Quem faz é o montador da visita ou
+  a Equipe da loja; os montadores da obra deixaram de aparecer em visitas que não são deles.
 - 2026-12-16 — Hoje: tocar em "Visitas atrasadas" leva à visita (uma: abre a obra; várias: desce até a lista). Barra
   inferior: Fotos vira só o botão centrado, sem texto embaixo.
 - 2026-12-16 — Tema saiu de Ajustes e virou três ícones (monitor, sol, lua) na barra lateral, acima do nome do

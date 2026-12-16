@@ -104,13 +104,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.detalhe {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--esp-1) var(--esp-2);
-  margin-top: 2px;
-}
 .detalhePendencia {
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
@@ -118,6 +111,17 @@
 .tipo {
   font: var(--tipo-apoio);
   color: var(--cor-texto);
+}
+.quem {
+  display: flex;
+  margin-top: var(--esp-1);
+}
+.equipe {
+  padding: 1px var(--esp-2);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-pilula);
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
 }
 .feita {
   color: var(--cor-texto-2);

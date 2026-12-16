@@ -24,23 +24,18 @@ const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
 const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
 const Visualizador = lazy(() => import('../obra/Visualizador'));
 
-/** Visita no Hoje: nome completo da visita e o montador em selo (o da visita; sem ele, os montadores da obra).
-    Sem bairro, para ler de relance. */
+/** Visita no Hoje, sempre no mesmo padrão (o cliente vem antes): nome completo da visita embaixo e, na linha de baixo,
+    quem faz a visita (o montador em selo; sem montador, a Equipe da loja). */
 function detalheVisita(v: Visita, d: DadosLoja) {
-  const montador = v.montador_id
-    ? d.montador.get(v.montador_id)?.nome
-    : d.resumos
-        .find((r) => r.id === v.obra_id)
-        ?.montadores.map((m) => m.nome)
-        .join(', ');
+  const montador = v.montador_id ? d.montador.get(v.montador_id)?.nome : null;
   return (
-    <span className={css.detalhe}>
+    <>
       <span className={css.tipo}>
         {etapa(v.tipo).nome}
         {v.feita && <span className={css.feita}> · feita</span>}
       </span>
-      {montador && <NomeMontador selo nome={montador} />}
-    </span>
+      <span className={css.quem}>{montador ? <NomeMontador selo nome={montador} /> : <span className={css.equipe}>Equipe da loja</span>}</span>
+    </>
   );
 }
 
