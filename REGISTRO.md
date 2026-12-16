@@ -6,6 +6,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Tema saiu de Ajustes e virou três ícones (monitor, sol, lua) na barra lateral, acima do nome do
+  usuário; no celular fica no topo de Ajustes. Site publicado na Cloudflare (Workers, `wrangler.jsonc`), com
+  pré-visualização por branch.
 - 2026-12-16 — Últimos ajustes do dono: selo de status volta a ter o filete colorido e o fundo; Hoje mostra o nome
   completo da visita e o montador em selo (sem bairro), inclusive nas atrasadas; lista de Obras começa mais larga
   (520 px) e a margem entre lista e obra se arrasta; Agenda mais limpa (sem linhas verticais, ocupação fina só onde há

@@ -1,0 +1,29 @@
+.grupo {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+}
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: calc(var(--raio-2) - 2px);
+  background: transparent;
+  color: var(--cor-texto-2);
+  cursor: pointer;
+}
+.opcao:hover {
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+}
+.opcao[aria-checked='true'] {
+  background: var(--cor-superficie-3);
+  color: var(--cor-texto);
+}

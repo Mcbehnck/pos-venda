@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { SeletorTema } from '../interface/SeletorTema';
 import { NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router';
 import { useSessaoAtiva } from '../app/sessao';
 import { useHoje } from '../app/hoje';
@@ -99,6 +100,7 @@ export function Moldura() {
             </nav>
             <div className={css.lateralRodape}>
               <BarraConexao lateral />
+              <SeletorTema />
               <NavLink to="/ajustes/conta" className={css.conta}>
                 <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
                 <span className={css.contaNome}>{usuario.nome || usuario.email}</span>

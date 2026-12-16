@@ -5,6 +5,7 @@ import { useContagensGerais } from '../../dados/consultas/dadosLoja';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { Carregando } from '../Carregando';
 import { useSair } from './Ajustes';
+import { repo } from '../../app/repositorio';
 import css from './ajustes.module.css';
 
 function ItemMenu({ para, icone, nome, contagem }: { para: string; icone: NomeIcone; nome: string; contagem?: number }) {
@@ -34,10 +35,14 @@ export default function AjustesMoldura() {
         <p className={css.menuTitulo} aria-hidden="true">
           Ajustes
         </p>
-        <p className={css.menuGrupo}>Geral</p>
-        <ul>
-          <ItemMenu para="/ajustes" icone="ajustes" nome="Aparência e dados" />
-        </ul>
+        {repo.modo === 'demonstracao' && (
+          <>
+            <p className={css.menuGrupo}>Geral</p>
+            <ul>
+              <ItemMenu para="/ajustes" icone="ajustes" nome="Dados de demonstração" />
+            </ul>
+          </>
+        )}
         <p className={css.menuGrupo}>Cadastros</p>
         <ul>
           <ItemMenu para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
