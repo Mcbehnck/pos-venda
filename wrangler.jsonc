@@ -2,7 +2,7 @@
 // O site é só a pasta dist gerada por "npm run build"; qualquer endereço sem arquivo abre o index.html,
 // para que /obras, /agenda etc. funcionem ao recarregar a página.
 {
-  "name": "esquadro",
+  "name": "topus",
   "compatibility_date": "2026-12-15",
   // endereço .workers.dev do site e endereços de pré-visualização para cada PR
   "workers_dev": true,
