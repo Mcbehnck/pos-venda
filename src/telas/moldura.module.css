@@ -128,16 +128,36 @@
 .lateralLogo {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
-  padding: 0 var(--esp-2);
+  padding: var(--esp-2) var(--esp-2) var(--esp-3);
+  text-align: center;
 }
 .logo {
   max-width: 160px;
   max-height: 48px;
   object-fit: contain;
 }
+/* sem logo, o nome da loja vira a marca: maior, mais pesado, com um filete na cor da loja */
 .logoNome {
-  font: var(--tipo-titulo-3);
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: 6px;
+  font: 700 24px/28px var(--fonte);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.logoNome::after {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--marca-acao, currentColor);
+}
+.lateralLogo .logoNome {
+  align-items: center;
 }
 .buscarLateral {
   display: flex;

@@ -201,14 +201,7 @@ export default function Obras() {
       {!dados ? (
         <Esqueleto />
       ) : dados.resumos.length === 0 ? (
-        <Vazio
-          texto="Nenhuma obra cadastrada. Crie a primeira para começar."
-          acao={
-            <Botao variante="principal" icone="mais" onClick={() => navigate('/obras/nova')}>
-              Nova obra
-            </Botao>
-          }
-        />
+        <Vazio texto="Nenhuma obra cadastrada. Use o botão Nova obra para começar." />
       ) : lista.length === 0 ? (
         <Vazio
           texto="Nenhuma obra com esses filtros."

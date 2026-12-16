@@ -161,14 +161,7 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       {!dados ? (
         <Esqueleto linhas={5} altura={64} />
       ) : pessoas.length === 0 ? (
-        <Vazio
-          texto={t.vazio}
-          acao={
-            <Botao variante="principal" icone="mais" onClick={() => setEditando(novo())}>
-              {t.novo}
-            </Botao>
-          }
-        />
+        <Vazio texto={t.vazio} />
       ) : lista.length === 0 ? (
         <Vazio texto={`Nada encontrado para "${busca}".`} />
       ) : (
