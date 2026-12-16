@@ -58,3 +58,13 @@
   color: var(--cor-texto);
   margin: var(--esp-3) 0;
 }
+
+.marcaCompacta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+.marcaCompacta svg { flex-shrink: 0; }
+
+.logotipoTopus { display: block; max-width: 100%; object-fit: contain; }
+:global([data-tema="escuro"]) .logotipoTopus { filter: invert(1); }

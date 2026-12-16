@@ -8,6 +8,7 @@ import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { useComputador } from '../../app/tela';
 import { Pagina, Secao } from '../Pagina';
+import { LogoLoja } from '../LogoLoja';
 import { useSalvar } from '../salvar';
 import { useSair } from './Ajustes';
 import css from './ajustes.module.css';
@@ -17,7 +18,7 @@ const NOMES_COR = ['Grafite', 'Índigo', 'Roxo', 'Vermelho', 'Marrom', 'Verde', 
 
 export default function Conta() {
   const computador = useComputador();
-  const { usuario } = useSessaoAtiva();
+  const { usuario, loja } = useSessaoAtiva();
   const { atualizar } = useSessao();
   const avisar = useAvisos();
   const sair = useSair();
@@ -77,6 +78,10 @@ export default function Conta() {
                 </button>
               ))}
             </div>
+          </Secao>
+          <Secao titulo="Empresa vinculada">
+            {(loja.logo_clara || loja.logo_escura) && <LogoLoja />}
+            <p style={{ overflowWrap: 'anywhere' }}>{loja.nome}</p>
           </Secao>
           <Secao titulo="E-mail">
             <p>{usuario.email}</p>
