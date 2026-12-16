@@ -396,3 +396,26 @@
 @media (min-width: 1440px) {
  .painel { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); grid-template-areas: 'numeros numeros numeros' 'agenda pendencias fotos'; }
 }
+
+/* Colunas com conteúdo variável: botões nunca comprimem o nome ou ultrapassam o cartão. */
+.areaAgenda, .areaPendencias, .areaFotos { container-type: inline-size; }
+.linhaTextos, .cartaoLink { min-width: 0; }
+.linhaLink { padding-left: var(--esp-2); }
+.lista { border-radius: var(--raio-2); }
+.detalhePendencia { overflow-wrap: anywhere; }
+.vazio { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.vazio p { flex-basis: 100%; }
+@container (max-width: 460px) {
+  .linha, .cartao { flex-wrap: wrap; padding: var(--esp-2); }
+  .linhaLink { flex-basis: 100%; padding: var(--esp-1) 0; }
+  .acoesLinha, .cartaoAcoes { margin-left: auto; flex-wrap: wrap; }
+  .cartaoLink { flex-basis: 100%; }
+}
+@media (min-width: 900px) {
+  .painel { grid-template-rows: auto auto auto; }
+  .areaFotos .grade { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { margin-top: var(--esp-3); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .painel { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'numeros' 'agenda' 'pendencias' 'fotos'; }
+}
