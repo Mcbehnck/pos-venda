@@ -1,0 +1,67 @@
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+.lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-3);
+}
+.agendaDia {
+  padding: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie-2);
+}
+.agendaTitulo {
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  margin-bottom: var(--esp-1);
+}
+.agendaItem {
+  font: var(--tipo-apoio);
+  font-variant-numeric: tabular-nums;
+}
+.livre {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font: var(--tipo-apoio);
+}
+.conflito,
+.erroGeral {
+  display: flex;
+  gap: var(--esp-2);
+  align-items: flex-start;
+  padding: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo-texto);
+}
+.contexto {
+  margin-bottom: var(--esp-4);
+  color: var(--cor-texto-2);
+}
+.contexto strong {
+  color: var(--cor-texto);
+  display: block;
+  font: var(--tipo-corpo-forte);
+}
+.problema {
+  border-bottom: 1px solid var(--cor-linha);
+}
+.problemaCampos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: 0 0 var(--esp-4) 36px;
+}
+.grupoTitulo {
+  font: var(--tipo-corpo-forte);
+  margin-top: var(--esp-2);
+}
+.separador {
+  border: 0;
+  border-top: 1px solid var(--cor-linha);
+  margin: var(--esp-2) 0;
+}

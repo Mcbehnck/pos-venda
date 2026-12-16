@@ -1,0 +1,83 @@
+.intro {
+  color: var(--cor-texto-2);
+  margin-bottom: var(--esp-3);
+}
+.lista {
+  margin-top: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+}
+.lista > li + li {
+  border-top: 1px solid var(--cor-linha);
+}
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--esp-2) var(--esp-4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.linha:hover {
+  background: var(--cor-superficie-2);
+}
+.textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cliente {
+  font: var(--tipo-corpo-forte);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detalhe {
+  font: var(--tipo-apoio);
+  color: var(--cor-texto-2);
+}
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie-2);
+  margin-bottom: var(--esp-3);
+}
+.resumoFila {
+  font: var(--tipo-corpo-forte);
+}
+.itemFila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+}
+.itemFila[data-falhou] .estado {
+  color: var(--cor-perigo-texto);
+}
+.previa {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--raio-1);
+  background: var(--cor-superficie-2);
+}
+.progresso {
+  width: 100%;
+  height: 6px;
+  margin-top: var(--esp-1);
+  accent-color: var(--marca-acao);
+}
+.acoesFila {
+  display: flex;
+  gap: var(--esp-2);
+}

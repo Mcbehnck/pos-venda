@@ -92,6 +92,13 @@
     max-width: none;
     padding: 0 var(--esp-6);
   }
+  .pagina[data-largura='coluna'] .topo {
+    padding: var(--esp-4) var(--esp-4) var(--esp-3);
+  }
+  .pagina[data-largura='coluna'] .corpo {
+    max-width: none;
+    padding: 0 var(--esp-4);
+  }
 }
 .secao {
   margin-top: var(--esp-5);

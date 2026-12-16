@@ -89,3 +89,9 @@ export function dataDoCarimbo(carimbo: string): Data {
 export function compararDataHora(a: { data: Data; hora: Hora }, b: { data: Data; hora: Hora }): number {
   return a.data === b.data ? a.hora.localeCompare(b.hora) : a.data.localeCompare(b.data);
 }
+
+/** "Ter, 15/12" */
+export function formatarDiaCurto(data: Data): string {
+  const d = deData(data);
+  return `${DIAS_CURTOS[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
+}

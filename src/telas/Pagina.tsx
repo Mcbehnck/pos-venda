@@ -14,7 +14,7 @@ interface Props {
   voltar?: string | (() => void);
   acoes?: ReactNode;
   children: ReactNode;
-  largura?: 'normal' | 'larga' | 'total';
+  largura?: 'normal' | 'larga' | 'total' | 'coluna';
   semBusca?: boolean;
 }
 

@@ -1,0 +1,233 @@
+import { lazy, Suspense, useState } from 'react';
+import { Link } from 'react-router';
+import type { Foto, Id, Visita } from '../../dominio/tipos';
+import { etapa } from '../../dominio/etapas';
+import { dataDoCarimbo, formatarDataRelativa, formatarDiaCurto, somarDias } from '../../dominio/datas';
+import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
+import { linkWhatsapp } from '../../dominio/mascaras';
+import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
+import { useHoje } from '../../app/hoje';
+import { useAvisos } from '../../app/avisos';
+import { useConectado } from '../../app/conexao';
+import { repo } from '../../app/repositorio';
+import { mensagemDeErro } from '../../dados/erros';
+import { Botao, BotaoIcone } from '../../interface/Botao';
+import { Icone } from '../../interface/Icone';
+import { Miniatura } from '../../interface/Miniatura';
+import { Esqueleto, Vazio } from '../../interface/EstadoLista';
+import { Pagina, Secao } from '../Pagina';
+import { LogoLoja } from '../LogoLoja';
+import css from './hoje.module.css';
+
+const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
+const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
+const Visualizador = lazy(() => import('../obra/Visualizador'));
+
+function detalheVisita(v: Visita, d: DadosLoja) {
+  const obra = d.obra.get(v.obra_id);
+  const montador = v.montador_id ? d.montador.get(v.montador_id)?.nome : null;
+  return [etapa(v.tipo).curto, montador, obra?.bairro].filter(Boolean).join(' · ');
+}
+
+export default function Hoje() {
+  const dados = useDadosLoja();
+  const hoje = useHoje();
+  const avisar = useAvisos();
+  const conectado = useConectado();
+  const [feita, setFeita] = useState<Id | null>(null);
+  const [reagendar, setReagendar] = useState<Visita | null>(null);
+  const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
+
+  const titulo = formatarDiaCurto(hoje);
+  if (!dados) {
+    return (
+      <Pagina titulo={titulo} topoCelular={<LogoLoja />}>
+        <Esqueleto linhas={5} />
+      </Pagina>
+    );
+  }
+
+  const amanha = somarDias(hoje, 1);
+  const naoFeitas = dados.visitas.filter((v) => !v.feita);
+  const atrasadas = naoFeitas.filter((v) => v.data < hoje);
+  const deHoje = dados.visitas.filter((v) => v.data === hoje);
+  const deAmanha = naoFeitas.filter((v) => v.data === amanha);
+  const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => b.aberta_em.localeCompare(a.aberta_em));
+  const limite = somarDias(hoje, -6);
+  const fotos7 = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) >= limite);
+  const fotosHoje = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) === hoje).length;
+  const cliente = (obraId: Id) => dados.cliente.get(dados.obra.get(obraId)?.cliente_id ?? '');
+
+  async function resolver(id: Id) {
+    try {
+      await repo.resolverPendencia(id);
+      avisar('Pendência resolvida.', { desfazer: () => void repo.reabrirPendencia(id) });
+    } catch (e) {
+      avisar(mensagemDeErro(e), { tipo: 'erro' });
+    }
+  }
+
+  const numeros = (
+    <dl className={css.numeros} aria-label="Números do dia">
+      <div className={css.numero}>
+        <dt>Visitas hoje</dt>
+        <dd>{deHoje.length}</dd>
+      </div>
+      <div className={css.numero}>
+        <dt>Fotos hoje</dt>
+        <dd>{fotosHoje}</dd>
+      </div>
+      <div className={css.numero}>
+        <dt>Pendências abertas</dt>
+        <dd>{abertas.length}</dd>
+      </div>
+      <div className={css.numero} data-alerta={atrasadas.length > 0 || undefined}>
+        <dt>Visitas atrasadas</dt>
+        <dd>
+          {atrasadas.length > 0 && <Icone nome="alerta" tamanho={24} />}
+          {atrasadas.length}
+        </dd>
+      </div>
+    </dl>
+  );
+
+  const linhaVisita = (v: Visita, comAcoes: boolean) => {
+    const c = cliente(v.obra_id);
+    const wa = c ? linkWhatsapp(c.telefone) : null;
+    return (
+      <li key={v.id} className={css.linha}>
+        <Link to={`/obras/${v.obra_id}`} className={css.linhaLink}>
+          <span className={[css.hora, 'tabular'].join(' ')}>{v.hora}</span>
+          <span className={css.linhaTextos}>
+            <span className={css.cliente}>{c?.nome}</span>
+            <span className={css.detalhe}>
+              {detalheVisita(v, dados)}
+              {v.feita && ' · feita'}
+            </span>
+          </span>
+        </Link>
+        {comAcoes && !v.feita && (
+          <span className={css.acoesLinha}>
+            {wa && (
+              <a
+                href={conectado ? wa : undefined}
+                target="_blank"
+                rel="noreferrer"
+                className={css.botaoIcone}
+                aria-label={`WhatsApp de ${c?.nome}`}
+                aria-disabled={!conectado || undefined}
+                title={conectado ? 'WhatsApp do cliente' : 'Precisa de conexão'}
+              >
+                <Icone nome="whatsapp" />
+              </a>
+            )}
+            <BotaoIcone icone="feito" rotulo={`Visita feita: ${c?.nome}`} variante="secundario" onClick={() => setFeita(v.id)} />
+          </span>
+        )}
+      </li>
+    );
+  };
+
+  const agenda = (
+    <>
+      {atrasadas.length > 0 && (
+        <Secao titulo="Atrasadas" id="atrasadas" contagem={atrasadas.length}>
+          <ul className={css.cartoes}>
+            {atrasadas.map((v) => {
+              const c = cliente(v.obra_id);
+              return (
+                <li key={v.id} className={css.cartao}>
+                  <Link to={`/obras/${v.obra_id}`} className={css.cartaoLink}>
+                    <span className={css.atrasadaQuando}>
+                      <Icone nome="alerta" tamanho={16} /> {formatarDataRelativa(v.data, hoje)}, {v.hora}
+                    </span>
+                    <span className={css.cliente}>{c?.nome}</span>
+                    <span className={css.detalhe}>{detalheVisita(v, dados)}</span>
+                  </Link>
+                  <div className={css.cartaoAcoes}>
+                    <Botao variante="principal" compacto onClick={() => setFeita(v.id)}>
+                      Visita feita
+                    </Botao>
+                    <Botao variante="secundario" compacto onClick={() => setReagendar(v)}>
+                      Reagendar
+                    </Botao>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Secao>
+      )}
+      <Secao titulo="Hoje" id="hoje">
+        {deHoje.length === 0 ? <Vazio texto="Nenhuma visita hoje." /> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
+      </Secao>
+      <Secao titulo="Amanhã" id="amanha">
+        {deAmanha.length === 0 ? <Vazio texto="Nenhuma visita amanhã." /> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
+      </Secao>
+    </>
+  );
+
+  const lateral = (
+    <>
+      <Secao titulo="Pendências abertas" id="pendencias" contagem={abertas.length}>
+        {abertas.length === 0 ? (
+          <Vazio texto="Nenhuma pendência aberta." />
+        ) : (
+          <ul className={css.lista}>
+            {abertas.map((p) => (
+              <li key={p.id} className={css.linha}>
+                <Link to={`/obras/${p.obra_id}`} className={css.linhaLink}>
+                  <span className={css.linhaTextos}>
+                    <span className={css.cliente}>{nomeDoTipo(p.tipo)}</span>
+                    <span className={css.detalhe}>
+                      {cliente(p.obra_id)?.nome} · {dados.ambiente.get(p.ambiente_id)?.nome}
+                    </span>
+                  </span>
+                </Link>
+                <Botao variante="secundario" compacto onClick={() => resolver(p.id)}>
+                  Resolver
+                </Botao>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Secao>
+      <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
+        {fotos7.length === 0 ? (
+          <Vazio texto="Nenhuma foto nos últimos 7 dias." />
+        ) : (
+          <ul className={css.grade}>
+            {fotos7.map((f, i) => (
+              <li key={f.id}>
+                <button type="button" className={css.foto} onClick={() => setVisor({ fotos: fotos7, indice: i })}>
+                  <Miniatura foto={f} alt={`${cliente(f.obra_id)?.nome ?? ''}, ${dados.ambiente.get(f.ambiente_id)?.nome ?? ''}`} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Secao>
+    </>
+  );
+
+  return (
+    <Pagina titulo={titulo} topoCelular={<LogoLoja />} largura="larga">
+      <p className={css.dataCelular}>{titulo}</p>
+      <div className={css.colunas}>
+        <div className={css.esquerda}>
+          <div className={css.numerosCelular}>{numeros}</div>
+          {agenda}
+        </div>
+        <div className={css.direita}>
+          <div className={css.numerosComputador}>{numeros}</div>
+          {lateral}
+        </div>
+      </div>
+      <Suspense fallback={null}>
+        {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
+        {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
+        {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
+      </Suspense>
+    </Pagina>
+  );
+}
