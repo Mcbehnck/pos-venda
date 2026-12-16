@@ -312,7 +312,6 @@
   gap: var(--esp-2);
 }
 .numero dt svg { flex-shrink: 0; }
-.numero[data-principal] { box-shadow: inset 0 3px 0 var(--marca-acao); }
 .numero[data-alerta] {
   border-color: var(--cor-perigo);
   background: var(--cor-perigo-fundo);
@@ -327,8 +326,6 @@
   margin-top: var(--esp-4);
   min-width: 0;
 }
-.areaAgenda > section[id="hoje"] { box-shadow: inset 0 3px 0 var(--marca-acao); }
-.areaAgenda > section[id="amanha"] { background: transparent; }
 .vazio {
   display: flex;
   flex-direction: column;
