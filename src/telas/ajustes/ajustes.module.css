@@ -221,3 +221,6 @@
 @media (min-width: 900px) { .menu { background: var(--cor-superficie); } .listaGrade { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); } }
 
 @media (min-width: 900px) { .dividido { height: var(--altura-area-trabalho, 100dvh); grid-template-columns: 240px minmax(0,1fr); } .menu { padding-top: var(--esp-3); } .itemMenu[aria-current='page'] { background: var(--cor-produto); color: var(--cor-sobre-produto); } .itemMenu[aria-current='page'] .itemMenuContagem { color: inherit; } .duasColunas { max-width: none; gap: var(--esp-4); } }
+
+.emailPessoa { display:none; }
+@media (min-width:900px) { .listaPessoas { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:var(--esp-3); border:0; background:transparent; } .listaPessoas > li, .listaPessoas > li + li { border:1px solid var(--cor-linha); border-radius:var(--raio-3); background:var(--cor-superficie); } .listaPessoas .linhaCadastro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; padding:var(--esp-3); gap:var(--esp-2); height:100%; } .listaPessoas .textos { grid-column:1/-1; } .emailPessoa { display:block; font:var(--tipo-apoio); color:var(--cor-texto-2); overflow-wrap:anywhere; } }
