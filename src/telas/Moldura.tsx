@@ -89,7 +89,7 @@ export function Moldura() {
             </NavLink>
             <nav aria-label="Principal">
               <ul className={css.lateralLista}>
-                {ITENS.map((i) => (
+                {ITENS.filter(i => i.para !== '/fotos').map((i) => (
                   <li key={i.para}>
                     <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome} onClick={i.para === '/fotos' ? fotos : undefined}>
                       <Icone nome={i.icone} />
