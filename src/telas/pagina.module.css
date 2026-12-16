@@ -129,3 +129,7 @@
   color: var(--cor-texto-2);
   font-weight: 400;
 }
+
+.titulo { letter-spacing: -0.025em; }
+.secaoTitulo { letter-spacing: -0.015em; }
+.secaoContagem { font: var(--tipo-apoio); font-variant-numeric: tabular-nums; }
