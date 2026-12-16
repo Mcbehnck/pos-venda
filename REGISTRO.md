@@ -6,6 +6,8 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Selo de status sem ícone e sem filete: só o nome, sobre fundo tingido com a cor do status. Obras: mesmo
+  respiro entre cliente, status e montador. Obra: "Baixar .zip", "Agendar visita" e "Nova pendência" alinhados à esquerda.
 - 2026-12-16 — Agenda do celular não rola mais a página para o lado (um texto para leitor de tela da faixa da semana
   alargava a página).
 - 2026-12-16 — Agenda do celular: as visitas do dia ficam embaixo de cada montador e da Equipe da loja; a linha do tempo

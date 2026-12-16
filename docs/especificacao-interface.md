@@ -69,7 +69,7 @@ Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas
 - Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
 - Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
 - "Filtros · N" abre Filtros (página no celular, janela no meio da tela no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
-- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente; 2ª linha: status (ícone colorido + nome); 3ª linha: selo do montador (chave inglesa + primeiros nomes, borda `--cor-borda-campo`, cantos redondos). Sem bairro. Próxima visita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone) à direita, centrada na altura da linha.
+- Linha da obra (96 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`); 1ª linha: cliente; 2ª linha: selo de status (só o nome, fundo tingido com a cor do status); 3ª linha: selo do montador (chave inglesa + primeiros nomes, borda `--cor-borda-campo`, cantos redondos). Sem bairro. As três linhas têm o mesmo respiro entre si (6 px). Próxima visita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone) à direita, centrada na altura da linha.
 - Resumo por status: barra fina (8 px) com "Por status" e seta; ao tocar, abre as contagens por status, que filtram. Aberto ou fechado fica salvo no aparelho.
 - Topo da obra: um selo por montador (nome inteiro) com os ambientes dele ao lado.
 - Telas largas (≥ 1440 px): lista e obra lado a lado. A lista começa com 520 px; a margem entre as duas se arrasta (de 340 px até deixar 520 px para a obra), com setas do teclado (24 px por toque), Home/End, e toque duplo volta ao padrão. A largura fica salva no aparelho.
@@ -97,9 +97,9 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 - Régua: celular mostra marcas numeradas 1–6 + linha "Etapa N de 6 · Nome · quando"; computador mostra nomes e datas sob cada marca. Tocar numa marca sem visita abre Agendar visita daquele tipo; com visita, abre a visita.
 - Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
 - Abas (celular): Fotos (padrão) · Visitas · Pendências · Ambientes · Dados; roláveis na horizontal, sem quebra. Computador: Fotos no centro, demais como seções acessadas pelo índice à direita.
-- Fotos: fichas de filtro por ambiente ("Todos" + cada ambiente, 44 px, sem número); grupos por ambiente com "· N fotos" no título e botão "Baixar .zip" do ambiente; grade 4 colunas (celular) / 8 (computador); "Baixar .zip" da obra no topo; botão flutuante "Enviar fotos" no celular; área "Arraste as fotos para cá" no computador.
+- Fotos: fichas de filtro por ambiente ("Todos" + cada ambiente, 44 px, sem número); grupos por ambiente com "· N fotos" no título e botão "Baixar .zip" do ambiente; grade 4 colunas (celular) / 8 (computador); "Baixar .zip" da obra no topo, à esquerda; botão flutuante "Enviar fotos" no celular; área "Arraste as fotos para cá" no computador.
 - Visitas: lista por data com tipo, data, hora, montador, feita/não feita; ações Alterar, Excluir, Visita feita.
-- Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência".
+- Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência" no topo, à esquerda (o mesmo vale para "Agendar visita" na aba Visitas).
 - Ambientes: lista ordenada com montador e implantação; "Editar ambientes".
 - Dados: endereço, contrato, montagem, observação, editáveis; "Excluir obra" (perigo) só no computador.
 
