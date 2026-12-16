@@ -219,3 +219,5 @@
 .itemMenu[aria-current='page'] { font-weight: 700; }
 .textos { gap: var(--esp-1); }
 @media (min-width: 900px) { .menu { background: var(--cor-superficie); } .listaGrade { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); } }
+
+@media (min-width: 900px) { .dividido { height: var(--altura-area-trabalho, 100dvh); grid-template-columns: 240px minmax(0,1fr); } .menu { padding-top: var(--esp-3); } .itemMenu[aria-current='page'] { background: var(--cor-produto); color: var(--cor-sobre-produto); } .itemMenu[aria-current='page'] .itemMenuContagem { color: inherit; } .duasColunas { max-width: none; gap: var(--esp-4); } }
