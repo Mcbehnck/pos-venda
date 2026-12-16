@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-16 · Codex · `codex/barra-visual` — Barra de Obras apenas visual. Seleção por status em Filtros. Passaram 73 testes, typecheck e build de demonstração. Playwright validou a barra isolada em cinco larguras e dois temas. Skills de design indisponíveis. Falta revisão da tela completa no PR.
+
 - 2026-12-16 · Codex · `codex/cartoes-e-contornos` — Hoje sem frases duplicadas nos quatro cartões vazios. Bordas contínuas e cantos arredondados. Passaram 73 testes, typecheck e build de demonstração. Playwright verificou CSS isolado em cinco larguras e dois temas. Skills de design indisponíveis. Falta revisar as telas completas no PR.
 
 - 2026-12-16 · Codex · `codex/foto-celular` — Ambiente antes da câmera e legenda opcional por foto após a captura. Desktop preservado. Passaram 73 testes, typecheck e build de demonstração. Playwright simulou duas capturas. axe sem violações no painel em cinco larguras e dois temas. Lighthouse móvel na entrada 97/100/100. Falta validar a câmera em aparelho físico.

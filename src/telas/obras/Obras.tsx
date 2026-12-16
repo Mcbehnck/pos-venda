@@ -11,7 +11,7 @@ import { useHoje } from '../../app/hoje';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
-import { SeloStatus, IconeStatus } from '../../interface/Status';
+import { SeloStatus } from '../../interface/Status';
 import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
@@ -97,37 +97,16 @@ function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLo
   );
 }
 
-function ResumoStatus({ contagem, ativos, alternar }: { contagem: Record<Status, number>; ativos: Status[]; alternar: (s: Status) => void }) {
-  const total = ORDEM_STATUS.reduce((s, k) => s + contagem[k], 0);
-  const [aberto, setAberto] = useState(() => lerPreferencia<boolean>('resumo-aberto', false));
-  const alternarAberto = () => {
-    setAberto(!aberto);
-    gravarPreferencia('resumo-aberto', !aberto);
-  };
+function ResumoStatus({ contagem }: { contagem: Record<Status, number> }) {
+  const segmentos = ORDEM_STATUS.filter((s) => contagem[s] > 0);
+  const descricao = segmentos.map((s) => `${NOME_STATUS[s]}: ${contagem[s]}`).join(', ');
   return (
-    <section className={css.resumo} aria-label="Resumo por status">
-      <button type="button" className={css.resumoTopo} aria-expanded={aberto} aria-controls="resumo-status" onClick={alternarAberto}>
-        <span className={css.barra} aria-hidden="true">
-          {ORDEM_STATUS.filter((s) => contagem[s] > 0).map((s) => (
-            <span key={s} style={{ flexGrow: contagem[s], background: `var(--status-${s})` }} />
-          ))}
-          {total === 0 && <span style={{ flexGrow: 1, background: 'var(--cor-superficie-2)' }} />}
-        </span>
-        <span className={css.resumoTexto}>Por status</span>
-        <Icone nome="avancar" tamanho={18} className={css.resumoSeta} />
-      </button>
-      <ul className={css.statusLista} id="resumo-status" hidden={!aberto}>
-        {ORDEM_STATUS.map((s) => (
-          <li key={s}>
-            <button type="button" className={css.statusItem} aria-pressed={ativos.includes(s)} onClick={() => alternar(s)}>
-              <IconeStatus status={s} />
-              <span className={css.statusNome}>{NOME_STATUS[s]}</span>
-              <span className={css.statusContagem}>{contagem[s]}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className={css.barra} role="img" aria-label={descricao || 'Nenhuma obra'}>
+      {segmentos.map((s) => (
+        <span key={s} style={{ flexGrow: contagem[s], background: `var(--status-${s})` }} />
+      ))}
+      {segmentos.length === 0 && <span style={{ flexGrow: 1, background: 'var(--cor-superficie-2)' }} />}
+    </div>
   );
 }
 
@@ -175,7 +154,7 @@ export default function Obras() {
   const conteudoLista = (
     <>
       <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
-      {contagem && <ResumoStatus contagem={contagem} ativos={filtros.status} alternar={alternarStatus} />}
+      {contagem && <ResumoStatus contagem={contagem} />}
       <div className={css.filtrosLinha}>
         <Botao variante="secundario" compacto icone="filtro" onClick={() => setPainel(true)}>
           {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}
