@@ -155,11 +155,6 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
         ))
       )}
       {tela !== 'celular' && <p className={css.soltar}>Arraste as fotos para cá</p>}
-      {tela === 'celular' && (
-        <button type="button" className={css.flutuante} onClick={() => abrirEnviarFotos(obraId, filtro ?? undefined)}>
-          <Icone nome="camera" /> Enviar fotos
-        </button>
-      )}
       <Suspense fallback={null}>
         {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
         {soltas && <EnviarFotos obraId={obraId} ambienteId={filtro ?? undefined} arquivosIniciais={soltas} onFechar={() => setSoltas(null)} />}
