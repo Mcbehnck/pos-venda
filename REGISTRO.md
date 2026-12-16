@@ -9,7 +9,8 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 - 2026-12-16 — Últimos ajustes do dono: selo de status volta a ter o filete colorido e o fundo; Hoje mostra o nome
   completo da visita e o montador em selo (sem bairro), inclusive nas atrasadas; lista de Obras começa mais larga
   (520 px) e a margem entre lista e obra se arrasta; Agenda mais limpa (sem linhas verticais, ocupação fina só onde há
-  visitas; no celular, uma linha por montador com as visitas embaixo, sem a linha do tempo repetida). Sem funções novas.
+  visitas; no celular, uma linha por montador com ocupação e horários, e a linha do tempo do dia mantida, com nome completo
+  da visita e montador). Sem funções novas.
 - 2026-12-16 — Tela Fotos redesenhada para ocupar a tela (frontend-design): no computador, grade de blocos com capa 4:3
   da obra (mínimo 220 px por coluna), busca ao lado do título, grupos "Com visita hoje" e "Outras obras"; no celular,
   lista com capa de 56 px. Sem funções novas.

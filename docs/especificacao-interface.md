@@ -121,7 +121,7 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e as visitas do dia embaixo (hora, cliente, nome completo da visita). Sem linha do tempo separada.
+- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e os horários. Depois, a linha do tempo do dia: hora, cliente, nome completo da visita e o montador (ou Equipe da loja).
 - Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima). Só linhas horizontais; dias em `--cor-texto-2`, hoje em negrito com sublinhado e coluna levemente tingida. Faixa de ocupação (4 px) só nas células com visitas; cada visita: hora em negrito + cliente, tipo embaixo. Passar o mouse numa célula mostra "+ Agendar".
 
 ### Busca global
