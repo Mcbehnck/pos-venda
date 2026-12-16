@@ -6,6 +6,8 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Agenda do celular não rola mais a página para o lado (um texto para leitor de tela da faixa da semana
+  alargava a página).
 - 2026-12-16 — Agenda do celular: as visitas do dia ficam embaixo de cada montador e da Equipe da loja; a linha do tempo
   separada saiu, a pedido do dono (a mesma informação continua visível, agrupada por pessoa). Obra: fichas de ambiente sem
   número, título do grupo com "· N fotos". Obras: montador no lugar do bairro; próxima visita centrada à direita.

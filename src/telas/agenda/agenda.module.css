@@ -23,6 +23,7 @@
   }
 }
 .faixaSemana {
+  position: relative; /* textos para leitor de tela (posição absoluta) ficam dentro da faixa e não alargam a página */
   display: grid;
   grid-template-columns: repeat(7, minmax(64px, 1fr));
   gap: 2px;
