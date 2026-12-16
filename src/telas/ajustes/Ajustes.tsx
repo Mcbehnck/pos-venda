@@ -62,7 +62,7 @@ export default function Ajustes() {
       <Secao titulo="Cadastros e conta">
         <ul className={css.lista}>
           <Item para="/ajustes/clientes" icone="obras" nome="Clientes" />
-          <Item para="/ajustes/montadores" icone="ferramenta" nome="Montadores" />
+          <Item para="/ajustes/montadores" icone="montador" nome="Montadores" />
           <Item para="/ajustes/conta" icone="cadeado" nome="Conta" />
           <Item para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
           <li>

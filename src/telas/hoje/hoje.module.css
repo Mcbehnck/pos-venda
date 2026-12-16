@@ -139,6 +139,7 @@
 }
 .cartaoAcoes > * {
   flex: 1;
+  max-width: 280px;
 }
 .grade {
   display: grid;
@@ -165,7 +166,7 @@
   }
   .numerosComputador {
     display: block;
-    margin-top: var(--esp-5);
+    margin-top: var(--esp-2);
   }
   .numeros {
     grid-template-columns: repeat(4, 1fr);
@@ -173,17 +174,25 @@
   .colunas {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--esp-6);
+    column-gap: var(--esp-6);
+  }
+  .fotosLargura {
+    grid-column: 1 / -1;
   }
   .grade {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
 }
 @media (min-width: 1280px) {
-  .grade {
-    grid-template-columns: repeat(8, 1fr);
-  }
   .colunas {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+@media (min-width: 1680px) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .grade {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 }

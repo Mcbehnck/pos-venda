@@ -8,10 +8,10 @@ import { enderecoEmLinha, linkLigacao, linkMapa, linkWhatsapp } from '../../domi
 import { formatarDataHoraRelativa } from '../../dominio/datas';
 import { useDadosLoja } from '../../dados/consultas/dadosLoja';
 import { useHoje } from '../../app/hoje';
-import { useTela } from '../../app/tela';
 import { useConectado } from '../../app/conexao';
 import { Botao } from '../../interface/Botao';
 import { Icone, type NomeIcone } from '../../interface/Icone';
+import { NomeMontador } from '../../interface/Montador';
 import { SeloStatus } from '../../interface/Status';
 import { Regua } from '../../interface/Regua';
 import { Esqueleto } from '../../interface/EstadoLista';
@@ -54,7 +54,6 @@ function Contato({ href, icone, rotulo, motivo }: { href: string | null; icone: 
 export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const dados = useDadosLoja();
   const hoje = useHoje();
-  const tela = useTela();
   const conectado = useConectado();
   const [aba, setAba] = useState<Aba>('fotos');
   const [abrir, setAbrir] = useState<Abrir>(null);
@@ -76,14 +75,21 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const status = dados.status.get(id)!;
   const situacao = situacaoEtapas(visitas, hoje);
   const abertas = pendencias.filter(estaAberta);
-  const computador = tela !== 'celular';
   const semTelefone = 'Cliente sem telefone cadastrado';
   const wa = cliente ? linkWhatsapp(cliente.telefone) : null;
 
-  const montadoresPorAmbiente = ambientes
-    .filter((a) => a.montador_id)
-    .map((a) => `${a.nome}: ${dados.montador.get(a.montador_id!)?.nome ?? ''}`)
-    .join(' · ');
+  const comMontador = ambientes.filter((a) => a.montador_id);
+  const montadoresPorAmbiente =
+    comMontador.length > 0 ? (
+      <>
+        {comMontador.map((a, i) => (
+          <span key={a.id}>
+            {i > 0 && ' · '}
+            {a.nome}: <NomeMontador nome={dados.montador.get(a.montador_id!)?.nome ?? ''} />
+          </span>
+        ))}
+      </>
+    ) : null;
 
   function aoMarca(s: SituacaoEtapa) {
     if (!s.visita) setAbrir({ tipo: 'agendar', tipoVisita: s.tipo });
@@ -91,8 +97,8 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
     else irPara('visitas');
   }
   function irPara(a: Aba) {
-    if (computador) document.getElementById(`obra-${a}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else setAba(a);
+    setAba(a);
+    requestAnimationFrame(() => document.getElementById(`aba-${a}`)?.focus());
   }
 
   const proxima = proximaVisita(visitas, hoje);
@@ -187,32 +193,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
         </section>
 
-        {computador ? (
-          <div className={css.secoes}>
-            <div className={css.secoesConteudo}>
-              {ABAS.map((a) => (
-                <section key={a.id} id={`obra-${a.id}`} className={css.secaoComputador} aria-labelledby={`obra-${a.id}-t`}>
-                  <h2 id={`obra-${a.id}-t`} className={css.secaoTitulo}>
-                    {a.nome}
-                  </h2>
-                  {secoes[a.id]}
-                </section>
-              ))}
-            </div>
-            <nav className={css.indice} aria-label="Seções da obra">
-              <ul>
-                {ABAS.map((a) => (
-                  <li key={a.id}>
-                    <a href={`#obra-${a.id}`} onClick={(e) => (e.preventDefault(), irPara(a.id))}>
-                      {a.nome}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        ) : (
-          <>
+        <>
             <div role="tablist" aria-label="Seções da obra" className={[css.abas, 'rolagem-oculta'].join(' ')}>
               {ABAS.map((a) => (
                 <button
@@ -242,8 +223,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
             <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} className={css.painelAba}>
               {secoes[aba]}
             </div>
-          </>
-        )}
+        </>
       </div>
       <Suspense fallback={null}>
         {abrir?.tipo === 'agendar' && <AgendarVisita obraId={id} tipo={abrir.tipoVisita} visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}

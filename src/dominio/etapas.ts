@@ -31,6 +31,6 @@ export function etapa(tipo: TipoVisita): Etapa {
 /** Só a montagem leva montador. */
 export const levaMontador = (tipo: TipoVisita) => tipo === 'montagem';
 
-/** Revisão programada: 5 meses depois da entrega técnica feita. */
+/** Revisão programada: sugerida 5 meses depois da data da entrega técnica, às 08:00. */
 export const MESES_ATE_REVISAO = 5;
 export const HORA_REVISAO = '08:00';

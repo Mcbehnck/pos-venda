@@ -141,22 +141,6 @@
 .painelAba {
   padding-top: var(--esp-4);
 }
-.secoes {
-  margin-top: var(--esp-5);
-}
-.secaoComputador + .secaoComputador {
-  margin-top: var(--esp-6);
-}
-.secaoComputador {
-  scroll-margin-top: var(--esp-4);
-}
-.secaoTitulo {
-  font: var(--tipo-titulo-3);
-  margin-bottom: var(--esp-3);
-}
-.indice {
-  display: none;
-}
 @container (min-width: 820px) {
   .cabecalho {
     flex-direction: row;
@@ -174,29 +158,21 @@
   .passoAcoes > * {
     flex: none;
   }
-  .secoes {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 160px;
-    gap: var(--esp-5);
+}
+@media (min-width: 900px) {
+  .abas {
+    top: 0;
+    margin: var(--esp-5) 0 0;
+    padding: 0;
   }
-  .indice {
-    display: block;
-    position: sticky;
-    top: var(--esp-4);
-    align-self: start;
+  .aba:first-child {
+    padding-left: 0;
   }
-  .indice a {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 var(--esp-3);
-    border-left: 2px solid var(--cor-linha);
+  .aba:first-child[aria-selected='true']::after {
+    left: 0;
+  }
+  .aba:hover {
     color: var(--cor-texto);
-    text-decoration: none;
-  }
-  .indice a:hover {
-    border-left-color: var(--marca-acao);
-    background: var(--cor-superficie-2);
   }
 }
 

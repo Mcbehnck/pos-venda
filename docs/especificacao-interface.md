@@ -49,7 +49,7 @@ Para cada tela: estrutura, estados e casos-limite. Textos exatos em `docs/propos
 
 ### Hoje
 
-Ordem no celular: data de hoje ("Ter, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
+Ordem no celular: data de hoje ("Terça, 15/12") · Números do dia · Atrasadas · Agenda de hoje · Amanhã · Pendências abertas · Fotos dos últimos 7 dias.
 
 - Números do dia: grade 2 × 2 (celular) ou 4 × 1 (computador), separada por linhas de 1 px; número `--tipo-numero`, rótulo `--tipo-apoio` abaixo. "Visitas atrasadas" > 0 em `--cor-perigo` com ícone; = 0 em `--cor-texto-2`.
 - Atrasadas: cartão por visita com quando (em `--cor-perigo`), cliente, tipo · montador · bairro, botões "Visita feita" (principal) e "Reagendar" (secundário). Seção some quando vazia.
@@ -64,7 +64,7 @@ Ordem no celular: data de hoje ("Ter, 15/12") · Números do dia · Atrasadas ·
 - Topo: título + "Nova obra". Campo de busca (48 px) que filtra enquanto digita (cliente, bairro, cidade, rua, número, montador; sem acento e maiúsculas).
 - Resumo por status: barra segmentada (12 px, 2 px entre segmentos, segmento com valor 0 não aparece) + lista de 7 linhas em 2 colunas (ícone, nome, contagem). Tocar uma linha liga/desliga aquele status no filtro (`aria-pressed`).
 - "Filtros · N" abre Filtros (página no celular, painel lateral no computador). Filtros ativos viram fichas removíveis ("× " com `aria-label="Remover filtro …"`). Filtros salvos no aparelho.
-- Linha da obra (72–88 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`), cliente, próxima visita à direita ("Hoje, 08:00", "Amanhã", "Seg, 14/12"; atrasada em `--cor-perigo` com ícone), selo de status, bairro · montadores, régua compacta (6 traços de 4 px).
+- Linha da obra (72–88 px): capa 64 px (foto mais recente ou iniciais em `--cor-superficie-2`), cliente, próxima visita à direita ("Hoje, 08:00", "Amanhã", "Segunda, 14/12"; atrasada em `--cor-perigo` com ícone), selo de status, bairro · montadores, régua compacta (6 traços de 4 px).
 - Lista com altura de linha fixa e rolagem virtual acima de 100 obras.
 - Estados: carregando (6 linhas-esqueleto), vazio, sem resultado com filtros ("Limpar filtros"), erro com "Tentar de novo".
 
@@ -99,7 +99,7 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 
 - Celular: página inteira com rodapé fixo de ação. Computador: painel lateral de 480 px à direita, com fundo escurecido.
 - Agendar visita: tipo com "Etapa N de 6" (sugerido pré-selecionado), data, hora (seletor de horários com Manhã/Tarde/Noite), montador só se tipo = Montagem, com a agenda do dia e o aviso "Livre" ou "Ocupado às hh:mm"; conflito bloqueia "Salvar" com a mensagem de conflito. Vindo de um montador na Agenda: tipo fixo Montagem e hora = primeiro horário livre.
-- Visita feita: "Encontrou pendências?" Sim/Não; com Sim, lista de tipos da fase em caixas de marcar, cada uma com ambiente e descrição opcional; "Agendar a próxima visita" marcada com o tipo seguinte (desmarcada depois da entrega técnica e da revisão). "Salvar visita" grava tudo junto.
+- Visita feita: "Encontrou pendências?" Sim/Não; com Sim, lista de tipos da fase em caixas de marcar, cada uma com ambiente e descrição opcional; "Agendar a próxima visita" marcada com o tipo seguinte (desmarcada depois da revisão). Depois da entrega técnica, vem preenchida com Revisão programada, 5 meses depois da data da entrega técnica, às 08:00. "Salvar visita" grava tudo junto.
 - Editar ambientes: arrastar para reordenar (com botões Subir/Descer para teclado e leitor de tela), renomear, remover; remover com fotos abre "Para qual ambiente elas vão?".
 - Enviar fotos: ambiente obrigatório (fichas + "+ Novo ambiente"), legenda opcional; celular: "Galeria" e "Tirar foto", depois "Tirar outra"; computador: "Escolher arquivos" e arrastar. Aviso final conta por ambiente.
 

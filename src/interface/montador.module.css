@@ -1,0 +1,10 @@
+.montador {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.icone {
+  flex: none;
+  align-self: center;
+}

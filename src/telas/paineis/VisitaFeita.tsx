@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Id } from '../../dominio/tipos';
 import { etapa, levaMontador } from '../../dominio/etapas';
 import { entregaTecnicaFeitaEm, faseDaVisita, tiposPermitidos } from '../../dominio/pendencias';
-import { sugerirProximaAoConcluir, tipoSeguinte } from '../../dominio/visitas';
+import { quandoSugerido, sugerirProximaAoConcluir, tipoSeguinte } from '../../dominio/visitas';
 import { formatarDataHoraRelativa } from '../../dominio/datas';
 import { useDadosLoja } from '../../dados/consultas/dadosLoja';
 import { repo } from '../../app/repositorio';
@@ -43,8 +43,7 @@ export default function VisitaFeita({ visitaId, onFechar }: { visitaId: Id; onFe
   const seguinte = visita ? tipoSeguinte(visita.tipo) : 'vistoria_pre';
   const [proxima, setProxima] = useState<ValorAgendamento>(() => ({
     tipo: seguinte,
-    data: null,
-    hora: null,
+    ...(visita ? quandoSugerido(visita) : { data: null, hora: null }),
     montador_id: levaMontador(seguinte) ? ambientes.find((a) => a.montador_id)?.montador_id ?? null : null,
   }));
   const [erros, setErros] = useState<{ encontrou?: string; data?: string; hora?: string; problemas?: string }>({});

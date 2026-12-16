@@ -14,6 +14,7 @@ import { mensagemDeErro } from '../../dados/erros';
 import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
 import { Miniatura } from '../../interface/Miniatura';
+import { NomeMontador } from '../../interface/Montador';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
 import { LogoLoja } from '../LogoLoja';
@@ -26,7 +27,18 @@ const Visualizador = lazy(() => import('../obra/Visualizador'));
 function detalheVisita(v: Visita, d: DadosLoja) {
   const obra = d.obra.get(v.obra_id);
   const montador = v.montador_id ? d.montador.get(v.montador_id)?.nome : null;
-  return [etapa(v.tipo).curto, montador, obra?.bairro].filter(Boolean).join(' · ');
+  return (
+    <>
+      {etapa(v.tipo).curto}
+      {montador && (
+        <>
+          {' · '}
+          <NomeMontador nome={montador} />
+        </>
+      )}
+      {obra?.bairro && ` · ${obra.bairro}`}
+    </>
+  );
 }
 
 export default function Hoje() {
@@ -192,6 +204,11 @@ export default function Hoje() {
           </ul>
         )}
       </Secao>
+    </>
+  );
+
+  const fotos = (
+    <>
       <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
         {fotos7.length === 0 ? (
           <Vazio texto="Nenhuma foto nos últimos 7 dias." />
@@ -211,7 +228,7 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} topoCelular={<LogoLoja />} largura="larga">
+    <Pagina titulo={titulo} topoCelular={<LogoLoja />} largura="ampla">
       <p className={css.dataCelular}>{titulo}</p>
       <div className={css.colunas}>
         <div className={css.esquerda}>
@@ -222,6 +239,7 @@ export default function Hoje() {
           <div className={css.numerosComputador}>{numeros}</div>
           {lateral}
         </div>
+        <div className={css.fotosLargura}>{fotos}</div>
       </div>
       <Suspense fallback={null}>
         {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}

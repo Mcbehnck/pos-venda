@@ -1,30 +1,37 @@
 import type { Data, Hora, TipoVisita, Visita } from './tipos';
-import { compararDataHora, somarMeses, dataDoCarimbo } from './datas';
+import { compararDataHora, somarMeses } from './datas';
 import { ETAPAS, HORA_REVISAO, MESES_ATE_REVISAO } from './etapas';
 
 const porDataHora = (a: Visita, b: Visita) => compararDataHora(a, b);
 
 /**
  * Tipo sugerido: o seguinte ao da última visita feita (por data e hora); sem nenhuma feita, vistoria pré.
- * Depois da entrega técnica, entrega técnica de novo (a revisão é criada sozinha); depois da revisão, revisão.
+ * Depois da entrega técnica, revisão; depois da revisão, revisão.
  */
 export function tipoSugerido(visitas: readonly Visita[]): TipoVisita {
   const feitas = visitas.filter((v) => v.feita).sort(porDataHora);
   const ultima = feitas[feitas.length - 1];
-  if (!ultima) return 'vistoria_pre';
-  if (ultima.tipo === 'entrega_tecnica' || ultima.tipo === 'revisao') return ultima.tipo;
-  const i = ETAPAS.findIndex((e) => e.tipo === ultima.tipo);
-  return ETAPAS[i + 1]!.tipo;
+  return ultima ? tipoSeguinte(ultima.tipo) : 'vistoria_pre';
 }
 
-/** "Agendar a próxima visita" vem marcada, exceto depois da entrega técnica e da revisão. */
-export const sugerirProximaAoConcluir = (tipoFeito: TipoVisita) => tipoFeito !== 'entrega_tecnica' && tipoFeito !== 'revisao';
+/** "Agendar a próxima visita" vem marcada, exceto depois da revisão. */
+export const sugerirProximaAoConcluir = (tipoFeito: TipoVisita) => tipoFeito !== 'revisao';
 
 /** Tipo seguinte ao que acabou de ser feito (para "Agendar a próxima visita"). */
 export function tipoSeguinte(tipo: TipoVisita): TipoVisita {
-  if (tipo === 'entrega_tecnica' || tipo === 'revisao') return tipo;
+  if (tipo === 'revisao') return tipo;
   const i = ETAPAS.findIndex((e) => e.tipo === tipo);
   return ETAPAS[i + 1]!.tipo;
+}
+
+/**
+ * Data e hora já preenchidas em "Agendar a próxima visita".
+ * Depois da entrega técnica: revisão programada 5 meses depois da data da entrega técnica, às 08:00.
+ * Nos outros casos, a pessoa escolhe data e hora.
+ */
+export function quandoSugerido(feita: Pick<Visita, 'tipo' | 'data'>): { data: Data | null; hora: Hora | null } {
+  if (feita.tipo === 'entrega_tecnica') return { data: somarMeses(feita.data, MESES_ATE_REVISAO), hora: HORA_REVISAO };
+  return { data: null, hora: null };
 }
 
 export const estaAtrasada = (v: Visita, hoje: Data) => !v.feita && v.data < hoje;
@@ -59,11 +66,6 @@ export function situacaoEtapas(visitas: readonly Visita[], hoje: Data): Situacao
     }
     return { tipo, estado: prox.data === hoje ? 'hoje' : 'agendada', visita: prox };
   });
-}
-
-/** Visita de revisão criada sozinha ao registrar a entrega técnica feita. */
-export function dadosRevisao(feitaEm: string): { tipo: TipoVisita; data: Data; hora: Hora; montador_id: null } {
-  return { tipo: 'revisao', data: somarMeses(dataDoCarimbo(feitaEm), MESES_ATE_REVISAO), hora: HORA_REVISAO, montador_id: null };
 }
 
 /** Normaliza o montador conforme o tipo: só a montagem leva montador. */

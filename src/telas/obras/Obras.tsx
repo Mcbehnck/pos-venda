@@ -17,6 +17,7 @@ import { ReguaCompacta } from '../../interface/Regua';
 import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
+import { NomeMontador } from '../../interface/Montador';
 import css from './obras.module.css';
 
 const PainelFiltros = lazy(() => import('./PainelFiltros'));
@@ -52,7 +53,11 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
           <SeloStatus status={o.status} compacto />
           <ReguaCompacta situacao={situacao} />
         </span>
-        <span className={css.terceira}>{[o.bairro, o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')].filter(Boolean).join(' · ')}</span>
+        <span className={css.terceira}>
+          {o.bairro}
+          {o.bairro && o.montadores.length > 0 && ' · '}
+          {o.montadores.length > 0 && <NomeMontador nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />}
+        </span>
       </span>
     </Link>
   );

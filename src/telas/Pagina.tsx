@@ -14,7 +14,8 @@ interface Props {
   voltar?: string | (() => void);
   acoes?: ReactNode;
   children: ReactNode;
-  largura?: 'normal' | 'larga' | 'total' | 'coluna';
+  /** ampla: como larga no celular; no computador ocupa toda a largura, com margens. */
+  largura?: 'normal' | 'larga' | 'ampla' | 'total' | 'coluna';
   semBusca?: boolean;
 }
 

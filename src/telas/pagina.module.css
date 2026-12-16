@@ -94,9 +94,13 @@
   .pagina[data-largura='larga'] .corpo {
     max-width: calc(1200px + 2 * var(--esp-6));
   }
-  .pagina[data-largura='total'] .corpo {
+  .pagina[data-largura='total'] .corpo,
+  .pagina[data-largura='ampla'] .corpo {
     max-width: none;
     padding: 0 var(--esp-6);
+  }
+  .pagina[data-largura='ampla'] .topo {
+    max-width: none;
   }
   .pagina[data-largura='coluna'] .topo {
     padding: var(--esp-4) var(--esp-4) var(--esp-3);

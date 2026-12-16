@@ -24,6 +24,7 @@ import { CamposEndereco, enderecoDe } from '../CamposEndereco';
 import { useAcoes } from '../acoes';
 import { useSalvar } from '../salvar';
 import type { Abrir } from './Obra';
+import { NomeMontador } from '../../interface/Montador';
 import css from './obra.module.css';
 import cssForm from '../formulario.module.css';
 
@@ -212,7 +213,12 @@ export function SecaoVisitas({ obraId, abrir }: { obraId: Id; abrir: (a: Abrir) 
                   <span className={atrasada ? css.atrasada : ''}>
                     {atrasada && <Icone nome="alerta" tamanho={14} />} {formatarDataHoraRelativa(v.data, v.hora, hoje)}
                   </span>
-                  {v.montador_id && ` · ${dados.montador.get(v.montador_id)?.nome ?? ''}`}
+                  {v.montador_id && (
+                    <>
+                      {' · '}
+                      <NomeMontador nome={dados.montador.get(v.montador_id)?.nome ?? ''} />
+                    </>
+                  )}
                   {' · '}
                   <strong>{v.feita ? 'Feita' : atrasada ? 'Atrasada' : 'Não feita'}</strong>
                 </p>
@@ -335,7 +341,7 @@ export function SecaoAmbientes({ obraId }: { obraId: Id }) {
             <div className={css.itemTextos}>
               <p className={css.itemTitulo}>{a.nome}</p>
               <p className={css.itemDetalhe}>
-                {a.montador_id ? dados.montador.get(a.montador_id)?.nome : 'Sem montador'} ·{' '}
+                {a.montador_id ? <NomeMontador nome={dados.montador.get(a.montador_id)?.nome ?? ''} /> : 'Sem montador'} ·{' '}
                 {a.data_implantacao ? `Implantação ${formatarData(a.data_implantacao)}` : 'Sem data de implantação'}
               </p>
             </div>

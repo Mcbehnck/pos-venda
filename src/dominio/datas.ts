@@ -1,6 +1,9 @@
 import type { Data, Hora } from './tipos';
 
-const DIAS_CURTOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'] as const;
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'] as const;
+
+/** Nome do dia por extenso, sem "-feira": "Terça". */
+export const nomeDoDia = (data: Data) => DIAS[deData(data).getDay()]!;
 const p2 = (n: number) => String(n).padStart(2, '0');
 
 /** Data local de um Date, aaaa-mm-dd. */
@@ -44,14 +47,14 @@ export function formatarData(data: Data | null): string {
   return `${d}/${m}/${a}`;
 }
 
-/** "Hoje", "Amanhã", "Ontem" ou "Seg, 14/12". */
+/** "Hoje", "Amanhã", "Ontem" ou "Segunda, 14/12". */
 export function formatarDataRelativa(data: Data, hoje: Data): string {
   const dif = diferencaDias(hoje, data);
   if (dif === 0) return 'Hoje';
   if (dif === 1) return 'Amanhã';
   if (dif === -1) return 'Ontem';
   const d = deData(data);
-  return `${DIAS_CURTOS[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
+  return `${DIAS[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
 }
 
 export function formatarDataHoraRelativa(data: Data, hora: Hora, hoje: Data): string {
@@ -90,8 +93,8 @@ export function compararDataHora(a: { data: Data; hora: Hora }, b: { data: Data;
   return a.data === b.data ? a.hora.localeCompare(b.hora) : a.data.localeCompare(b.data);
 }
 
-/** "Ter, 15/12" */
+/** "Terça, 15/12" */
 export function formatarDiaCurto(data: Data): string {
   const d = deData(data);
-  return `${DIAS_CURTOS[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
+  return `${DIAS[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
 }

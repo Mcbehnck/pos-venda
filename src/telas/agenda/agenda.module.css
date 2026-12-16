@@ -24,8 +24,16 @@
 }
 .faixaSemana {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(64px, 1fr));
   gap: 2px;
+  margin: 0 calc(-1 * var(--esp-4));
+  padding: 0 var(--esp-4);
+  overflow-x: auto;
+  scroll-padding: 0 var(--esp-4);
+  scrollbar-width: none;
+}
+.faixaSemana::-webkit-scrollbar {
+  display: none;
 }
 .diaSemana {
   display: flex;
@@ -49,6 +57,9 @@
 .diaSemana[aria-pressed='true'] {
   background: var(--marca-acao);
   color: var(--marca-acao-texto);
+}
+.nomeDia {
+  font: var(--tipo-detalhe);
 }
 .contagemDia {
   font: var(--tipo-detalhe);

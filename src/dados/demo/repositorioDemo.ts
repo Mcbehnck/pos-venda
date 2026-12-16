@@ -4,7 +4,7 @@ import type { Cliente, Foto, Id, Montador, Obra, Visita } from '../../dominio/ti
 import { novoId } from '../../dominio/ids';
 import { validarAmbientes, mensagemErroAmbientes } from '../../dominio/ambientes';
 import { temConflito } from '../../dominio/agenda';
-import { dadosRevisao, montadorParaTipo } from '../../dominio/visitas';
+import { montadorParaTipo } from '../../dominio/visitas';
 import { gerarExemplo, LOJA_ID } from './exemplo';
 import { gerarFotoExemplo } from './gerarFotos';
 import { configurarEnviador, descartar, reenviar, retomarFila } from '../fotos/fila';
@@ -266,11 +266,6 @@ export function criarRepositorioDemo(): Repositorio {
           const nova = novaVisitaRegistro(v.obra_id, d.proxima);
           await validarConflito(nova);
           await banco.visitas.add(nova);
-        }
-        // revisão programada: criada sozinha 5 meses depois da entrega técnica feita
-        if (v.tipo === 'entrega_tecnica') {
-          const jaTem = await banco.visitas.where('obra_id').equals(v.obra_id).filter((x) => x.tipo === 'revisao').count();
-          if (jaTem === 0) await banco.visitas.add(novaVisitaRegistro(v.obra_id, { ...dadosRevisao(feitaEm), observacao: '' }));
         }
       });
     },

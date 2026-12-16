@@ -5,7 +5,7 @@ import { enderecoEmLinha, linkLigacao, linkMapa, linkWhatsapp, mascararCep, masc
 import { diasDaSemana, formatarData, formatarDataRelativa, gradeDoMes, inicioSemana, somarMeses } from './datas';
 import { calcularStatus } from './status';
 import { categoria, faseDaVisita, tiposPermitidos, TIPOS_MONTAGEM } from './pendencias';
-import { dadosRevisao, montadorParaTipo, proximaVisita, situacaoEtapas, sugerirProximaAoConcluir, tipoSeguinte, tipoSugerido } from './visitas';
+import { quandoSugerido, montadorParaTipo, proximaVisita, situacaoEtapas, sugerirProximaAoConcluir, tipoSeguinte, tipoSugerido } from './visitas';
 import { HORARIOS, horariosOcupados, horariosPorPeriodo, ocupacao, posicaoNaFaixa, primeiroHorarioLivre, temConflito, agendaDoDia } from './agenda';
 import { adicionarAmbiente, moverAmbiente, removerAmbiente, renomearAmbiente, validarAmbientes, type AmbienteEditavel } from './ambientes';
 import { confirmacaoExcluirMontador, confirmacaoExcluirObra, podeExcluirCliente } from './exclusao';
@@ -63,7 +63,7 @@ describe('datas', () => {
     expect(formatarDataRelativa(HOJE, HOJE)).toBe('Hoje');
     expect(formatarDataRelativa('2026-12-16', HOJE)).toBe('Amanhã');
     expect(formatarDataRelativa('2026-12-14', HOJE)).toBe('Ontem');
-    expect(formatarDataRelativa('2026-12-21', HOJE)).toBe('Seg, 21/12');
+    expect(formatarDataRelativa('2026-12-21', HOJE)).toBe('Segunda, 21/12');
   });
   it('dd/mm/aaaa', () => expect(formatarData('2026-03-05')).toBe('05/03/2026'));
   it('semana começa no domingo', () => {
@@ -124,7 +124,7 @@ describe('visitas', () => {
   it('tipo sugerido', () => {
     expect(tipoSugerido([])).toBe('vistoria_pre');
     expect(tipoSugerido([visita({ tipo: 'vistoria_pre', feita: true, data: '2026-12-01' }), visita({ tipo: 'entrega_ambientes', feita: true, data: '2026-12-05' })])).toBe('montagem');
-    expect(tipoSugerido([visita({ tipo: 'entrega_tecnica', feita: true })])).toBe('entrega_tecnica');
+    expect(tipoSugerido([visita({ tipo: 'entrega_tecnica', feita: true })])).toBe('revisao');
   });
   it('última feita por data e hora', () => {
     const vs = [visita({ tipo: 'montagem', feita: true, data: '2026-12-10', hora: '14:00' }), visita({ tipo: 'entrega_ambientes', feita: true, data: '2026-12-10', hora: '08:00' })];
@@ -139,11 +139,15 @@ describe('visitas', () => {
   });
   it('próxima visita sugerida ao concluir', () => {
     expect(sugerirProximaAoConcluir('montagem')).toBe(true);
-    expect(sugerirProximaAoConcluir('entrega_tecnica')).toBe(false);
+    expect(sugerirProximaAoConcluir('entrega_tecnica')).toBe(true);
+    expect(sugerirProximaAoConcluir('revisao')).toBe(false);
+    expect(tipoSeguinte('entrega_tecnica')).toBe('revisao');
     expect(tipoSeguinte('vistoria_pre')).toBe('entrega_ambientes');
   });
-  it('revisão programada 5 meses depois da entrega técnica', () => {
-    expect(dadosRevisao('2026-12-15T15:00:00-03:00')).toEqual({ tipo: 'revisao', data: '2027-05-15', hora: '08:00', montador_id: null });
+  it('revisão programada sugerida 5 meses depois da entrega técnica', () => {
+    expect(quandoSugerido({ tipo: 'entrega_tecnica', data: '2026-12-15' })).toEqual({ data: '2027-05-15', hora: '08:00' });
+    expect(quandoSugerido({ tipo: 'entrega_tecnica', data: '2026-09-30' })).toEqual({ data: '2027-02-28', hora: '08:00' });
+    expect(quandoSugerido({ tipo: 'montagem', data: '2026-12-15' })).toEqual({ data: null, hora: null });
   });
   it('só a montagem leva montador', () => {
     expect(montadorParaTipo('montagem', 'm1')).toBe('m1');

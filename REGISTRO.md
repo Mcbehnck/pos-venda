@@ -6,6 +6,11 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Ajustes pedidos pelo dono depois de testar a etapa 3: nome do dia por extenso ("Terça, 15/12"); Hoje ocupa
+  telas largas, com as fotos em toda a largura embaixo; na obra, abas (Fotos, Visitas, Pendências, Ambientes, Dados) também
+  no computador, no lugar do índice lateral; chave inglesa como símbolo de montador e ao lado do nome dele; ao marcar a
+  entrega técnica como feita, a revisão programada já vem preenchida 5 meses depois. Os 4 alertas moderados e 1 alto do
+  `npm audit` são do vite-plugin-pwa (workbox-build), usado só para montar o app; revisar na etapa 4.
 - 2026-12-16 — Etapa 3 entregue: todas as telas da especificação funcionando com dados no aparelho (Dexie), fila de fotos com
   compressão em Web Worker, .zip no aparelho, PWA instalável que abre sem conexão. Revisões em docs/revisao-etapa-3.md:
   67 testes, 10 fluxos de ponta a ponta, WCAG 2.1 AA sem falhas pendentes (4 cores de loja, 2 temas), Lighthouse celular
@@ -33,7 +38,7 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 - Um endereço de site para todas as lojas; marca da loja aparece depois do login.
 - Montador fica só no ambiente (a obra não tem montador próprio). Uma visita de montagem por montador cobre os ambientes dele naquela obra.
 - "Entrega" = entrega técnica (etapa 5): antes dela, problema é pendência; depois, assistência. Os 5 meses contam de quando ela foi feita.
-- Revisão programada = etapa 6, visita criada sozinha 5 meses após a entrega técnica feita, sem montador, hora inicial 08:00 ajustável.
+- Revisão programada = etapa 6, sem montador. Ao marcar a entrega técnica como feita, "Agendar a próxima visita" já vem com a revisão 5 meses depois da data da entrega técnica, às 08:00, e a pessoa pode ajustar (pedido do dono em 15/12; antes era criada sozinha).
 - Três categorias de problema: pendência do cliente (antes da montagem, tipos atuais do cliente), pendência de montagem (até a entrega técnica)
   e assistência (depois). Pendência de montagem e assistência usam os 5 tipos de montagem.
   Status Assistência = assistência aberta; Obra com pendência = qualquer pendência aberta (cliente ou montagem).
@@ -50,7 +55,7 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
 
-1. Tipo sugerido depois da entrega técnica é entrega técnica de novo; depois da revisão, revisão.
+1. Tipo sugerido depois da entrega técnica é revisão; depois da revisão, revisão.
 2. Números do dia: "Fotos hoje" conta as fotos enviadas hoje.
 3. Nova pendência fora de uma visita, antes da entrega técnica, oferece os tipos do cliente e os de montagem; depois, só os de montagem (assistência).
 4. Nova obra exige só o nome do cliente e pelo menos 1 ambiente; endereço e datas são opcionais.

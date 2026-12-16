@@ -1,8 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Id, Visita } from '../../dominio/tipos';
 import { agendaDoDia } from '../../dominio/agenda';
-import { deData, diasDaSemana, formatarData, formatarDiaCurto, somarDias, inicioSemana } from '../../dominio/datas';
+import { deData, diasDaSemana, formatarData, formatarDiaCurto, nomeDoDia, somarDias, inicioSemana } from '../../dominio/datas';
 import { etapa } from '../../dominio/etapas';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
 import { useHoje } from '../../app/hoje';
@@ -13,11 +13,11 @@ import { Escolha } from '../../interface/Escolha';
 import { Ocupacao } from '../../interface/Ocupacao';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
+import { NomeMontador } from '../../interface/Montador';
 import css from './agenda.module.css';
 
 const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
 
-const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const EQUIPE = 'Equipe da loja';
 
 type Pedido = { montadorId: Id | null; data: string };
@@ -37,6 +37,19 @@ export default function Agenda() {
   const [obraEscolhida, setObraEscolhida] = useState<{ obraId: Id; pedido: Pedido } | null>(null);
   const semana = diasDaSemana(dia);
   const computador = tela !== 'celular';
+  const faixa = useRef<HTMLUListElement>(null);
+  const temDados = !!dados;
+
+  // na faixa da semana, o dia escolhido fica sempre à vista (a faixa rola de lado em telas estreitas)
+  useEffect(() => {
+    const ul = faixa.current;
+    const botao = ul?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!ul || !botao) return;
+    const esq = botao.offsetLeft - ul.offsetLeft;
+    if (esq < ul.scrollLeft || esq + botao.offsetWidth > ul.scrollLeft + ul.clientWidth) {
+      ul.scrollLeft = esq - (ul.clientWidth - botao.offsetWidth) / 2;
+    }
+  }, [dia, computador, temDados]);
 
   const navegacao = (
     <div className={css.navegacao}>
@@ -67,7 +80,7 @@ export default function Agenda() {
                 </th>
                 {semana.map((d) => (
                   <th key={d} scope="col" className={css.cabecalhoDia} data-hoje={d === hoje || undefined}>
-                    {DIAS[deData(d).getDay()]} {formatarData(d).slice(0, 5)}
+                    {formatarDiaCurto(d)}
                     {d === hoje && <span className="so-leitor"> (hoje)</span>}
                   </th>
                 ))}
@@ -77,7 +90,7 @@ export default function Agenda() {
               {grupos.map((g) => (
                 <tr key={g.id ?? 'equipe'}>
                   <th scope="row" className={css.nomeLinha}>
-                    {g.nome}
+                    {g.id ? <NomeMontador nome={g.nome} /> : g.nome}
                   </th>
                   {semana.map((d) => {
                     const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
@@ -111,13 +124,13 @@ export default function Agenda() {
       const linha = dados.visitas.filter((v) => v.data === dia).sort((a, b) => a.hora.localeCompare(b.hora));
       conteudo = (
         <>
-          <ul className={css.faixaSemana} aria-label="Dias da semana">
+          <ul ref={faixa} className={css.faixaSemana} aria-label="Dias da semana">
             {semana.map((d) => {
               const n = dados.visitas.filter((v) => v.data === d).length;
               return (
                 <li key={d}>
                   <button type="button" className={css.diaSemana} aria-pressed={d === dia} aria-current={d === hoje ? 'date' : undefined} data-hoje={d === hoje || undefined} onClick={() => setDia(d)}>
-                    <span>{DIAS[deData(d).getDay()]}</span>
+                    <span className={css.nomeDia}>{nomeDoDia(d)}</span>
                     <strong>{deData(d).getDate()}</strong>
                     <span className={css.contagemDia}>
                       {n}
@@ -135,7 +148,7 @@ export default function Agenda() {
               return (
                 <li key={g.id ?? 'equipe'} className={css.cartao}>
                   <div className={css.cartaoTopo}>
-                    <span className={css.cartaoNome}>{g.nome}</span>
+                    <span className={css.cartaoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
                     <Botao variante="secundario" compacto onClick={() => setPedido({ montadorId: g.id, data: dia })}>
                       Agendar
                     </Botao>
@@ -158,7 +171,7 @@ export default function Agenda() {
                     <span className={css.textosTempo}>
                       <strong>{nomeCliente(dados, v)}</strong>
                       <span>
-                        {etapa(v.tipo).curto} · {v.montador_id ? dados.montador.get(v.montador_id)?.nome : EQUIPE}
+                        {etapa(v.tipo).curto} · {v.montador_id ? <NomeMontador nome={dados.montador.get(v.montador_id)?.nome ?? ''} /> : EQUIPE}
                         {v.feita && ' · feita'}
                       </span>
                     </span>
