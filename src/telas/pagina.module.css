@@ -45,6 +45,12 @@
 .pagina[data-largura='total'] .corpo {
   padding: 0;
 }
+@media (min-width: 600px) and (max-width: 899px) {
+  .topo {
+    padding-left: max(var(--esp-4), calc((100% - 640px) / 2));
+    padding-right: max(var(--esp-2), calc((100% - 640px) / 2 - var(--esp-2)));
+  }
+}
 @media (min-width: 600px) {
   .corpo {
     max-width: 672px;

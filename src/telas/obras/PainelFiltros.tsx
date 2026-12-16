@@ -38,15 +38,16 @@ export default function PainelFiltros({ dados, filtros, busca, hoje, aplicar, on
   const cidades = [...c.cidades.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   for (const x of f.cidades) if (!cidades.includes(x)) cidades.push(x);
 
-  const opcao = (papel: 'radio' | 'checkbox', marcado: boolean, rotulo: React.ReactNode, contagem: number | null, aoTocar: () => void, chave: string) => (
-    <li key={chave}>
-      <button type="button" role={papel} aria-checked={marcado} className={css.opcaoFiltro} onClick={aoTocar}>
+  const opcao = (papel: 'radio' | 'checkbox', marcado: boolean, rotulo: React.ReactNode, contagem: number | null, aoTocar: () => void, chave: string) => {
+    const botao = (
+      <button key={chave} type="button" role={papel} aria-checked={marcado} className={css.opcaoFiltro} onClick={aoTocar}>
         <Indicador marcado={marcado} />
         <span>{rotulo}</span>
         {contagem !== null && <span className={css.contagemFiltro}>{contagem}</span>}
       </button>
-    </li>
-  );
+    );
+    return papel === 'radio' ? botao : <li key={chave}>{botao}</li>;
+  };
 
   return (
     <Janela
@@ -71,15 +72,15 @@ export default function PainelFiltros({ dados, filtros, busca, hoje, aplicar, on
     >
       <section className={css.secaoFiltro} aria-labelledby="f-ordem">
         <h3 id="f-ordem">Ordenar por</h3>
-        <ul role="radiogroup" aria-labelledby="f-ordem">
+        <div role="radiogroup" aria-labelledby="f-ordem">
           {(Object.keys(NOME_ORDEM) as Ordem[]).map((o) => opcao('radio', f.ordem === o, NOME_ORDEM[o], null, () => setF({ ...f, ordem: o }), o))}
-        </ul>
+        </div>
       </section>
       <section className={css.secaoFiltro} aria-labelledby="f-proxima">
         <h3 id="f-proxima">Próxima visita</h3>
-        <ul role="radiogroup" aria-labelledby="f-proxima">
+        <div role="radiogroup" aria-labelledby="f-proxima">
           {(Object.keys(NOME_PROXIMA) as FiltroProxima[]).map((p) => opcao('radio', f.proxima === p, NOME_PROXIMA[p], c.proxima[p], () => setF({ ...f, proxima: p }), p))}
-        </ul>
+        </div>
       </section>
       <section className={css.secaoFiltro} aria-labelledby="f-status">
         <h3 id="f-status">Status</h3>

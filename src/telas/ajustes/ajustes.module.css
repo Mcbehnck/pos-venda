@@ -93,7 +93,7 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  color: #fff;
+  color: var(--cor-sobre-cheio);
 }
 .cor[aria-checked='true'] {
   box-shadow: 0 0 0 2px var(--cor-superficie), 0 0 0 4px var(--cor-texto);

@@ -26,13 +26,13 @@
 }
 .statusLista {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--esp-2);
 }
 .statusItem {
   display: flex;
   align-items: center;
-  gap: var(--esp-2);
+  gap: 6px;
   width: 100%;
   min-height: var(--toque-min);
   padding: 0 var(--esp-2);

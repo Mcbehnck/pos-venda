@@ -12,7 +12,7 @@
 }
 .compacto {
   padding: 0 6px 0 4px;
-  font-size: 12px;
+  font: var(--tipo-mini);
 }
 .icone {
   color: var(--cor-status);

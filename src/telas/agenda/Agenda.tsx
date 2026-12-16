@@ -41,8 +41,9 @@ export default function Agenda() {
   const navegacao = (
     <div className={css.navegacao}>
       <BotaoIcone icone="voltar" rotulo={computador ? 'Semana anterior' : 'Dia anterior'} onClick={() => setDia(somarDias(dia, computador ? -7 : -1))} />
-      <button type="button" className={css.periodo} onClick={() => setCalendario(true)} aria-label={`Escolher semana. Semana de ${formatarData(semana[0]!)} a ${formatarData(semana[6]!)}`}>
+      <button type="button" className={css.periodo} onClick={() => setCalendario(true)}>
         {formatarData(semana[0]!).slice(0, 5)} a {formatarData(semana[6]!).slice(0, 5)}
+        <span className="so-leitor">, escolher semana</span>
       </button>
       <BotaoIcone icone="avancar" rotulo={computador ? 'Próxima semana' : 'Próximo dia'} onClick={() => setDia(somarDias(dia, computador ? 7 : 1))} />
       <Botao variante="secundario" compacto onClick={() => setDia(hoje)} disabled={computador ? inicioSemana(dia) === inicioSemana(hoje) : dia === hoje}>
@@ -115,10 +116,13 @@ export default function Agenda() {
               const n = dados.visitas.filter((v) => v.data === d).length;
               return (
                 <li key={d}>
-                  <button type="button" className={css.diaSemana} aria-pressed={d === dia} data-hoje={d === hoje || undefined} onClick={() => setDia(d)} aria-label={`${formatarDiaCurto(d)}${d === hoje ? ', hoje' : ''}: ${n} ${n === 1 ? 'visita' : 'visitas'}`}>
+                  <button type="button" className={css.diaSemana} aria-pressed={d === dia} aria-current={d === hoje ? 'date' : undefined} data-hoje={d === hoje || undefined} onClick={() => setDia(d)}>
                     <span>{DIAS[deData(d).getDay()]}</span>
                     <strong>{deData(d).getDate()}</strong>
-                    <span className={css.contagemDia}>{n}</span>
+                    <span className={css.contagemDia}>
+                      {n}
+                      <span className="so-leitor"> {n === 1 ? 'visita' : 'visitas'}</span>
+                    </span>
                   </button>
                 </li>
               );

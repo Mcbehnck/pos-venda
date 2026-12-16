@@ -4,7 +4,7 @@
   justify-content: center;
   flex: none;
   border-radius: 50%;
-  color: #fff;
+  color: var(--cor-sobre-cheio);
   font: var(--tipo-detalhe);
 }
 .miniatura,

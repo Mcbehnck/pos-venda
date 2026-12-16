@@ -11,6 +11,8 @@
   --tipo-detalhe: 600 13px/18px var(--fonte);
   --tipo-numero: 700 32px/36px var(--fonte);
   --tipo-rotulo-nav: 400 12px/16px var(--fonte);
+  --tipo-mini: 600 12px/16px var(--fonte);
+  --tipo-apoio-menor: 400 13px/18px var(--fonte);
 
   --esp-1: 4px;
   --esp-2: 8px;
@@ -35,6 +37,18 @@
   --largura-lateral: 248px;
   --largura-lista: 440px;
   --largura-painel: 480px;
+
+  /* visualizador de fotos: sempre escuro, nos dois temas */
+  --visor-fundo: #000000;
+  --visor-texto: #ffffff;
+  --visor-texto-2: #c4c9cf;
+  --visor-painel: #1b1e21;
+  --visor-painel-2: #25292d;
+  --visor-perigo: #f97066;
+  --visor-veu: rgb(0 0 0 / 0.5);
+
+  /* texto sobre avatar e sobre selo de perigo */
+  --cor-sobre-cheio: #ffffff;
 
   /* 8 cores de avatar (texto branco ≥ 4.5:1 nos dois temas) */
   --avatar-0: #545b63;

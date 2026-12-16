@@ -109,7 +109,7 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Dom a Sáb) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um cartão por montador e um "Equipe da loja": nome, ocupação 07h–19h (24 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
+- Celular: faixa da semana (Dom a Sáb) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um cartão por montador e um "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
 - Computador: grade montadores × 7 dias + linha "Equipe da loja"; cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
 
 ### Busca global
@@ -128,7 +128,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 | Componente | Estado | Comportamento |
 | --- | --- | --- |
 | Botão principal | normal / pressionado / foco / desativado / salvando | `--marca-acao`; pressionado escurece 8% de luminosidade; foco anel `--cor-foco` 2 px com folga 2 px; desativado 40% opacidade + motivo; salvando: texto "Salvando…" e indicador, mantém a largura |
-| Campo | normal / foco / erro / desativado | borda 1 px `#9AA1A9` (claro) ou `#6B737C` (escuro); foco borda 2 px `--cor-texto`; erro borda `--cor-perigo` + mensagem abaixo ligada por `aria-describedby` |
+| Campo | normal / foco / erro / desativado | borda 1 px `--cor-borda-campo`: `#8A929A` (claro, 3.15:1) ou `#7B838C` (escuro, 4.36:1), ajustados na etapa 3 para passar 3:1; foco borda 2 px `--cor-texto`; erro borda `--cor-perigo` + mensagem abaixo ligada por `aria-describedby` |
 | Janela de escolha | aberta / com busca / vazia | celular: folha de baixo, tela cheia, título + fechar; computador: janela 480 px; opção vazia opcional no topo ("Nenhum") |
 | Calendário | dia / semana | semana começa no domingo; "Hoje" e "Limpar data" no rodapé |
 | Horários | livre / ocupado / escolhido | ocupado riscado com texto "ocupado"; escolhido com fundo `--marca-acao` |

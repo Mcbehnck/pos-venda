@@ -88,7 +88,7 @@
 }
 .quando {
   color: var(--cor-texto-2);
-  font-size: 13px;
+  font: var(--tipo-apoio-menor);
 }
 .item[data-estado='atrasada'] .quando {
   color: var(--cor-perigo-texto);

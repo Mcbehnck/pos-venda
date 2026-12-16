@@ -105,7 +105,7 @@ A cor da loja nunca é usada para status, foco ou perigo.
 
 - **Números do dia:** quatro números grandes (visitas, fotos, pendências abertas, visitas atrasadas), sem gráfico. Atrasadas > 0 ganha ícone de alerta e texto `--cor-perigo`.
 - **Resumo por status:** barra segmentada horizontal com as 7 cores, 2 px de folga entre segmentos, e abaixo a lista de status com ícone, nome e contagem (a lista é a legenda e também o filtro).
-- **Ocupação 07h–19h:** 24 casas de 30 min por montador e dia; casa ocupada preenchida com `--cor-texto-2`, livre com `--cor-superficie-2`. Sem cor de status (ocupação não é status).
+- **Ocupação 07h–19h:** 25 casas de 30 min (07:00 a 19:00, os mesmos 25 horários do seletor) por montador e dia; casa ocupada preenchida com `--cor-texto-2`, livre com `--cor-superficie-2`. Sem cor de status (ocupação não é status).
 - **Contagens nos filtros:** número ao lado de cada opção, `--tipo-detalhe`, alinhado à direita.
 - Toda dica ao passar o mouse também existe como texto visível ou leitura por leitor de tela.
 

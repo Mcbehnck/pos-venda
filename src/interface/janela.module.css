@@ -94,7 +94,7 @@
   flex-wrap: wrap-reverse;
 }
 .fundo[data-formato='tela'] .caixa {
-  background: #000;
+  background: var(--visor-fundo);
 }
 
 @media (min-width: 900px) {

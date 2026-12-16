@@ -50,6 +50,7 @@ export default function Visualizador({ fotos, inicial, onFechar }: { fotos: Foto
   const [acao, setAcao] = useState<'ambiente' | 'legenda' | 'excluir' | null>(null);
   const [legenda, setLegenda] = useState('');
   const [salvandoLegenda, setSalvandoLegenda] = useState(false);
+  const teclasRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
   const ponteiros = useRef(new Map<number, { x: number; y: number }>());
   const gesto = useRef<{ dist?: number; s0?: number; inicio?: { x: number; y: number }; z0?: typeof zoom; ultimoToque?: number }>({});
 
@@ -57,6 +58,11 @@ export default function Visualizador({ fotos, inicial, onFechar }: { fotos: Foto
   useEffect(() => {
     if (lista.length === 0) onFechar();
   }, [lista.length, onFechar]);
+  useEffect(() => {
+    const ouvir = (e: KeyboardEvent) => teclasRef.current(e);
+    window.addEventListener('keydown', ouvir);
+    return () => window.removeEventListener('keydown', ouvir);
+  }, []);
 
   if (!foto) return null;
   const obra = dados?.obra.get(foto.obra_id);
@@ -66,8 +72,10 @@ export default function Visualizador({ fotos, inicial, onFechar }: { fotos: Foto
   const ir = (d: number) => setIndice((x) => Math.max(0, Math.min(lista.length - 1, Math.min(x, lista.length - 1) + d)));
   const escalar = (s: number) => setZoom((z) => (s <= 1 ? { s: 1, x: 0, y: 0 } : { ...z, s: Math.min(ESCALA_MAX, s) }));
 
-  function teclas(e: React.KeyboardEvent) {
+  teclasRef.current = teclas;
+  function teclas(e: KeyboardEvent) {
     if (acao || menu) return;
+    if ((e.target as HTMLElement | null)?.closest?.('input, textarea')) return;
     if (e.key === 'ArrowLeft') ir(-1);
     else if (e.key === 'ArrowRight') ir(1);
     else if (e.key === '+' || e.key === '=') escalar(zoom.s * 1.5);
@@ -162,7 +170,7 @@ export default function Visualizador({ fotos, inicial, onFechar }: { fotos: Foto
 
   return (
     <Janela titulo={`Foto ${i + 1} de ${lista.length}`} formato="tela" semCabecalho onFechar={menu ? () => setMenu(false) : onFechar} classeCorpo={css.corpo}>
-      <div className={css.visor} onKeyDown={teclas}>
+      <div className={css.visor}>
         <div className={css.topo}>
           <button type="button" className={css.botao} aria-label="Fechar" onClick={onFechar}>
             <Icone nome="fechar" />

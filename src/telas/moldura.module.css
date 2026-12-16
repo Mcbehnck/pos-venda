@@ -78,13 +78,14 @@
   border-radius: var(--raio-pilula);
   background: var(--cor-texto);
   color: var(--cor-superficie);
-  font: 700 12px/20px var(--fonte);
+  font: var(--tipo-mini);
+  line-height: 20px;
   text-align: center;
   box-shadow: 0 0 0 2px var(--cor-superficie);
 }
 .selo[data-falhou] {
   background: var(--cor-perigo);
-  color: #fff;
+  color: var(--cor-superficie);
 }
 :global(.janela-aberta) .inferior {
   visibility: hidden;

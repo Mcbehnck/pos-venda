@@ -174,8 +174,7 @@
   border-radius: var(--raio-1);
   background: var(--cor-superficie-2);
   color: var(--cor-texto);
-  font: var(--tipo-apoio);
-  font-size: 13px;
+  font: var(--tipo-apoio-menor);
   text-decoration: none;
   overflow: hidden;
 }

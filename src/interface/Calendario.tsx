@@ -107,7 +107,7 @@ export function Calendario({ titulo, valor, onEscolher, onFechar, modo = 'dia', 
                       data-dia={dia}
                       tabIndex={dia === foco ? 0 : -1}
                       className={[css.dia, outroMes ? css.outroMes : '', dia === hoje ? css.hoje : '', modo === 'dia' && escolhido ? css.escolhido : ''].join(' ')}
-                      aria-label={`${formatarData(dia)}${dia === hoje ? ', hoje' : ''}`}
+                      aria-label={`${deData(dia).getDate()} de ${MESES[deData(dia).getMonth()]!.toLowerCase()} de ${deData(dia).getFullYear()}${dia === hoje ? ', hoje' : ''}`}
                       aria-current={dia === hoje ? 'date' : undefined}
                       onClick={() => escolher(dia)}
                     >

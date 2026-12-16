@@ -2,9 +2,15 @@
 
 ## Status
 
-Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (casca no modo de demonstração).
+Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para aprovação no Pull Request da branch claude/etapa-3-casca.
 
 ## Histórico (mais recente no topo)
+
+- 2026-12-16 — Etapa 3 entregue: todas as telas da especificação funcionando com dados no aparelho (Dexie), fila de fotos com
+  compressão em Web Worker, .zip no aparelho, PWA instalável que abre sem conexão. Revisões em docs/revisao-etapa-3.md:
+  67 testes, 10 fluxos de ponta a ponta, WCAG 2.1 AA sem falhas pendentes (4 cores de loja, 2 temas), Lighthouse celular
+  95–100, JS inicial 150 KB gzip. Skills usadas: frontend-design, design:design-system (auditoria), design:ux-copy,
+  dataviz (números do dia, resumo por status, ocupação), design:accessibility-review, design:design-critique.
 
 - 2026-12-16 — Dono aprovou a etapa 2. Especificação escrita com design:design-handoff em docs/especificacao-interface.md.
 - 2026-12-16 — Etapa 2 entregue para aprovação: docs/design-system.md, docs/proposta-interface.md, docs/revisao-etapa-2.md e o
@@ -38,10 +44,17 @@ Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (
 - Nova obra no celular em 5 passos, um por tela.
 - A obra abre na aba Fotos (abaixo do cabeçalho com as informações da obra).
 - Proposta de interface da etapa 2 aprovada.
+- Branch da etapa 3: claude/etapa-3-casca.
 
 ## Perguntas em aberto
 
-(nenhuma)
+Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
+
+1. Tipo sugerido depois da entrega técnica é entrega técnica de novo; depois da revisão, revisão.
+2. Números do dia: "Fotos hoje" conta as fotos enviadas hoje.
+3. Nova pendência fora de uma visita, antes da entrega técnica, oferece os tipos do cliente e os de montagem; depois, só os de montagem (assistência).
+4. Nova obra exige só o nome do cliente e pelo menos 1 ambiente; endereço e datas são opcionais.
+5. Senha: o app não impõe regra própria de tamanho; vale a regra do Supabase (etapa 4).
 
 ## Sugestões fora do escopo
 
@@ -49,4 +62,7 @@ Etapas 1 e 2 aprovadas. Especificação da interface pronta. Próximo: etapa 3 (
 
 ## Próximos passos
 
-1. Etapa 3: casca no modo de demonstração, seguindo docs/design-system.md e docs/especificacao-interface.md.
+1. Dono testa a casca e aprova o Pull Request da etapa 3.
+2. Depois da aprovação: roteiro de teste de usabilidade com a equipe de uma loja (design:user-research).
+3. Etapa 4: Supabase, com o passo a passo para o dono.
+4. Melhoria anotada: botão Voltar do Android fechar a janela aberta em vez de sair da tela.
