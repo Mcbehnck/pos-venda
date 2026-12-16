@@ -106,6 +106,12 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 - Editar ambientes: arrastar para reordenar (com botões Subir/Descer para teclado e leitor de tela), renomear, remover; remover com fotos abre "Para qual ambiente elas vão?".
 - Enviar fotos: ambiente obrigatório (fichas + "+ Novo ambiente"), legenda opcional; celular: "Galeria" e "Tirar foto", depois "Tirar outra"; computador: "Escolher arquivos" e arrastar. Aviso final conta por ambiente.
 
+### Fotos (escolher a obra para enviar fotos)
+
+- Grupos: "Com visita hoje" (visitas ainda não feitas, pela hora) e "Outras obras" (A–Z); sem visitas hoje, um grupo só, "Obras". Busca por cliente ou bairro.
+- Cada obra: capa (foto de capa ou a mais recente; sem fotos, as iniciais do cliente), cliente, "bairro · N fotos" e, se houver, "Visita hoje, HH:MM". Toque abre Enviar fotos com a obra escolhida.
+- Celular: lista com capa de 56 px. Computador: título e busca na mesma linha; grade de blocos com capa 4:3, colunas de no mínimo 220 px ocupando a largura toda; ao passar o mouse, um ícone de câmera aparece sobre a capa.
+
 ### Visualizador de fotos
 
 Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 de 12", menu com Compartilhar, Baixar, Trocar ambiente, Editar legenda, Excluir. Legenda, ambiente, autor e data embaixo. Zoom por pinça, roda do mouse e duplo toque (até 4×), arrastar quando ampliado, passar com gesto lateral ou setas; Esc fecha; pré-carrega a anterior e a seguinte.

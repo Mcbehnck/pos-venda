@@ -6,6 +6,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Tela Fotos redesenhada para ocupar a tela (frontend-design): no computador, grade de blocos com capa 4:3
+  da obra (mínimo 220 px por coluna), busca ao lado do título, grupos "Com visita hoje" e "Outras obras"; no celular,
+  lista com capa de 56 px. Sem funções novas.
 - 2026-12-16 — Visual aprovado pelo dono depois do antes e depois: montador em selo no canto inferior direito da linha
   da obra; topo da obra com um selo por montador (nome inteiro) e os ambientes dele ao lado; resumo por status recolhido
   numa barra fina que abre ao tocar; linhas de Obras sem a régua compacta; selo de status só com ícone e nome. Filtro por
