@@ -1,7 +1,8 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router';
 import { ProvedorSessao, useSessao } from './sessao';
-import { ProvedorAvisos } from './avisos';
+import { ProvedorAvisos, useAvisos } from './avisos';
+import { aoRecusar } from '../dados/eventos';
 import { Moldura } from '../telas/Moldura';
 import { Carregando } from '../telas/Carregando';
 
@@ -69,10 +70,18 @@ const rotas = createBrowserRouter([
   },
 ]);
 
+/** Alteração feita sem sinal e recusada depois pelo servidor: avisa e o aparelho volta ao que está salvo. */
+function AvisoDeRecusas() {
+  const mostrar = useAvisos();
+  useEffect(() => aoRecusar((m) => mostrar(m, { tipo: 'erro' })), [mostrar]);
+  return null;
+}
+
 export function App() {
   return (
     <ProvedorSessao>
       <ProvedorAvisos>
+        <AvisoDeRecusas />
         <RouterProvider router={rotas} />
       </ProvedorAvisos>
     </ProvedorSessao>

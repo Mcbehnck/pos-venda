@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { mensagemDeErro } from '../dados/erros';
+import { ErroDeRegra, mensagemDeErro } from '../dados/erros';
 
 /** Estado de gravação de um formulário: "Salvando…" e mensagem de erro. */
 export function useSalvar() {
@@ -12,6 +12,7 @@ export function useSalvar() {
       await acao();
       return true;
     } catch (e) {
+      if (!(e instanceof ErroDeRegra)) console.error(e);
       setErro(mensagemDeErro(e));
       return false;
     } finally {

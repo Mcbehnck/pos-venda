@@ -54,7 +54,13 @@ export default function NovaObra() {
   const computador = tela !== 'celular';
 
   const clientes = dados?.clientes ?? [];
-  const resultados = useMemo(() => (busca.trim() ? clientes.filter((c) => combina(busca, [c.nome, c.cpf, c.telefone])).slice(0, 20) : []), [busca, clientes]);
+  const resultados = useMemo(
+    () =>
+      busca.trim()
+        ? clientes.filter((c) => combina(busca, [c.nome, c.cpf, c.telefone])).slice(0, 20)
+        : [...clientes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
+    [busca, clientes],
+  );
   const clienteEscolhido = clienteId ? dados?.cliente.get(clienteId) : undefined;
 
   function escolherCliente(c: Cliente) {
@@ -155,11 +161,16 @@ export default function NovaObra() {
       ) : (
         <>
           <Campo rotulo="Buscar cliente" icone="buscar" type="search" placeholder="Nome, CPF ou telefone" valor={busca} onMudar={setBusca} erro={erros.cliente} />
-          {busca.trim() && (
+          <Botao variante="secundario" icone="mais" onClick={() => setNovo({ ...CLIENTE_VAZIO, nome: /\d/.test(busca) ? '' : busca.trim() })}>
+            Novo cliente
+          </Botao>
+          {(busca.trim() || resultados.length > 0) && (
             <>
-              <p className="so-leitor" aria-live="polite">
-                {resultados.length} {resultados.length === 1 ? 'cliente encontrado' : 'clientes encontrados'}
-              </p>
+              {busca.trim() && (
+                <p className="so-leitor" aria-live="polite">
+                  {resultados.length} {resultados.length === 1 ? 'cliente encontrado' : 'clientes encontrados'}
+                </p>
+              )}
               {resultados.length === 0 ? (
                 <p className={css.detalhe}>Nada encontrado para "{busca}".</p>
               ) : (
@@ -176,9 +187,6 @@ export default function NovaObra() {
               )}
             </>
           )}
-          <Botao variante="secundario" icone="mais" onClick={() => setNovo({ ...CLIENTE_VAZIO, nome: /\d/.test(busca) ? '' : busca.trim() })}>
-            Novo cliente
-          </Botao>
         </>
       )}
     </div>,

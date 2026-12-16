@@ -25,14 +25,12 @@ textarea.entrada {
   min-height: 96px;
   resize: vertical;
 }
-.entrada:focus {
-  outline: none;
-  border-color: var(--cor-texto);
-  box-shadow: inset 0 0 0 1px var(--cor-texto);
-}
+/* foco: a própria borda engrossa na cor de foco (sem um segundo contorno por fora) */
+.entrada:focus,
 .entrada:focus-visible {
-  outline: 2px solid var(--cor-foco);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--cor-foco);
+  box-shadow: inset 0 0 0 1px var(--cor-foco);
 }
 .entrada[aria-invalid='true'] {
   border-color: var(--cor-perigo);

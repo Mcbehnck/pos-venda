@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { banco } from '../dados/banco';
 import { useConectado } from '../app/conexao';
 import { useFilaFotos } from '../dados/consultas/dadosLoja';
 import { Icone } from './Icone';
@@ -17,13 +19,14 @@ export function textoFila(fila: readonly { estado: string }[]): string | null {
   return total === 1 ? '1 foto na fila' : `${total} fotos na fila`;
 }
 
-/** Aparece só quando há algo a dizer: sem conexão ou fotos na fila. Toque abre a Fila de fotos. */
+/** Aparece só quando há algo a dizer: sem conexão, alterações por enviar ou fotos na fila. Toque abre a Fila de fotos. */
 export function BarraConexao({ lateral }: { lateral?: boolean }) {
   const conectado = useConectado();
   const fila = useFilaFotos() ?? [];
   const fotos = textoFila(fila);
   const falhou = resumoFila(fila).falhas > 0;
-  const partes = [!conectado ? 'Sem conexão · alterações serão enviadas' : null, fotos].filter(Boolean);
+  const alteracoes = useLiveQuery(() => banco.saida.count(), [], 0);
+  const partes = [!conectado ? 'Sem conexão · alterações serão enviadas' : alteracoes > 0 ? 'Enviando alterações' : null, fotos].filter(Boolean);
   return (
     <div role="status" className={[css.area, lateral ? css.lateral : ''].join(' ')}>
       {partes.length > 0 && (

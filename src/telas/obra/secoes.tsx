@@ -120,14 +120,7 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
         </p>
       )}
       {fotos.length === 0 ? (
-        <Vazio
-          texto="Nenhuma foto ainda."
-          acao={
-            <Botao variante="principal" icone="camera" onClick={() => abrirEnviarFotos(obraId)}>
-              Enviar fotos
-            </Botao>
-          }
-        />
+        <Vazio texto="Nenhuma foto ainda." />
       ) : (
         grupos.map((g) => (
           <section key={g.ambiente.id} className={css.grupoFotos} aria-labelledby={`amb-${g.ambiente.id}`}>
@@ -162,11 +155,6 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
         ))
       )}
       {tela !== 'celular' && <p className={css.soltar}>Arraste as fotos para cá</p>}
-      {tela === 'celular' && (
-        <button type="button" className={css.flutuante} onClick={() => abrirEnviarFotos(obraId, filtro ?? undefined)}>
-          <Icone nome="camera" /> Enviar fotos
-        </button>
-      )}
       <Suspense fallback={null}>
         {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
         {soltas && <EnviarFotos obraId={obraId} ambienteId={filtro ?? undefined} arquivosIniciais={soltas} onFechar={() => setSoltas(null)} />}
