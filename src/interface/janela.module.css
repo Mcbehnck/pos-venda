@@ -189,3 +189,6 @@
     }
   }
 }
+
+.titulo { letter-spacing: -0.015em; }
+@media (min-width: 900px) { .fundo:not([data-formato='tela']) .caixa { border: 1px solid var(--cor-linha); } .corpo { padding: var(--esp-5); } .cabecalho { padding-left: var(--esp-5); } .rodape { padding-inline: var(--esp-5); } }

@@ -110,3 +110,8 @@
 .resultado:hover {
   background: var(--cor-superficie-2);
 }
+
+.numero { border-radius: var(--raio-pilula); }
+.barraPassos { gap: var(--esp-1); }
+.barraPassos span { border-radius: var(--raio-pilula); }
+.resultados { border-radius: var(--raio-3); }

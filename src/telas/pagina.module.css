@@ -129,3 +129,14 @@
   color: var(--cor-texto-2);
   font-weight: 400;
 }
+
+.titulo { letter-spacing: -0.025em; }
+.secaoTitulo { letter-spacing: -0.015em; }
+.secaoContagem { font: var(--tipo-apoio); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 900px) {
+ .topo, .pagina[data-largura='larga'] .topo, .pagina[data-largura='total'] .topo { max-width: none; padding: var(--esp-3) var(--esp-4); }
+ .corpo, .pagina[data-largura='larga'] .corpo, .pagina[data-largura='total'] .corpo, .pagina[data-largura='ampla'] .corpo { max-width: none; padding-inline: var(--esp-4); }
+ .secao { margin-top: var(--esp-3); }
+ .secaoTopo { min-height: var(--toque-min); margin-bottom: var(--esp-1); }
+}

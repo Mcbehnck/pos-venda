@@ -24,7 +24,7 @@
   --toque-min: 44px;
 
   --raio-1: 4px;
-  --raio-2: 8px;
+  --raio-2: 10px;
   --raio-3: 14px;
   --raio-pilula: 999px;
 
@@ -34,7 +34,7 @@
 
   --altura-topo: 56px;
   --altura-barra-inferior: 64px;
-  --largura-lateral: 248px;
+  --largura-lateral: 216px;
   --largura-lista: 520px;
   --largura-painel: 600px;
 
@@ -64,7 +64,7 @@
 :root,
 [data-tema='claro'] {
   color-scheme: light;
-  --cor-fundo: #f2f3f4;
+  --cor-fundo: #f5f6f7;
   --cor-superficie: #ffffff;
   --cor-superficie-2: #e8eaec;
   --cor-superficie-3: #d6dade;
@@ -93,7 +93,7 @@
 
 [data-tema='escuro'] {
   color-scheme: dark;
-  --cor-fundo: #121416;
+  --cor-fundo: #141618;
   --cor-superficie: #1b1e21;
   --cor-superficie-2: #25292d;
   --cor-superficie-3: #353a40;

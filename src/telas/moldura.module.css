@@ -267,3 +267,25 @@
   color: var(--cor-texto-2);
   overflow-wrap: anywhere;
 }
+
+.lateralItem { font: var(--tipo-apoio); }
+.lateralItem[aria-current='page'] { font-weight: 700; }
+.lateralLista { gap: var(--esp-1); }
+.lateralRodape { border-top: 1px solid var(--cor-linha); padding-top: var(--esp-3); }
+.contaNome { font: var(--tipo-apoio); }
+
+@media (min-width: 900px) {
+ .lateral { padding: var(--esp-3) var(--esp-2); gap: var(--esp-2); }
+ .lateralLogo { padding: var(--esp-1); }
+ .lateralItem { gap: var(--esp-2); padding-inline: var(--esp-2); }
+ .buscarLateral { padding-inline: var(--esp-2); }
+ .app[data-compacta] { grid-template-columns: 64px minmax(0, 1fr); }
+ .app[data-compacta] .lateralLogo img { display: none; }
+ .app[data-compacta] .lateralLogo { background: url('/marca.svg') center / 32px no-repeat; }
+ .app[data-compacta] .buscarLateral span, .app[data-compacta] .buscarLateral kbd, .app[data-compacta] .lateralItem > span:not(.selo), .app[data-compacta] .contaIdentidade, .app[data-compacta] .novaObra span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+ .app[data-compacta] .lateralItem, .app[data-compacta] .buscarLateral, .app[data-compacta] .conta { justify-content: center; padding-inline: 0; }
+ .app[data-compacta] .lateralItem .selo { position: absolute; top: 0; right: 0; }
+ .app[data-compacta] .lateralRodape { overflow-wrap: anywhere; }
+ .app[data-compacta] .lateralRodape > :not(.conta) { display: none; }
+}
+.recolher { min-height: var(--toque-min); border: 1px solid var(--cor-linha); border-radius: var(--raio-2); background: var(--cor-superficie); color: var(--cor-texto); font: var(--tipo-apoio); }

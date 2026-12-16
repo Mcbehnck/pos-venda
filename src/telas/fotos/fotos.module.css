@@ -207,3 +207,7 @@
 .lista > li + li {
   border-top: 1px solid var(--cor-linha);
 }
+
+.grade, .lista { border-radius: var(--raio-3); }
+.textos { gap: var(--esp-1); }
+@media (min-width: 900px) { .bloco { border-radius: var(--raio-3); } }
