@@ -322,3 +322,6 @@
  .inferior { border-radius: var(--raio-3) var(--raio-3) 0 0; box-shadow: var(--sombra-1); }
  .inferiorItem[aria-current='page'] .inferiorIcone { background: var(--cor-superficie-2); border-radius: var(--raio-pilula); padding: var(--esp-1) var(--esp-3); }
 }
+
+@media (min-width: 900px) { .app { --altura-area-trabalho: calc(100dvh - 124px); } .lateral { position: relative; } }
+@media (min-width: 1440px) { .app { --altura-area-trabalho: calc(100dvh - 76px); } }
