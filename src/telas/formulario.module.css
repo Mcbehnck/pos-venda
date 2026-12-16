@@ -33,3 +33,10 @@
 
 .grupo, .lado > * { min-width: 0; }
 @media (max-width: 479px) { .lado { grid-template-columns: minmax(0, 1fr); } }
+
+/* Endereços usam melhor a largura disponível sem comprimir campos em janelas pequenas. */
+@media (min-width: 900px) {
+  .endereco { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: var(--esp-3); }
+  .endereco > .lado { grid-column: 1 / -1; }
+  .endereco > .curto { max-width: none; }
+}
