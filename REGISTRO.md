@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Revisão visual transversal autorizada: tokens, navegação, títulos, campos, estados vazios, janelas, Obras, Agenda, Fotos, Ajustes, acesso, criação de obra, busca, Hoje e painéis de ambientes/envio. Superfícies neutras e seleção sem filetes decorativos; cores de ação e status preservadas. Apenas CSS e documentação. Revisão estática; testes locais, Lighthouse, capturas e atualização PWA não verificados. Preview Cloudflare pendente; sem merge.
+
 - 2026-12-16 — Removida a faixa lateral interna do indicador de visitas atrasadas, mantendo fundo, texto e borda vermelhos uniformes. Validação visual pendente.
 
 - 2026-12-16 — Ajuste solicitado no preview de Hoje: removidos os destaques amarelos dos cards de visitas e uniformizado o fundo de Amanhã com os demais painéis, nos dois temas. Mantido o alerta de atraso. Validação local pendente.
