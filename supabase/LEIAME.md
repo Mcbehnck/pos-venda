@@ -1,4 +1,4 @@
-# Supabase do Esquadro
+# Supabase do Topus
 
 - `migrations/`: banco inteiro (tabelas, RLS, gatilhos, gravações atômicas, Storage, Realtime). Rodar no SQL Editor.
 - `primeira-loja.sql`: cria a primeira loja e liga uma conta a ela (até o painel do administrador existir).

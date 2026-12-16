@@ -77,8 +77,8 @@
   --cor-perigo-fundo: #fdecea;
   --cor-perigo-texto: #8a1c12;
   --cor-sucesso: #0f7a33;
-  --cor-esquadro: #2b3036;
-  --cor-sobre-esquadro: #ffffff;
+  --cor-produto: #2b3036;
+  --cor-sobre-produto: #ffffff;
   --cor-veu: rgb(0 0 0 / 0.4);
   --sombra-1: 0 8px 24px rgb(0 0 0 / 0.14);
 
@@ -106,8 +106,8 @@
   --cor-perigo-fundo: #3a1714;
   --cor-perigo-texto: #ffb4ab;
   --cor-sucesso: #4ade80;
-  --cor-esquadro: #d7dbdf;
-  --cor-sobre-esquadro: #16191c;
+  --cor-produto: #d7dbdf;
+  --cor-sobre-produto: #16191c;
   --cor-veu: rgb(0 0 0 / 0.6);
   --sombra-1: 0 8px 24px rgb(0 0 0 / 0.5);
 
@@ -122,7 +122,7 @@
 
 /* cor da loja: definida em tempo de execução (marca/aplicarMarca.ts); grafite até lá */
 :root {
-  --marca-acao: var(--cor-esquadro);
-  --marca-acao-texto: var(--cor-sobre-esquadro);
+  --marca-acao: var(--cor-produto);
+  --marca-acao-texto: var(--cor-sobre-produto);
   --marca-texto: var(--cor-texto);
 }

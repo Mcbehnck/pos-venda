@@ -28,7 +28,7 @@
 }
 .nomeProduto {
   font: var(--tipo-titulo-2);
-  color: var(--cor-esquadro);
+  color: var(--cor-produto);
 }
 .titulo {
   font: var(--tipo-titulo-1);

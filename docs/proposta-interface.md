@@ -1,4 +1,4 @@
-# Proposta de interface do Esquadro
+# Proposta de interface do Topus
 
 Status: aprovado pelo dono em 2026-12-16. Visual e tokens em `docs/design-system.md`.
 Textos revisados com a skill design:ux-copy. Depois de aprovada, vira `docs/especificacao-interface.md` (design:design-handoff).

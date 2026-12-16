@@ -1,4 +1,4 @@
-# Esquadro
+# Topus
 
 App web (PWA) de pós-venda e montagem de móveis planejados, multiempresa.
 

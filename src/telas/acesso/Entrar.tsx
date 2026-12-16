@@ -5,7 +5,7 @@ import { useSessao } from '../../app/sessao';
 import { mensagemDeErro, ErroDeRegra } from '../../dados/erros';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
-import { MarcaEsquadro } from './MarcaEsquadro';
+import { MarcaProduto } from './MarcaProduto';
 import css from './acesso.module.css';
 
 export default function Entrar() {
@@ -62,7 +62,7 @@ export default function Entrar() {
   return (
     <main className={css.pagina}>
       <div className={css.cartao}>
-        <MarcaEsquadro />
+        <MarcaProduto />
         <h1 className={css.titulo}>Entrar</h1>
         {repo.modo === 'demonstracao' && <p className={css.nota}>Modo de demonstração: os dados ficam só neste aparelho. Qualquer e-mail e senha entram.</p>}
         <form onSubmit={entrar} className={css.formulario} noValidate>

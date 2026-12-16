@@ -1,17 +1,17 @@
-# Design system do Esquadro
+# Design system do Topus
 
 Status: aprovado pelo dono em 2026-12-16. Feita com as skills frontend-design, design:design-system e dataviz.
 
 ## 1. Direção visual
 
-**Ferramenta de medida, sem marca de loja.** O Esquadro é usado por equipes de loja dentro de obras: celular na mão,
+**Ferramenta de medida, sem marca de loja.** O Topus é usado por equipes de loja dentro de obras: celular na mão,
 luz forte, pressa. A interface é neutra (grafite e branco frios) para que o logo e a cor de qualquer loja se encaixem sem
 brigar. A única ousadia visual é a **régua de etapas**: as 6 etapas da obra desenhadas como uma régua com marcações,
 do mesmo jeito em toda a interface (lista, obra, visita feita). Ela é a assinatura do produto.
 
 - Nada de gradientes, cartões idênticos com sombra ou rótulos em caixa alta.
 - A cor da loja aparece só em ações e destaques. A cor dos status é do sistema e nunca muda.
-- A marca neutra (antes do login e no ícone do app instalado) é o canto em L do esquadro, em grafite.
+- A marca neutra (antes do login e no ícone do app instalado) é o canto em L de um esquadro, em grafite.
 
 ## 2. Tipografia
 
@@ -47,7 +47,7 @@ Datas, horas e contagens usam `font-variant-numeric: tabular-nums` quando ficam 
 | `--cor-foco` | `#16191C` | `#ECEEF0` | Anel de foco (2 px + 2 px de folga), nunca a cor da loja |
 | `--cor-perigo` | `#B42318` | `#F97066` | Excluir, erros |
 | `--cor-sucesso` | `#0F7A33` | `#4ADE80` | Avisos de sucesso |
-| `--cor-esquadro` | `#2B3036` | `#D7DBDF` | Marca neutra (antes do login) |
+| `--cor-produto` | `#2B3036` | `#D7DBDF` | Marca neutra (antes do login) |
 
 ### Cores dos 7 status (fixas, iguais em todas as lojas)
 
