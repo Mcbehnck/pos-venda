@@ -71,3 +71,6 @@
 .vazio {
   color: var(--cor-texto-2);
 }
+
+.item { border-radius: var(--raio-3); padding: var(--esp-3); }
+.linhaCampos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
