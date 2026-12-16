@@ -276,3 +276,97 @@
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
 }
+
+/* Painel operacional: superfícies independentes e hierarquia por atividade. */
+.cabecalho {
+  margin-bottom: var(--esp-5);
+  color: var(--cor-texto-2);
+  font: var(--tipo-apoio);
+}
+.cabecalho p { text-transform: capitalize; }
+.tituloCelular {
+  display: block;
+  font: var(--tipo-titulo-1);
+  color: var(--cor-texto);
+  margin-bottom: var(--esp-1);
+}
+.numeros {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.numero {
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-3);
+  min-width: 0;
+}
+.numero dt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+.numero dt svg { flex-shrink: 0; }
+.numero[data-principal] { box-shadow: inset 0 3px 0 var(--marca-acao); }
+.numero[data-alerta] {
+  border-color: var(--cor-perigo);
+  background: var(--cor-perigo-fundo);
+}
+.numero[data-alerta] dt { color: var(--cor-perigo-texto); }
+.numero[data-alerta] dd { color: var(--cor-perigo-texto); }
+.areaAgenda > section, .areaPendencias > section, .areaFotos > section {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-3);
+  padding: var(--esp-4);
+  margin-top: var(--esp-4);
+  min-width: 0;
+}
+.areaAgenda > section[id="hoje"] { box-shadow: inset 0 3px 0 var(--marca-acao); }
+.areaAgenda > section[id="amanha"] { background: transparent; }
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--esp-2);
+  padding: var(--esp-5) var(--esp-2);
+  color: var(--cor-texto-2);
+  font: var(--tipo-apoio);
+}
+.vazio svg {
+  box-sizing: content-box;
+  padding: var(--esp-3);
+  background: var(--cor-superficie-2);
+  border-radius: var(--raio-3);
+}
+.vazio strong { font: var(--tipo-corpo-forte); color: var(--cor-texto); }
+.areaAgenda, .areaPendencias, .areaFotos { min-width: 0; }
+.painel { padding-bottom: var(--esp-5); }
+@media (max-width: 599px) {
+  .numero { padding: var(--esp-3); }
+  .numero dt { flex-direction: column-reverse; }
+  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); }
+}
+@media (min-width: 900px) {
+  .tituloCelular { display: none; }
+  .cabecalho { margin-top: calc(-1 * var(--esp-2)); }
+  .painel {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: 'numeros numeros numeros numeros' 'agenda agenda pendencias pendencias' 'agenda agenda fotos fotos';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--esp-4);
+  }
+  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-4); }
+  .areaNumeros { margin-top: 0; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .painel { grid-template-areas: 'numeros numeros numeros numeros' 'agenda agenda agenda agenda' 'pendencias pendencias fotos fotos'; }
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
