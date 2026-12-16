@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Rodada visual solicitada pelo dono: marca Topus no topo da barra lateral e de Hoje no celular; nome da empresa abaixo do usuário no rodapé e identificação em Ajustes → Conta, com logo da loja quando configurado. Cores por loja e regras de negócio preservadas. Alterações em branch separada, pendentes de revisão. Testes, build, Lighthouse e capturas não executados nesta sessão de integração GitHub; skills específicas de design não utilizadas. Preview depende do build da Cloudflare.
+
 - 2026-12-16 — Nome do produto trocado de Esquadro para Topus a pedido do dono (título, PWA, tela de entrada, Sobre e
   documentos). Chaves internas de armazenamento no aparelho ("esquadro-…") e a fonte Esquadro Sans ficaram como estão,
   para ninguém perder a sessão, as preferências nem alterações ainda não enviadas. O nome do worker muda depois que o dono
