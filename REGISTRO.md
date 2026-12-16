@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Experimento de layout: navegação horizontal no desktop, área de trabalho integral, paleta neutra azul-acinzentada, indicadores em faixa e painel de três colunas em monitores largos. Rotas e ações existentes preservadas; alternância de rótulos mantém controles de conta e tema. Sem merge; validação de build, acessibilidade e preview pendente.
+
 - 2026-12-16 — Ajuste de densidade no PR de revisão geral: largura útil ampliada, cabeçalhos e cartões compactos, agenda prioritária em Hoje e barra lateral recolhível. Controles de tema e conexão voltam a aparecer ao expandir a barra. Validação visual e testes pendentes.
 
 - 2026-12-16 — Revisão visual transversal autorizada: tokens, navegação, títulos, campos, estados vazios, janelas, Obras, Agenda, Fotos, Ajustes, acesso, criação de obra, busca, Hoje e painéis de ambientes/envio. Superfícies neutras e seleção sem filetes decorativos; cores de ação e status preservadas. Apenas CSS e documentação. Revisão estática; testes locais, Lighthouse, capturas e atualização PWA não verificados. Preview Cloudflare pendente; sem merge.
