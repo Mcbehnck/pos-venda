@@ -2,11 +2,11 @@
 
 ## Status
 
-Etapa 1 (decisões antes do código): aguardando respostas do dono às perguntas e aprovação da proposta de stack, arquitetura e banco.
-Nenhum código escrito.
+Etapa 1 concluída e aprovada. Etapa 2 (proposta de interface) em andamento. Nenhum código de app escrito.
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Dono aprovou a proposta da etapa 1 e escolheu o nome Esquadro. Início da etapa 2.
 - 2026-12-16 — Skills conferidas: as 9 estão disponíveis (frontend-design, design:design-system, design:ux-copy, dataviz,
   design:design-handoff, design:design-critique, design:accessibility-review, design:user-research, design:research-synthesis).
   Usada frontend-design para as opções de nome e marca neutra. Proposta da etapa 1 escrita:
@@ -14,6 +14,8 @@ Nenhum código escrito.
 
 ## Decisões (2026-12-16, respostas do dono)
 
+- Nome do produto: Esquadro (marca neutra antes do login e ícone do app instalado).
+- Proposta da etapa 1 (stack, arquitetura, banco e pontos menores) aprovada.
 - Administrador só gerencia lojas e usuários; não abre obras, clientes nem fotos.
 - Uma loja por login (sem vínculo de uma pessoa a várias lojas).
 - Só o administrador convida e desativa usuários.
@@ -31,8 +33,7 @@ Nenhum código escrito.
 
 ## Perguntas em aberto
 
-- Nome do produto (dono vai informar um nome próprio).
-- Aprovação da proposta de stack, arquitetura e banco.
+(nenhuma)
 
 ## Sugestões fora do escopo
 
