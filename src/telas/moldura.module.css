@@ -325,3 +325,14 @@
 
 @media (min-width: 900px) { .app { --altura-area-trabalho: calc(100dvh - 124px); } .lateral { position: relative; } }
 @media (min-width: 1440px) { .app { --altura-area-trabalho: calc(100dvh - 76px); } }
+
+/* Unidade visual dos controles do cabeçalho: mesma altura, raio e alinhamento. */
+@media (min-width: 900px) {
+  .lateralItem, .buscarLateral, .novaObra, .recolher, .conta { height: var(--toque-min); min-height: var(--toque-min); border-radius: var(--raio-2); font: var(--tipo-apoio); }
+  .lateralItem, .conta { border: 1px solid var(--cor-linha); }
+  .lateralItem[aria-current='page'], .novaObra { border: 1px solid transparent; font-weight: 600; }
+  .recolher { padding-inline: var(--esp-3); white-space: nowrap; }
+  .contaLoja { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .contaIdentidade { gap: 0; }
+  .lateralRodape > * { flex-shrink: 0; }
+}
