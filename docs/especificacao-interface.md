@@ -12,9 +12,10 @@ Aprovada pelo dono em 2026-12-16. Feita com a skill design:design-handoff a part
 | --- | --- | --- |
 | 360–599 px | celular | coluna única, margem lateral `--esp-4`; barra inferior de 5 itens |
 | 600–899 px | celular largo / tablet em pé | igual ao celular; conteúdo limitado a 640 px centralizado; grades de fotos com 6 colunas |
-| 900–1279 px | computador | barra lateral de 248 px + conteúdo (máx. 1040 px); obra abre em página própria |
-| 1280–1919 px | computador largo | Obras: lista 440 px + obra ao lado; Agenda semana em largura total |
-| ≥ 1920 px | tela grande | mesmo layout de 1280; conteúdo da obra limitado a 1200 px, sobra vira fundo |
+| 900–1439 px | computador | barra lateral de 248 px + conteúdo (máx. 1040 px); obra abre em página própria |
+| ≥ 1440 px | computador largo | Obras: lista 400 px + obra ao lado; Agenda semana em largura total |
+
+Fotos da obra: 4 colunas até 520 px de largura da obra; acima disso, colunas de no mínimo 128 px. Barras de rolagem finas (8 px), na cor `--cor-borda-campo`.
 
 Por que: a equipe usa o celular dentro da obra, com uma mão; o computador é o escritório, onde lista e obra lado a lado poupam idas e voltas.
 

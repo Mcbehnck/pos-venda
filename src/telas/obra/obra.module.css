@@ -237,14 +237,11 @@
   grid-template-columns: repeat(4, 1fr);
   gap: var(--esp-1);
 }
-@media (min-width: 600px) {
+/* fotos com no mínimo 128 px, conforme a largura da obra (página inteira ou ao lado da lista) */
+@container (min-width: 520px) {
   .grade {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-@container (min-width: 820px) {
-  .grade {
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: var(--esp-2);
   }
 }
 .foto {

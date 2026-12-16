@@ -6,6 +6,9 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Obras: lista ao lado da obra só a partir de 1440 px (abaixo disso a obra abre em página própria), lista
+  com 400 px e fotos da obra com no mínimo 128 px; barras de rolagem finas em todo o app. Sugestões para destacar os
+  montadores e deixar o visual menos carregado enviadas ao dono (ver Perguntas em aberto).
 - 2026-12-16 — Terceira rodada de ajustes do dono: no computador, as janelas de formulário (Enviar fotos, Visita feita,
   Agendar, Filtros etc.) abrem no meio da tela, com 600 px; na Agenda, a Equipe da loja fica num bloco separado, com as mesmas colunas dos montadores (refeito com frontend-design depois da primeira versão, reprovada); Ajustes
   no computador com menu à esquerda e a parte escolhida ocupando a tela (skill frontend-design).
@@ -59,6 +62,13 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 - Branch da etapa 3: claude/etapa-3-casca.
 
 ## Perguntas em aberto
+
+Sugestões de visual enviadas ao dono em 16/12 (aguardando escolha):
+- Montadores em evidência: M1 cabeçalho da obra com os montadores em selos com iniciais e nome inteiro; M2 lista de Obras
+  com o montador ao lado do status; M3 fichas de montador no topo da lista de Obras (atalho para o filtro que já existe);
+  M4 cor fixa por montador, calculada sozinha, sempre junto do nome.
+- Menos poluição: P1 tirar a régua compacta das linhas de Obras; P2 resumo por status recolhido; P3 menos caixas e bordas;
+  P4 menos ícones de enfeite; P5 textos secundários maiores e com mais contraste; P6 selo de status só com ícone e nome.
 
 Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
 
