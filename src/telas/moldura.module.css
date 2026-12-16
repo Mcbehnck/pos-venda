@@ -267,3 +267,9 @@
   color: var(--cor-texto-2);
   overflow-wrap: anywhere;
 }
+
+.lateralItem { font: var(--tipo-apoio); }
+.lateralItem[aria-current='page'] { font-weight: 700; }
+.lateralLista { gap: var(--esp-1); }
+.lateralRodape { border-top: 1px solid var(--cor-linha); padding-top: var(--esp-3); }
+.contaNome { font: var(--tipo-apoio); }
