@@ -4,6 +4,9 @@
 {
   "name": "esquadro",
   "compatibility_date": "2026-12-15",
+  // endereço .workers.dev do site e endereços de pré-visualização para cada PR
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
