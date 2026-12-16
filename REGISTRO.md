@@ -2,10 +2,17 @@
 
 ## Status
 
-Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para aprovação no Pull Request da branch claude/etapa-3-casca.
+Etapas 1 e 2 aprovadas. Etapa 4 (Supabase) no PR 5, testada pelo dono com a loja Leal e Paracat; aguardando merge.
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — Etapa 4, testes do dono com o Supabase: corrigido erro ao agendar visita no Safari (a gravação no aparelho
+  não espera nada dentro da transação). Ajustes de interface pedidos: listas vazias sem botão repetido (Obras, Fotos da
+  obra, Clientes, Montadores); sem o botão flutuante "Enviar fotos" na obra no celular (a câmera da barra já abre o envio
+  da obra); nome da loja sem logo maior (24 px), centralizado na barra lateral, com filete na cor da loja; Nova obra abre
+  com a lista de clientes em ordem alfabética; campo em foco só engrossa a borda na cor de foco. Revisões:
+  design:accessibility-review (foco 17:1 nos dois temas, filete decorativo, sem falhas) e Lighthouse celular na tela de
+  entrada com Supabase: Desempenho 91, Acessibilidade 100, Boas práticas 100.
 - 2026-12-16 — Etapa 4, primeira rodada: projeto Supabase criado pelo dono (São Paulo, Data API e RLS automática ligadas).
   Banco em `supabase/migrations` (tabelas da proposta da etapa 1, RLS por `minha_loja()`, chaves estrangeiras com a loja
   para nenhum registro apontar para outra loja, conflito de agenda e horários 07:00–19:00 checados no banco, total de
@@ -130,5 +137,5 @@ Suposições da etapa 3, para o dono confirmar (cada uma é fácil de mudar):
 
 1. Dono testa a casca e aprova o Pull Request da etapa 3.
 2. Depois da aprovação: roteiro de teste de usabilidade com a equipe de uma loja (design:user-research).
-3. Etapa 4: dono roda o SQL, configura os endereços de login e cria a primeira loja; depois, teste no endereço do PR.
+3. Etapa 4: dono revisa e faz o merge do PR 5 (Supabase já configurado e testado pelo dono).
 4. Melhoria anotada: botão Voltar do Android fechar a janela aberta em vez de sair da tela.
