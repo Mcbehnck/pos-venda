@@ -42,8 +42,9 @@
   content: '';
   position: absolute;
   inset: 8px;
+  border-radius: var(--raio-2);
   z-index: -1;
-  border: 1px dashed var(--cor-borda-campo);
+  border: 1px solid var(--cor-borda-campo);
   background: var(--cor-superficie);
   transition: background-color var(--mov-medio) var(--curva);
 }

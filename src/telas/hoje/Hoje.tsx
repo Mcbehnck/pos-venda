@@ -194,10 +194,10 @@ export default function Hoje() {
         </Secao>
       )}
       <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length}>
-        {deHoje.length === 0 ? <div className={css.vazio}><Icone nome="hoje" tamanho={28} /><strong>Agenda livre hoje</strong><p>Nenhuma visita programada para hoje.</p></div> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
+        {deHoje.length === 0 ? <div className={css.vazio}><Icone nome="hoje" tamanho={28} /><strong>Agenda livre hoje</strong></div> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
       </Secao>
       <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
-        {deAmanha.length === 0 ? <div className={css.vazio}><Icone nome="calendario" tamanho={28} /><strong>Agenda livre amanhã</strong><p>Nenhuma visita programada para amanhã.</p></div> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
+        {deAmanha.length === 0 ? <div className={css.vazio}><Icone nome="calendario" tamanho={28} /><strong>Agenda livre amanhã</strong></div> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
       </Secao>
     </>
   );
@@ -206,7 +206,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Pendências abertas" id="pendencias" contagem={abertas.length}>
         {abertas.length === 0 ? (
-          <div className={css.vazio}><Icone nome="marca" tamanho={28} /><strong>Tudo em dia</strong><p>Nenhuma pendência aberta.</p></div>
+          <div className={css.vazio}><Icone nome="marca" tamanho={28} /><strong>Tudo em dia</strong></div>
         ) : (
           <ul className={css.lista}>
             {abertas.map((p) => (
@@ -234,7 +234,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
         {fotos7.length === 0 ? (
-          <div className={css.vazio}><Icone nome="galeria" tamanho={28} /><strong>Sem fotos recentes</strong><p>Nenhuma foto nos últimos 7 dias.</p></div>
+          <div className={css.vazio}><Icone nome="galeria" tamanho={28} /><strong>Sem fotos recentes</strong></div>
         ) : (
           <ul className={css.grade}>
             {fotos7.map((f, i) => (
