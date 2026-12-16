@@ -10,6 +10,7 @@ import { useTela } from '../../app/tela';
 import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Calendario } from '../../interface/Calendario';
 import { Escolha } from '../../interface/Escolha';
+import { Icone } from '../../interface/Icone';
 import { Ocupacao } from '../../interface/Ocupacao';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
@@ -78,26 +79,34 @@ export default function Agenda() {
             const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
             return (
               <td key={d} className={css.celula} data-hoje={d === hoje || undefined}>
-                {vs.length > 0 && (
-                  <>
-                    <Ocupacao visitas={vs} />
-                    <ul className={css.visitasCelula}>
-                      {vs.map((v) => (
-                        <li key={v.id}>
-                          <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
-                            <span>
-                              <span className={[css.horaVisita, 'tabular'].join(' ')}>{v.hora}</span> {nomeCliente(dados, v)}
-                            </span>
-                            <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <button type="button" className={css.agendarCelula} onClick={() => setPedido({ montadorId: g.id, data: d })} aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}>
-                  + Agendar
-                </button>
+                <div className={css.celulaConteudo}>
+                  {vs.length > 0 && (
+                    <>
+                      <Ocupacao visitas={vs} />
+                      <ul className={css.visitasCelula}>
+                        {vs.map((v) => (
+                          <li key={v.id}>
+                            <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
+                              <span>
+                                <span className={[css.horaVisita, 'tabular'].join(' ')}>{v.hora}</span> {nomeCliente(dados, v)}
+                              </span>
+                              <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className={css.agendarCelula}
+                    onClick={() => setPedido({ montadorId: g.id, data: d })}
+                    aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}
+                    title="Agendar"
+                  >
+                    <Icone nome="mais" tamanho={20} />
+                  </button>
+                </div>
               </td>
             );
           })}
@@ -222,7 +231,9 @@ export default function Agenda() {
     <Pagina titulo="Agenda" largura={computador ? 'total' : 'normal'}>
       {navegacao}
       {conteudo}
-      {calendario && <Calendario titulo="Escolher semana" modo={computador ? 'semana' : 'dia'} valor={dia} permitirLimpar={false} onEscolher={(d) => d && setDia(d)} onFechar={() => setCalendario(false)} />}
+      {calendario && (
+        <Calendario titulo="Escolher semana" modo={computador ? 'semana' : 'dia'} valor={dia} permitirLimpar={false} onEscolher={(d) => d && setDia(d)} onFechar={() => setCalendario(false)} />
+      )}
       {pedido && dados && (
         <Escolha
           titulo={`Agendar em ${formatarData(pedido.data)}: escolha a obra`}
