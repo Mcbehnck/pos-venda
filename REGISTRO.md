@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. Nome do produto trocado para Topus; falta renomear o wor
 
 ## Histórico (mais recente no topo)
 
+- 2026-12-16 — PR 14: correção do layout de Nova obra com seções largas empilhadas; login centralizado; fundo transparente entre as agendas de montadores e equipe; cadastros em lista com colunas de dados no desktop; altura e raio comuns de 44 px e token de raio nos controles do cabeçalho. Sem alteração de regras de negócio. Validação visual e testes pendentes.
+
 - 2026-12-16 — Feedback PR 14: grade de obras, ícone de pendências, Fotos apenas na navegação móvel, cadastros em cartões, Nova obra em colunas e sincronização compacta. Testes pendentes.
 
 - 2026-12-16 — Experimento de layout: navegação horizontal no desktop, área de trabalho integral, paleta neutra azul-acinzentada, indicadores em faixa e painel de três colunas em monitores largos. Rotas e ações existentes preservadas; alternância de rótulos mantém controles de conta e tema. Sem merge; validação de build, acessibilidade e preview pendente.
