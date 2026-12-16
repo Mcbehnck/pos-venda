@@ -1,4 +1,6 @@
 import Dexie, { type Table } from 'dexie';
+import type { Operacao } from './supabase/linhas';
+import { usaSupabase } from '../app/config';
 import type { Ambiente, Cliente, Foto, Montador, Obra, Pendencia, Usuario, Visita, Loja } from '../dominio/tipos';
 
 export type EstadoFila = 'na_fila' | 'comprimindo' | 'enviando' | 'enviada' | 'falhou';
@@ -28,6 +30,13 @@ export interface Arquivo {
   blob: Blob;
 }
 
+/** Gravação feita no aparelho e ainda não enviada ao servidor (fila de saída, em ordem). */
+export interface ItemSaida {
+  seq?: number;
+  op: Operacao;
+  criada_em: string;
+}
+
 export interface Preferencia {
   chave: string;
   valor: unknown;
@@ -47,6 +56,7 @@ export class BancoLocal extends Dexie {
   arquivos!: Table<Arquivo, string>;
   filaFotos!: Table<ItemFilaFoto, string>;
   preferencias!: Table<Preferencia, string>;
+  saida!: Table<ItemSaida, number>;
 
   constructor(nome: string) {
     super(nome);
@@ -64,7 +74,8 @@ export class BancoLocal extends Dexie {
       filaFotos: 'id, obra_id, estado, criada_em',
       preferencias: 'chave',
     });
+    this.version(2).stores({ saida: '++seq' });
   }
 }
 
-export const banco = new BancoLocal('esquadro-demo');
+export const banco = new BancoLocal(usaSupabase ? 'esquadro' : 'esquadro-demo');

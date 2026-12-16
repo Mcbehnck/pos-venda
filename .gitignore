@@ -4,3 +4,6 @@ dist
 .env
 .env.*
 coverage
+
+# configuração pública do site (endereço e chave publicável do Supabase)
+!.env.production
