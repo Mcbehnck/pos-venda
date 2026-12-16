@@ -380,3 +380,19 @@
 @media (min-width: 1200px) {
  .painel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
 }
+
+/* Central de operações: indicadores em faixa única e três áreas de trabalho. */
+.numeros { gap: 1px; border: 1px solid var(--cor-linha); border-radius: var(--raio-3); background: var(--cor-linha); overflow: hidden; }
+.numero { border: 0; border-radius: 0; }
+.numero dt { font-weight: 600; }
+.numero dd { font-size: 36px; line-height: 1.1; }
+.areaAgenda > section, .areaPendencias > section, .areaFotos > section { border-radius: var(--raio-2); }
+.vazio { align-items: flex-start; text-align: left; }
+.vazio svg { background: transparent; padding: 0; }
+@media (min-width: 900px) {
+ .numeros { grid-template-columns: repeat(4,minmax(0,1fr)); }
+ .painel { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); grid-template-areas: 'numeros numeros' 'agenda pendencias' 'agenda fotos'; }
+}
+@media (min-width: 1440px) {
+ .painel { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); grid-template-areas: 'numeros numeros numeros' 'agenda pendencias fotos'; }
+}
