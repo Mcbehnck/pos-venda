@@ -124,6 +124,10 @@ export function criarRepositorioDemo(): Repositorio {
     async enviarLinkNovaSenha() {
       await esperar();
     },
+    async definirNovaSenha(nova) {
+      await esperar();
+      if (!nova) throw new ErroDeRegra('Digite a nova senha.');
+    },
     async alterarNome(nome) {
       await esperar();
       const s = await sessao();
@@ -133,9 +137,10 @@ export function criarRepositorioDemo(): Repositorio {
       const s = await sessao();
       await banco.usuarios.update(s.usuario.id, { cor_avatar: cor });
     },
-    async alterarSenha(atual) {
+    async alterarSenha(atual, nova) {
       await esperar();
       if (!atual) throw new ErroDeRegra('Digite a senha atual.');
+      if (!nova) throw new ErroDeRegra('Digite a senha nova.');
     },
 
     async salvarCliente(c: Cliente) {

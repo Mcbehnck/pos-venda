@@ -35,6 +35,16 @@
   --largura-lateral: 248px;
   --largura-lista: 440px;
   --largura-painel: 480px;
+
+  /* 8 cores de avatar (texto branco ≥ 4.5:1 nos dois temas) */
+  --avatar-0: #545b63;
+  --avatar-1: #3f51b5;
+  --avatar-2: #8e3b9e;
+  --avatar-3: #b3261e;
+  --avatar-4: #9a4a00;
+  --avatar-5: #2e6b30;
+  --avatar-6: #00695c;
+  --avatar-7: #1565c0;
 }
 
 :root,

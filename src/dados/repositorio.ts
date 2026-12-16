@@ -61,6 +61,8 @@ export interface Repositorio {
   entrar(email: string, senha: string): Promise<Sessao>;
   sair(): Promise<void>;
   enviarLinkNovaSenha(email: string): Promise<void>;
+  /** pelo link recebido por e-mail */
+  definirNovaSenha(nova: string): Promise<void>;
   alterarNome(nome: string): Promise<void>;
   alterarCorAvatar(cor: number): Promise<void>;
   alterarSenha(atual: string, nova: string): Promise<void>;

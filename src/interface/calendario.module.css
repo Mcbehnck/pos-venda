@@ -1,0 +1,59 @@
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--esp-2);
+}
+.mes {
+  font: var(--tipo-titulo-3);
+}
+.grade {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.linha {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  border-radius: var(--raio-2);
+}
+.semanaEscolhida {
+  background: var(--cor-superficie-2);
+  box-shadow: inset 0 0 0 2px var(--marca-texto);
+}
+.cabecalho {
+  display: flex;
+  justify-content: center;
+  padding: var(--esp-1) 0;
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
+}
+.cabecalho abbr {
+  text-decoration: none;
+}
+.dia {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--raio-2);
+  background: transparent;
+  font: var(--tipo-corpo);
+  font-variant-numeric: tabular-nums;
+}
+.dia:hover {
+  background: var(--cor-superficie-2);
+}
+.outroMes {
+  color: var(--cor-texto-2);
+}
+.hoje {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--cor-texto);
+}
+.escolhido,
+.escolhido:hover {
+  background: var(--marca-acao);
+  color: var(--marca-acao-texto);
+  font-weight: 700;
+}
