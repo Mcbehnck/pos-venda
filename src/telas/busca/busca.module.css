@@ -36,3 +36,6 @@
 }
 
 .lista { display: flex; flex-direction: column; gap: var(--esp-1); }
+
+.linha1 { flex-wrap: wrap; }
+.cliente, .detalhe { min-width: 0; overflow-wrap: anywhere; }
