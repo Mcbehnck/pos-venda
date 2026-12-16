@@ -162,7 +162,7 @@
 .cabecalhoDia[data-hoje] {
   color: var(--cor-texto);
   font-weight: 700;
-  box-shadow: inset 0 -2px 0 var(--marca-acao);
+  box-shadow: inset 0 -2px 0 var(--cor-texto);
 }
 .celula {
   vertical-align: top;
@@ -284,3 +284,9 @@
 .cartoesEquipe {
   margin-top: var(--esp-5);
 }
+
+.blocoGrade, .grupos { border-radius: var(--raio-3); }
+.cabecalhoDia, .cantoGrade { background: var(--cor-superficie-2); }
+.visita { border-radius: var(--raio-2); padding: var(--esp-2); }
+.horaTempo, .horaVisita { font-variant-numeric: tabular-nums; }
+@media (hover: none) { .agendarCelula { opacity: 1; } }
