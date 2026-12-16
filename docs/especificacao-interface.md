@@ -35,7 +35,7 @@ Preserve a data completa, os quatro indicadores, a agenda, as pendências e as f
 
 ### Obras
 
-- Busca, filtros salvos, fichas removíveis e resumo por status expansível. Mantenha as contagens e os nomes dos status.
+- Busca, filtros salvos, fichas removíveis e barra de status sem interação, moldura ou texto visível. Os nomes e as contagens ficam disponíveis em Filtros e para leitores de tela.
 - Lista no celular, com rolagem virtual para listas grandes. Grade de cartões no computador. Preserve capa, cliente, status, montadores e próxima visita. No computador, Nova obra já fica no cabeçalho.
 - Na visão larga, o divisor começa com 520 px para a lista. Preserve o ajuste por arraste e teclado, a restauração da largura e a preferência local.
 - Preveja carregamento, erro, lista vazia e busca sem resultados. Evite repetir ações já disponíveis.
