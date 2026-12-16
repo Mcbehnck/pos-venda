@@ -73,10 +73,9 @@
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
   border: 1px solid var(--cor-linha);
-  border-left: 3px solid var(--marca-acao);
 }
 .passo[data-alerta] {
-  border-left-color: var(--cor-perigo);
+  border-color: var(--cor-perigo);
 }
 .passoTitulo {
   display: flex;
@@ -145,7 +144,7 @@
   right: var(--esp-2);
   bottom: 0;
   height: 3px;
-  background: var(--marca-acao);
+  background: var(--cor-texto);
   animation: sublinhar var(--mov-rapido) var(--curva);
 }
 @keyframes sublinhar {
@@ -378,3 +377,7 @@
   padding-top: var(--esp-4);
   border-top: 1px solid var(--cor-linha);
 }
+
+.regua, .passo, .lista { border-radius: var(--raio-3); }
+.endereco { color: var(--cor-texto-2); }
+.passo[data-alerta] { background: var(--cor-perigo-fundo); }
