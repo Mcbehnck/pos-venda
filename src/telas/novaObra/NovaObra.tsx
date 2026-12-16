@@ -243,7 +243,7 @@ export default function NovaObra() {
 
   if (computador) {
     return (
-      <Pagina titulo="Nova obra" voltar="/obras">
+      <Pagina titulo="Nova obra" voltar="/obras" largura="ampla">
         <div className={css.computador}>
           {secoes.map((s, i) => (
             <section key={i} id={`passo-${i}`} className={css.secao} aria-labelledby={`passo-${i}-t`}>
