@@ -1,6 +1,6 @@
 # Proposta de interface do Esquadro
 
-Status: proposta da etapa 2, aguardando aprovação do dono. Visual e tokens em `docs/design-system.md`.
+Status: aprovado pelo dono em 2026-12-16. Visual e tokens em `docs/design-system.md`.
 Textos revisados com a skill design:ux-copy. Depois de aprovada, vira `docs/especificacao-interface.md` (design:design-handoff).
 
 ## 1. Navegação

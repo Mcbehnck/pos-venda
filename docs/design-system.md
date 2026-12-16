@@ -1,6 +1,6 @@
 # Design system do Esquadro
 
-Status: proposta da etapa 2, aguardando aprovação do dono. Feita com as skills frontend-design, design:design-system e dataviz.
+Status: aprovado pelo dono em 2026-12-16. Feita com as skills frontend-design, design:design-system e dataviz.
 
 ## 1. Direção visual
 
