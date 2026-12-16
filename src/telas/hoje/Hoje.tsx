@@ -3,7 +3,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
-import { dataDoCarimbo, formatarDataRelativa, formatarDiaCurto, somarDias } from '../../dominio/datas';
+import { dataDoCarimbo, formatarDataRelativa, deData, somarDias } from '../../dominio/datas';
 import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
 import { linkWhatsapp } from '../../dominio/mascaras';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -16,7 +16,7 @@ import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
 import { Miniatura } from '../../interface/Miniatura';
 import { NomeMontador } from '../../interface/Montador';
-import { Esqueleto, Vazio } from '../../interface/EstadoLista';
+import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
 import { MarcaProduto } from '../acesso/MarcaProduto';
 import css from './hoje.module.css';
@@ -50,10 +50,12 @@ export default function Hoje() {
   const [reagendar, setReagendar] = useState<Visita | null>(null);
   const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
 
-  const titulo = formatarDiaCurto(hoje);
+  const titulo = 'Hoje';
+  const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
     return (
       <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />}>
+        <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -90,9 +92,8 @@ export default function Hoje() {
   const numeros = (
     <dl className={css.numeros} aria-label="Números do dia">
       <div className={css.numero} data-alerta={atrasadas.length > 0 || undefined}>
-        <dt>Visitas atrasadas</dt>
+        <dt>Visitas atrasadas <Icone nome="alerta" tamanho={20} /></dt>
         <dd>
-          {atrasadas.length > 0 && <Icone nome="alerta" tamanho={24} />}
           {atrasadas.length}
           {/* tocar no número leva à visita atrasada: com uma só, abre a obra; com várias, desce até a lista */}
           {atrasadas.length === 1 && (
@@ -107,16 +108,16 @@ export default function Hoje() {
           )}
         </dd>
       </div>
-      <div className={css.numero}>
-        <dt>Visitas hoje</dt>
+      <div className={css.numero} data-principal>
+        <dt>Visitas hoje <Icone nome="hoje" tamanho={20} /></dt>
         <dd>{deHoje.length}</dd>
       </div>
       <div className={css.numero}>
-        <dt>Pendências abertas</dt>
+        <dt>Pendências abertas <Icone nome="ferramenta" tamanho={20} /></dt>
         <dd>{abertas.length}</dd>
       </div>
       <div className={css.numero}>
-        <dt>Fotos hoje</dt>
+        <dt>Fotos hoje <Icone nome="camera" tamanho={20} /></dt>
         <dd>{fotosHoje}</dd>
       </div>
     </dl>
@@ -192,11 +193,11 @@ export default function Hoje() {
           </ul>
         </Secao>
       )}
-      <Secao titulo="Hoje" id="hoje">
-        {deHoje.length === 0 ? <Vazio texto="Nenhuma visita hoje." /> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
+      <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length}>
+        {deHoje.length === 0 ? <div className={css.vazio}><Icone nome="hoje" tamanho={28} /><strong>Agenda livre hoje</strong><p>Nenhuma visita programada para hoje.</p></div> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
       </Secao>
-      <Secao titulo="Amanhã" id="amanha">
-        {deAmanha.length === 0 ? <Vazio texto="Nenhuma visita amanhã." /> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
+      <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
+        {deAmanha.length === 0 ? <div className={css.vazio}><Icone nome="calendario" tamanho={28} /><strong>Agenda livre amanhã</strong><p>Nenhuma visita programada para amanhã.</p></div> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
       </Secao>
     </>
   );
@@ -205,7 +206,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Pendências abertas" id="pendencias" contagem={abertas.length}>
         {abertas.length === 0 ? (
-          <Vazio texto="Nenhuma pendência aberta." />
+          <div className={css.vazio}><Icone nome="marca" tamanho={28} /><strong>Tudo em dia</strong><p>Nenhuma pendência aberta.</p></div>
         ) : (
           <ul className={css.lista}>
             {abertas.map((p) => (
@@ -233,7 +234,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
         {fotos7.length === 0 ? (
-          <Vazio texto="Nenhuma foto nos últimos 7 dias." />
+          <div className={css.vazio}><Icone nome="galeria" tamanho={28} /><strong>Sem fotos recentes</strong><p>Nenhuma foto nos últimos 7 dias.</p></div>
         ) : (
           <ul className={css.grade}>
             {fotos7.map((f, i) => (
@@ -251,7 +252,7 @@ export default function Hoje() {
 
   return (
     <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />} largura="ampla">
-      <p className={css.dataCelular}>{titulo}</p>
+      <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
         <div className={css.areaAgenda}>{agenda}</div>
