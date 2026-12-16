@@ -18,7 +18,7 @@ import { Miniatura } from '../../interface/Miniatura';
 import { NomeMontador } from '../../interface/Montador';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
-import { LogoLoja } from '../LogoLoja';
+import { MarcaProduto } from '../acesso/MarcaProduto';
 import css from './hoje.module.css';
 
 const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
@@ -53,7 +53,7 @@ export default function Hoje() {
   const titulo = formatarDiaCurto(hoje);
   if (!dados) {
     return (
-      <Pagina titulo={titulo} topoCelular={<LogoLoja topo />}>
+      <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />}>
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -250,7 +250,7 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} topoCelular={<LogoLoja topo />} largura="ampla">
+    <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />} largura="ampla">
       <p className={css.dataCelular}>{titulo}</p>
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
