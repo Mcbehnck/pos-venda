@@ -109,8 +109,8 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um cartão por montador e, separado por uma linha e com fundo `--cor-superficie-2`, o cartão "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
-- Computador: grade montadores × 7 dias + linha "Equipe da loja" em grupo próprio, separada por uma faixa de 12 px na cor do fundo e com fundo `--cor-superficie-2`; cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
+- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, os cartões dos montadores sob o título "Montadores" e, depois de um espaço de 24 px, o cartão "Equipe da loja": nome, ocupação 07h–19h (25 casas), "Livre" sem visitas, botão "Agendar" (montagem no 1º horário livre); depois a linha do tempo do dia.
+- Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima); cada célula com as visitas e a faixa de ocupação; clicar numa célula vazia agenda montagem para aquele montador e dia.
 
 ### Busca global
 

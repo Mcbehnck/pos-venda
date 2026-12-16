@@ -132,9 +132,6 @@
 }
 .gradeRolagem {
   overflow-x: auto;
-  border: 1px solid var(--cor-linha);
-  border-radius: var(--raio-2);
-  background: var(--cor-superficie);
 }
 .grade {
   width: 100%;
@@ -212,33 +209,31 @@
   border-color: var(--cor-borda-campo);
 }
 
-/* Separação entre montadores e Equipe da loja */
-.cartao[data-equipe] {
-  position: relative;
-  margin-top: var(--esp-5);
-  background: var(--cor-superficie-2);
+/* Montadores e Equipe da loja: dois blocos com as mesmas colunas, separados por espaço.
+   O cabeçalho dos dias aparece uma vez, no bloco de cima; o de baixo segue as mesmas colunas. */
+.colunaNome {
+  width: 160px;
 }
-.cartao[data-equipe]::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(-1 * var(--esp-3) - 1px);
-  height: 1px;
-  background: var(--cor-borda-campo);
-}
-.grupoEquipe {
-  border-top: var(--esp-3) solid var(--cor-fundo);
-}
-.grupoEquipe .nomeLinha,
-.grupoEquipe .celula {
-  border-top: 1px solid var(--cor-linha);
-  background: color-mix(in srgb, var(--cor-superficie-2) 60%, transparent);
-}
-.grupoEquipe .celula[data-hoje] {
-  background: var(--cor-superficie-2);
-}
-.grupoEquipe .visita {
-  background: var(--cor-superficie);
+.blocoGrade {
+  min-width: 960px;
   border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  overflow: hidden;
+}
+.blocoGrade + .blocoGrade {
+  margin-top: var(--esp-4);
+}
+.blocoGrade + .blocoGrade .nomeLinha,
+.blocoGrade + .blocoGrade .celula {
+  border-top: 0;
+}
+.grupoTitulo {
+  font: var(--tipo-apoio);
+  font-weight: 600;
+  color: var(--cor-texto-2);
+  margin: 0 0 var(--esp-2);
+}
+.cartoesEquipe {
+  margin-top: var(--esp-5);
 }

@@ -97,31 +97,67 @@ export default function Agenda() {
           })}
         </tr>
       );
+      const colunas = (
+        <colgroup>
+          <col className={css.colunaNome} />
+          {semana.map((d) => (
+            <col key={d} />
+          ))}
+        </colgroup>
+      );
+      const cabecalho = (visivel: boolean) => (
+        <thead className={visivel ? undefined : 'so-leitor'}>
+          <tr>
+            <th scope="col" className={css.cantoGrade}>
+              {visivel ? 'Montador' : 'Equipe'}
+            </th>
+            {semana.map((d) => (
+              <th key={d} scope="col" className={css.cabecalhoDia} data-hoje={d === hoje || undefined}>
+                {formatarDiaCurto(d)}
+                {d === hoje && <span className="so-leitor"> (hoje)</span>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+      );
       conteudo = (
         <div className={css.gradeRolagem}>
-          <table className={css.grade}>
-            <caption className="so-leitor">Visitas da semana por montador</caption>
-            <thead>
-              <tr>
-                <th scope="col" className={css.cantoGrade}>
-                  Montador
-                </th>
-                {semana.map((d) => (
-                  <th key={d} scope="col" className={css.cabecalhoDia} data-hoje={d === hoje || undefined}>
-                    {formatarDiaCurto(d)}
-                    {d === hoje && <span className="so-leitor"> (hoje)</span>}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>{grupos.filter((g) => g.id !== null).map(linhaGrade)}</tbody>
-            <tbody className={css.grupoEquipe}>{grupos.filter((g) => g.id === null).map(linhaGrade)}</tbody>
-          </table>
+          <div className={css.blocoGrade}>
+            <table className={css.grade}>
+              <caption className="so-leitor">Visitas da semana por montador</caption>
+              {colunas}
+              {cabecalho(true)}
+              <tbody>{grupos.filter((g) => g.id !== null).map(linhaGrade)}</tbody>
+            </table>
+          </div>
+          <div className={css.blocoGrade}>
+            <table className={css.grade}>
+              <caption className="so-leitor">Visitas da semana da equipe da loja</caption>
+              {colunas}
+              {cabecalho(false)}
+              <tbody>{grupos.filter((g) => g.id === null).map(linhaGrade)}</tbody>
+            </table>
+          </div>
         </div>
       );
     } else {
       const doDia = agendaDoDia(dados.visitas, dia);
       const linha = dados.visitas.filter((v) => v.data === dia).sort((a, b) => a.hora.localeCompare(b.hora));
+      const cartaoGrupo = (g: { id: Id | null; nome: string }) => {
+        const vs = doDia.get(g.id) ?? [];
+        return (
+          <li key={g.id ?? 'equipe'} className={css.cartao}>
+            <div className={css.cartaoTopo}>
+              <span className={css.cartaoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
+              <Botao variante="secundario" compacto onClick={() => setPedido({ montadorId: g.id, data: dia })}>
+                Agendar
+              </Botao>
+            </div>
+            <Ocupacao visitas={vs} />
+            <p className={css.cartaoResumo}>{vs.length === 0 ? 'Livre' : vs.map((v) => v.hora).join(' · ')}</p>
+          </li>
+        );
+      };
       conteudo = (
         <>
           <ul ref={faixa} className={css.faixaSemana} aria-label="Dias da semana">
@@ -142,23 +178,9 @@ export default function Agenda() {
             })}
           </ul>
           <h2 className={css.diaTitulo}>{formatarDiaCurto(dia)}</h2>
-          <ul className={css.cartoes}>
-            {grupos.map((g) => {
-              const vs = doDia.get(g.id) ?? [];
-              return (
-                <li key={g.id ?? 'equipe'} className={css.cartao} data-equipe={g.id === null || undefined}>
-                  <div className={css.cartaoTopo}>
-                    <span className={css.cartaoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
-                    <Botao variante="secundario" compacto onClick={() => setPedido({ montadorId: g.id, data: dia })}>
-                      Agendar
-                    </Botao>
-                  </div>
-                  <Ocupacao visitas={vs} />
-                  <p className={css.cartaoResumo}>{vs.length === 0 ? 'Livre' : vs.map((v) => v.hora).join(' · ')}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <h3 className={css.grupoTitulo}>Montadores</h3>
+          <ul className={css.cartoes}>{grupos.filter((g) => g.id !== null).map(cartaoGrupo)}</ul>
+          <ul className={[css.cartoes, css.cartoesEquipe].join(' ')}>{grupos.filter((g) => g.id === null).map(cartaoGrupo)}</ul>
           <h2 className={css.diaTitulo}>Linha do tempo</h2>
           {linha.length === 0 ? (
             <p className={css.vazio}>Nenhuma visita neste dia.</p>

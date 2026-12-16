@@ -7,7 +7,7 @@ Etapas 1 e 2 aprovadas. Etapa 3 (casca no modo de demonstração) entregue para 
 ## Histórico (mais recente no topo)
 
 - 2026-12-16 — Terceira rodada de ajustes do dono: no computador, as janelas de formulário (Enviar fotos, Visita feita,
-  Agendar, Filtros etc.) abrem no meio da tela, com 600 px; na Agenda, a Equipe da loja fica separada dos montadores; Ajustes
+  Agendar, Filtros etc.) abrem no meio da tela, com 600 px; na Agenda, a Equipe da loja fica num bloco separado, com as mesmas colunas dos montadores (refeito com frontend-design depois da primeira versão, reprovada); Ajustes
   no computador com menu à esquerda e a parte escolhida ocupando a tela (skill frontend-design).
 - 2026-12-16 — Segunda rodada de ajustes do dono: Obras no computador não rola mais além do fim; nos Filtros, as opções de
   escolha única mostram um visto à direita no lugar do círculo; item ativo do menu lateral só com fundo escuro, sem faixa
