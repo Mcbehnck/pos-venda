@@ -73,7 +73,7 @@ export default function Hoje() {
   const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
     return (
-      <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto compacta />}>
+      <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />}>
         {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
         <Esqueleto linhas={5} />
       </Pagina>
@@ -290,7 +290,7 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto compacta />} largura="ampla">
+    <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />} largura="ampla">
       {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
