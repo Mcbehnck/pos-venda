@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/refino-obras` — Lista de Obras com total filtrado, busca e filtros alinhados e horários nos cartões do computador. Passaram 73 testes, typecheck e build local. Chromium em seis larguras e dois temas. Revisão manual sem skills de design ou aparelho físico.
+
 - 2026-12-17 · Codex · `codex/hoje-agenda-livre` — Fotos abaixo da agenda no computador sem visitas nem atrasos. Inclui #39, incorporado à branch da logo após #38. Testes, typecheck e build passaram. Chromium em seis larguras e dois temas com agenda vazia simulada e preenchida.
 
 - 2026-12-17 · Codex · `codex/refino-hoje` — Hoje com indicadores compactos no celular, visitas feitas e fila única de pendências por antiguidade. 73 testes, typecheck e build passaram. Capturas locais antes e depois no Chromium, seis larguras e dois temas.

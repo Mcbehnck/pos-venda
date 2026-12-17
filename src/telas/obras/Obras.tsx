@@ -30,7 +30,7 @@ function Capa({ o, d }: { o: ResumoObra; d: DadosLoja }) {
   return <span className={css.capa}>{foto ? <Miniatura foto={foto} alt="" /> : <span className={css.iniciais}>{iniciais(o.cliente)}</span>}</span>;
 }
 
-function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: string; ativa: boolean }) {
+function LinhaObra({ computador, o, d, hoje, ativa }: { computador: boolean; o: ResumoObra; d: DadosLoja; hoje: string; ativa: boolean }) {
   const atrasada = o.proxima && o.proxima.data < hoje;
   return (
     <Link to={`/obras/${o.id}`} className={css.linha} aria-current={ativa ? 'page' : undefined}>
@@ -48,9 +48,9 @@ function LinhaObra({ o, d, hoje, ativa }: { o: ResumoObra; d: DadosLoja; hoje: s
       </span>
       {o.proxima && (
         <span className={[css.proxima, atrasada ? css.atrasada : ''].join(' ')}>
-          {atrasada && <Icone nome="alerta" tamanho={14} />}
+          {atrasada ? <Icone nome="alerta" tamanho={16} /> : computador && <Icone nome="calendario" tamanho={16} />}
           {atrasada ? <span className="so-leitor">Atrasada: </span> : null}
-          {o.proxima.data === hoje ? formatarDataHoraRelativa(o.proxima.data, o.proxima.hora, hoje) : formatarDataRelativa(o.proxima.data, hoje)}
+          {computador || o.proxima.data === hoje ? formatarDataHoraRelativa(o.proxima.data, o.proxima.hora, hoje) : formatarDataRelativa(o.proxima.data, hoje)}
         </span>
       )}
     </Link>
@@ -90,7 +90,7 @@ function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLo
           aria-setsize={virtual ? obras.length : undefined}
           aria-posinset={virtual ? faixa.ini + k + 1 : undefined}
         >
-          <LinhaObra o={o} d={d} hoje={hoje} ativa={o.id === ativa} />
+          <LinhaObra computador={computador} o={o} d={d} hoje={hoje} ativa={o.id === ativa} />
         </li>
       ))}
     </ul>
@@ -136,15 +136,25 @@ export default function Obras() {
       ]
     : [];
 
+  const botaoFiltros = (
+    <Botao compacto={!computador} variante="secundario" icone="filtro" onClick={() => setPainel(true)}>
+      {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}
+    </Botao>
+  );
+
   const conteudoLista = (
     <>
-      <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
+      <div className={css.ferramentas}>
+        <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
+        {computador && botaoFiltros}
+      </div>
       {contagem && <ResumoStatus contagem={contagem} />}
       <div className={css.filtrosLinha}>
-        <Botao variante="secundario" compacto icone="filtro" onClick={() => setPainel(true)}>
-          {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}
-        </Botao>
-        <span className={css.ordem}>{NOME_ORDEM[filtros.ordem]}</span>
+        {!computador && botaoFiltros}
+        <p aria-live="polite">
+          {dados ? `${lista.length} ${lista.length === 1 ? 'obra' : 'obras'}` : ''}
+        </p>
+        <span className={css.ordem}><span className={css.prefixo}>Ordem · </span>{NOME_ORDEM[filtros.ordem]}</span>
       </div>
       {fichas.length > 0 && (
         <ul className={css.fichas} aria-label="Filtros ativos">
@@ -157,9 +167,6 @@ export default function Obras() {
           ))}
         </ul>
       )}
-      <p className="so-leitor" aria-live="polite">
-        {dados ? `${lista.length} ${lista.length === 1 ? 'obra' : 'obras'}` : ''}
-      </p>
       {!dados ? (
         <Esqueleto />
       ) : dados.resumos.length === 0 ? (
