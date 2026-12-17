@@ -75,8 +75,8 @@
   align-items: center;
   color: var(--cor-texto-2);
 }
-.agendar:only-child { position: absolute; inset: 0; height: 100%; }
-.agendar:not(:only-child)::after { content: ""; position: absolute; inset: 0; }
+.grade td:has(> .agendar:only-child) { vertical-align: middle; }
+.agendar::after { content: ""; position: absolute; inset: 0; }
 .grade .cartoes, .outras { position: relative; z-index: 1; }
 .grade tbody th { z-index: 2; }
 .outras summary {
