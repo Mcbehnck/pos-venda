@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import type { DadosLoja } from '../../dados/consultas/dadosLoja';
-import { dataDoCarimbo, diasDaSemana, diferencaDias, formatarData, formatarDataRelativa, nomeDoDia } from '../../dominio/datas';
+import { dataDoCarimbo, diferencaDias, formatarDataRelativa} from '../../dominio/datas';
 import { nomeDoTipo } from '../../dominio/pendencias';
 import { NOME_STATUS, ORDEM_STATUS } from '../../dominio/status';
 import type { Pendencia } from '../../dominio/tipos';
@@ -89,34 +89,5 @@ export function Atividade({ dados, hoje }: Props) {
         </Secao>
       )}
     </>
-  );
-}
-
-function disponibilidade(livres: number, total: number) {
-  if (livres === total) return 'Equipe livre';
-  if (!livres) return 'Equipe ocupada';
-  return livres === 1 ? '1 disponível' : `${livres} disponíveis`;
-}
-
-export function AgendaSemana({ dados, hoje }: Props) {
-  const equipe = dados.montadores;
-  return (
-    <Secao titulo="Agenda da semana" id="semana">
-      {equipe.length > 0 && <p className={css.nota}>Disponíveis são os montadores sem visitas no dia.</p>}
-      <ul className={css.dias}>
-        {diasDaSemana(hoje).slice(1).map((dia) => {
-          const visitas = dados.visitas.filter((v) => v.data === dia);
-          const ocupados = new Set(visitas.map((v) => v.montador_id));
-          const livres = equipe.filter((m) => !ocupados.has(m.id)).length;
-          return (
-            <li key={dia} aria-current={dia === hoje ? 'date' : undefined}>
-              <span>{nomeDoDia(dia).slice(0, 3)} · {formatarData(dia).slice(0, 5)}</span>
-              <strong>{visitas.length} {visitas.length === 1 ? 'visita' : 'visitas'}</strong>
-              {equipe.length > 0 && <span>{disponibilidade(livres, equipe.length)}</span>}
-            </li>
-          );
-        })}
-      </ul>
-    </Secao>
   );
 }

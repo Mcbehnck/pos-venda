@@ -2,40 +2,37 @@ import { useEffect, useState } from 'react';
 import { MarcaProduto } from './MarcaProduto';
 import css from './abertura.module.css';
 
-// Consultado uma vez na entrada, fora das renderizações do StrictMode.
-export function primeiraAbertura() {
-  const chave = 'topus-abertura';
-  try {
-    if (sessionStorage.getItem(chave)) return false;
-    sessionStorage.setItem(chave, '1');
-  } catch {
-    // Sem armazenamento, evite repetir a animação em recargas.
-    const [entrada] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-    if (entrada?.type !== 'navigate') return false;
-  }
-  return !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden;
-}
-
 export function Abertura() {
-  const [visivel, definirVisivel] = useState(true);
+  const [estado, definirEstado] = useState(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'encerrada';
+    return document.hidden ? 'aguardando' : 'visivel';
+  });
   useEffect(() => {
-    if (!visivel) return;
-    const fechar = () => definirVisivel(false);
+    if (estado === 'encerrada') return;
+    if (estado === 'aguardando') {
+      const iniciar = () => {
+        if (!document.hidden) definirEstado('visivel');
+      };
+      document.addEventListener('visibilitychange', iniciar);
+      iniciar();
+      return () => document.removeEventListener('visibilitychange', iniciar);
+    }
+    const fechar = () => definirEstado('encerrada');
     document.addEventListener('visibilitychange', fechar);
     document.addEventListener('keydown', fechar);
     return () => {
       document.removeEventListener('visibilitychange', fechar);
       document.removeEventListener('keydown', fechar);
     };
-  }, [visivel]);
+  }, [estado]);
 
-  if (!visivel) return null;
+  if (estado !== 'visivel') return null;
   return (
     <div
       className={css.abertura}
       aria-hidden="true"
       onAnimationEnd={(evento) => {
-        if (evento.target === evento.currentTarget) definirVisivel(false);
+        if (evento.target === evento.currentTarget) definirEstado('encerrada');
       }}
     >
       <div className={css.conjunto}>
