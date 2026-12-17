@@ -91,6 +91,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 }
 .passoTitulo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--esp-1);
   font: var(--tipo-corpo-forte);
@@ -98,7 +99,15 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 .passo[data-alerta] .passoTitulo {
   color: var(--cor-perigo-texto);
 }
+.horario {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--marca-texto);
+}
+.passo[data-alerta] .horario { color: inherit; }
+.responsavel { margin-top: var(--esp-2); }
 .passoTexto {
+  margin-top: var(--esp-1);
   font: var(--tipo-apoio);
   color: var(--cor-texto-2);
 }
@@ -156,7 +165,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   right: var(--esp-2);
   bottom: 0;
   height: 3px;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-1);
   background: var(--marca-texto);
   animation: sublinhar var(--mov-rapido) var(--curva);
 }
@@ -168,7 +177,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 .abaContagem {
   min-width: 20px;
   padding: 0 6px;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-1);
   background: var(--cor-superficie-2);
   font: var(--tipo-detalhe);
   color: var(--cor-texto);
@@ -221,6 +230,16 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   display: flex;
   flex-direction: column;
   gap: var(--esp-3);
+}
+.fotosTopo > [role="group"] {
+  flex-wrap: wrap;
+  overflow: visible;
+  min-width: 0;
+}
+.fotosTopo > [role="group"] button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .fotosAcoes {
   display: flex;
@@ -395,5 +414,12 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 }
 @media (min-width: 900px) {
   .contatos { flex-shrink: 0; }
-  .fotosTopo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .fotosTopo { flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+  .fotosTopo > [role="group"] { flex: 1 1 260px; }
+  .fotosAcoes { margin-left: auto; }
+}
+@media (max-width: 899px) {
+  .fotosTopo > [role="group"] { gap: var(--esp-1); }
+  .fotosTopo > [role="group"] button { padding-inline: var(--esp-1); min-width: var(--toque-min); }
+  .fotosTopo { gap: var(--esp-2); }
 }
