@@ -156,7 +156,7 @@
   min-height: var(--toque-min);
   padding: 0 var(--esp-3);
   border: 1px solid transparent;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-2);
   background: var(--cor-controle);
   font: var(--tipo-apoio);
   font-weight: 600;
