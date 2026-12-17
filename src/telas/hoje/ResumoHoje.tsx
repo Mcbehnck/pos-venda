@@ -37,7 +37,7 @@ export function Acompanhamento({ dados, abertas, hoje }: Props & { abertas: Pend
           <ul className={css.resumoLista}>
             {semAgenda.map((o) => <Item key={o.id} obra={o.id} nome={o.cliente} texto={NOME_STATUS[o.status]} />)}
           </ul>
-        ) : <div className={css.vazio}><Icone nome="marca" tamanho={28} /><strong>Nada a agendar</strong></div>}
+        ) : <div className={css.vazio}><Icone nome="marca" tamanho={24} /><strong>Nada a agendar</strong></div>}
       </Secao>
       {antigas.length > 0 && (
         <Secao titulo="Pendências mais antigas" id="antigas">

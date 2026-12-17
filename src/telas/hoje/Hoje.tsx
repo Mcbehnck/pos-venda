@@ -223,7 +223,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Pendências abertas" id="pendencias" contagem={abertas.length}>
         {abertas.length === 0 ? (
-          <div className={css.vazio}><Icone nome="marca" tamanho={28} /><strong>Tudo em dia</strong></div>
+          <div className={css.vazio}><Icone nome="marca" tamanho={24} /><strong>Tudo em dia</strong></div>
         ) : (
           <ul className={css.lista}>
             {abertas.map((p) => (
@@ -251,7 +251,7 @@ export default function Hoje() {
     <>
       <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
         {fotos7.length === 0 ? (
-          <div className={css.vazio}><Icone nome="galeria" tamanho={28} /><strong>Sem fotos recentes</strong></div>
+          <div className={css.vazio}><Icone nome="galeria" tamanho={24} /><strong>Sem fotos recentes</strong></div>
         ) : (
           <ul className={css.grade}>
             {fotos7.map((f, i) => (

@@ -64,7 +64,7 @@
   align-items: center;
   gap: var(--esp-2);
 }
-.marcaCompacta svg { flex-shrink: 0; }
+.marcaCompacta .logotipoTopus { width: 97px; object-position: left center; }
 
 .logotipoTopus { display: block; max-width: 100%; object-fit: contain; }
 
