@@ -1,9 +1,7 @@
 import { Link } from 'react-router';
 import type { DadosLoja } from '../../dados/consultas/dadosLoja';
-import { dataDoCarimbo, diferencaDias, formatarDataRelativa} from '../../dominio/datas';
-import { nomeDoTipo } from '../../dominio/pendencias';
+import { dataDoCarimbo, formatarDataRelativa } from '../../dominio/datas';
 import { NOME_STATUS, ORDEM_STATUS } from '../../dominio/status';
-import type { Pendencia } from '../../dominio/tipos';
 import { ResumoStatus } from '../../interface/ResumoStatus';
 import { Icone } from '../../interface/Icone';
 import { Secao } from '../Pagina';
@@ -26,31 +24,17 @@ function Item({ obra, nome, texto, quando }: { obra: string; nome?: string; text
   );
 }
 
-export function Acompanhamento({ dados, abertas, hoje }: Props & { abertas: Pendencia[] }) {
+export function Acompanhamento({ dados }: { dados: DadosLoja }) {
   const semAgenda = dados.resumos.filter((o) => o.status !== 'concluida' && !o.proxima)
     .sort((a, b) => a.criada_em.localeCompare(b.criada_em));
-  const antigas = abertas.slice(-3).reverse();
   return (
-    <>
-      <Secao titulo="Obras sem agendamento" id="sem-agenda" contagem={semAgenda.length}>
-        {semAgenda.length ? (
-          <ul className={css.resumoLista}>
-            {semAgenda.map((o) => <Item key={o.id} obra={o.id} nome={o.cliente} texto={NOME_STATUS[o.status]} />)}
-          </ul>
-        ) : <div className={css.vazio}><Icone nome="marca" tamanho={24} /><strong>Nada a agendar</strong></div>}
-      </Secao>
-      {antigas.length > 0 && (
-        <Secao titulo="Pendências mais antigas" id="antigas">
-          <ul className={css.resumoLista}>
-            {antigas.map((p) => {
-              const dias = diferencaDias(dataDoCarimbo(p.aberta_em), hoje);
-              return <Item key={p.id} obra={p.obra_id} nome={cliente(dados, p.obra_id)} texto={nomeDoTipo(p.tipo)}
-                quando={dias <= 0 ? 'Hoje' : dias === 1 ? '1 dia' : `${dias} dias`} />;
-            })}
-          </ul>
-        </Secao>
-      )}
-    </>
+    <Secao titulo="Obras sem agendamento" id="sem-agenda" contagem={semAgenda.length}>
+      {semAgenda.length ? (
+        <ul className={css.resumoLista}>
+          {semAgenda.map((o) => <Item key={o.id} obra={o.id} nome={o.cliente} texto={NOME_STATUS[o.status]} />)}
+        </ul>
+      ) : <div className={css.vazio}><Icone nome="marca" tamanho={24} /><strong>Nada a agendar</strong></div>}
+    </Secao>
   );
 }
 

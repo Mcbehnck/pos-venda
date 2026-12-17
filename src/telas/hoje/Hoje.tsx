@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
-import { dataDoCarimbo, formatarData, formatarDataRelativa, deData, nomeDoDia, somarDias } from '../../dominio/datas';
+import { dataDoCarimbo, diferencaDias, formatarData, formatarDataRelativa, deData, nomeDoDia, somarDias } from '../../dominio/datas';
 import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
 import { linkWhatsapp } from '../../dominio/mascaras';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -25,6 +25,10 @@ import css from './hoje.module.css';
 import VisitaFeita from '../paineis/VisitaFeita';
 import AgendarVisita from '../paineis/AgendarVisita';
 import Visualizador from '../obra/Visualizador';
+
+function tempoAberta(dias: number) {
+  return dias <= 0 ? 'Aberta hoje' : dias === 1 ? 'Há 1 dia' : `Há ${dias} dias`;
+}
 
 /** Visita no Hoje, sempre no mesmo padrão (o cliente vem antes): nome completo da visita embaixo e, na linha de baixo,
     quem faz a visita (o montador em selo; sem montador, a Equipe da loja). */
@@ -84,10 +88,12 @@ export default function Hoje() {
   const naoFeitas = dados.visitas.filter((v) => !v.feita);
   const atrasadas = naoFeitas.filter((v) => v.data < hoje);
   const deHoje = dados.visitas.filter((v) => v.data === hoje);
+  const feitas = deHoje.filter((v) => v.feita).length;
   const deAmanha = naoFeitas.filter((v) => v.data === amanha);
   const proximas = naoFeitas.filter((v) => v.data > amanha).slice(0, 5);
   const agendaLivre = !deHoje.length && !deAmanha.length && !proximas.length;
-  const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => b.aberta_em.localeCompare(a.aberta_em));
+  const fotosNaAgenda = computador && agendaLivre && atrasadas.length === 0;
+  const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => a.aberta_em.localeCompare(b.aberta_em));
   const limite = somarDias(hoje, -6);
   const fotos7 = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) >= limite);
   const fotosHoje = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) === hoje).length;
@@ -131,7 +137,10 @@ export default function Hoje() {
       </div>
       <div className={css.numero} data-principal>
         <dt>Visitas hoje <Icone nome="hoje" tamanho={20} /></dt>
-        <dd>{deHoje.length}</dd>
+        <dd>
+          {deHoje.length}
+          {feitas > 0 && <span className={css.progresso}>{feitas} {feitas === 1 ? 'feita' : 'feitas'}</span>}
+        </dd>
       </div>
       <div className={css.numero}>
         <dt>Pendências abertas <Icone nome="pendencias" tamanho={20} /></dt>
@@ -254,7 +263,7 @@ export default function Hoje() {
                   <span className={css.linhaTextos}>
                     <span className={css.cliente}>{nomeDoTipo(p.tipo)}</span>
                     <span className={css.detalhePendencia}>
-                      {cliente(p.obra_id)?.nome} · {dados.ambiente.get(p.ambiente_id)?.nome}
+                      {cliente(p.obra_id)?.nome} · {dados.ambiente.get(p.ambiente_id)?.nome} · {tempoAberta(diferencaDias(dataDoCarimbo(p.aberta_em), hoje))}
                     </span>
                   </span>
                 </Link>
@@ -294,13 +303,19 @@ export default function Hoje() {
       {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
-        <div className={css.areaAgenda}>{agenda}</div>
+        <div className={css.areaAgenda}>
+          {agenda}
+          {fotosNaAgenda && fotos}
+        </div>
         <div className={css.resumos}>
           <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
             {lateral}
-            <Acompanhamento dados={dados} abertas={abertas} hoje={hoje} />
+            <Acompanhamento dados={dados} />
           </div>
-          <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
+          <div className={css.areaFotos}>
+            {!fotosNaAgenda && fotos}
+            <Atividade dados={dados} hoje={hoje} />
+          </div>
         </div>
       </div>
       {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
