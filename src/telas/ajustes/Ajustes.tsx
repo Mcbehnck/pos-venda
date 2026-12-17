@@ -12,12 +12,13 @@ import { Confirmacao } from '../../interface/Confirmacao';
 import { Pagina, Secao } from '../Pagina';
 import css from './ajustes.module.css';
 
-function Item({ para, icone, nome }: { para: string; icone: NomeIcone; nome: string }) {
+function Item({ para, icone, nome, contagem }: { para: string; icone: NomeIcone; nome: string; contagem?: number }) {
   return (
     <li>
       <Link to={para} className={css.item}>
         <Icone nome={icone} />
         <span>{nome}</span>
+        {contagem !== undefined && <span className={css.itemMenuContagem}>{contagem}</span>}
         <Icone nome="avancar" tamanho={20} className={css.seta} />
       </Link>
     </li>
@@ -82,14 +83,18 @@ export default function Ajustes() {
             </span>
             <SeletorTema />
           </div>
-          <Secao titulo="Cadastros e conta">
+          <Secao titulo="Cadastros">
             <ul className={css.lista}>
-              <Item para="/ajustes/clientes" icone="obras" nome="Clientes" />
-              <Item para="/ajustes/montadores" icone="montador" nome="Montadores" />
+              <Item para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
+              <Item para="/ajustes/montadores" icone="montador" nome="Montadores" contagem={contagens?.montadores} />
+            </ul>
+          </Secao>
+          <Secao titulo="Você">
+            <ul className={css.lista}>
               <Item para="/ajustes/conta" icone="cadeado" nome="Conta" />
               <Item para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
               <li>
-                <button type="button" className={css.item} onClick={() => void sair()}>
+                <button type="button" className={[css.item, css.sairMenu].join(' ')} onClick={() => void sair()}>
                   <Icone nome="sair" />
                   <span>Sair</span>
                 </button>

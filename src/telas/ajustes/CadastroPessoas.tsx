@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Cliente, Id, Montador } from '../../dominio/tipos';
+import { mascararTelefone, telefoneCompleto } from '../../dominio/mascaras';
 import { combina } from '../../dominio/texto';
 import { novoId } from '../../dominio/ids';
 import { confirmacaoExcluirMontador, podeExcluirCliente } from '../../dominio/exclusao';
@@ -152,12 +153,14 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       largura={computador ? 'ampla' : 'normal'}
       acoes={
         <Botao variante="principal" compacto icone="mais" onClick={() => setEditando(novo())}>
-          Novo
+          {computador ? t.novo : 'Novo'}
         </Botao>
       }
     >
-      <Campo rotulo={`Buscar ${t.um}`} rotuloOculto icone="buscar" type="search" placeholder="Nome, telefone ou CPF" valor={busca} onMudar={setBusca} />
-      <div style={{ height: 12 }} />
+      <Campo rotulo={`Buscar ${t.um}`} rotuloOculto icone="buscar" type="search" placeholder="Nome, telefone, CPF ou e-mail" valor={busca} onMudar={setBusca} />
+      <p className={css.resultado} aria-live="polite">
+        {dados && busca.trim() && `${lista.length} de ${pessoas.length} ${pessoas.length === 1 ? t.um : t.titulo.toLowerCase()}`}
+      </p>
       {!dados ? (
         <Esqueleto linhas={5} altura={64} />
       ) : pessoas.length === 0 ? (
@@ -165,20 +168,26 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       ) : lista.length === 0 ? (
         <Vazio texto={`Nada encontrado para "${busca}".`} />
       ) : (
-        <ul className={[css.lista, css.listaPessoas].join(' ')}>
-          {lista.map((p) => (
-            <li key={p.id}>
-              <button type="button" className={css.linhaCadastro} onClick={() => setEditando(p)}>
-                <span className={css.textos}>
-                  <span className={css.nome}>{p.nome}</span>
-                  <span className={css.detalhe}>{p.telefone || 'Sem telefone'}</span><span className={css.emailPessoa}>{p.email || 'Sem e-mail'}</span>
-                </span>
-                <span className={css.contagem}>{qtd(p) === 1 ? '1 obra' : `${qtd(p)} obras`}</span>
-                <Icone nome="avancar" tamanho={20} />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className={css.listaPessoas}>
+          <div className={css.colunas} aria-hidden="true">
+            <span>Nome</span><span>Telefone</span><span>E-mail</span><span>Obras</span>
+          </div>
+          <ul className={css.lista}>
+            {lista.map((p) => (
+              <li key={p.id}>
+                <button type="button" className={css.linhaCadastro} onClick={() => setEditando(p)}>
+                  <span className={css.textos}>
+                    <span className={css.nome}>{p.nome}</span>
+                    <span className={css.detalhe}>{telefoneCompleto(p.telefone) ? mascararTelefone(p.telefone) : p.telefone || 'Sem telefone'}</span>
+                    <span className={css.emailPessoa}>{p.email || 'Sem e-mail'}</span>
+                  </span>
+                  <span className={css.contagem}>{qtd(p) === 1 ? '1 obra' : `${qtd(p)} obras`}</span>
+                  <Icone nome="avancar" tamanho={20} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {editando && <Formulario tipo={tipo} pessoa={editando} onFechar={() => setEditando(null)} />}
     </Pagina>

@@ -23,7 +23,7 @@
 .item:hover {
   background: var(--cor-superficie-2);
 }
-.item > span {
+.item > span:first-of-type {
   flex: 1;
 }
 .seta {
@@ -110,6 +110,28 @@
 }
 .temaRotulo { font: var(--tipo-corpo-forte); }
 
+.itemMenuContagem, .contagem {
+  font: var(--tipo-detalhe);
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-texto-2);
+  background: var(--cor-superficie-2);
+  padding: 2px var(--esp-2);
+  border-radius: var(--raio-1);
+}
+.item.sairMenu { color: var(--cor-perigo-texto); }
+.item, .linhaCadastro { border-radius: var(--raio-2); }
+.avatarTitulo { margin-block: var(--esp-5) var(--esp-3); font: var(--tipo-corpo-forte); }
+.emailConta { overflow-wrap: anywhere; }
+.resultado { margin-block: var(--esp-3); color: var(--cor-texto-2); font: var(--tipo-apoio); }
+.colunas {
+  display: none;
+  gap: var(--esp-3);
+  padding: var(--esp-2) var(--esp-4);
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
+}
+.colunas span:last-child { text-align: right; padding-right: var(--esp-2); }
+
 /* O cabeçalho ocupa a primeira linha da moldura. Só o painel de conteúdo
    precisa rolar em telas altas. O menu também pode rolar em telas baixas. */
 @media (min-width: 900px) {
@@ -161,7 +183,7 @@
   .itemMenu[aria-current='page'] svg { color: var(--marca-acao); }
   .itemMenu svg { flex: none; }
   .itemMenuNome { flex: 1; }
-  .itemMenuContagem { color: var(--cor-texto-2); font-variant-numeric: tabular-nums; }
+
   .sairMenu { margin-top: var(--esp-4); color: var(--cor-perigo-texto); }
   .painelAjustes {
     min-width: 0;
@@ -182,7 +204,8 @@
     gap: var(--esp-4);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   }
-  .cores { gap: var(--esp-1); }
+
+  .cores { column-gap: 6px; }
   .listaPessoas { overflow: hidden; }
   .listaPessoas .linhaCadastro:focus-visible { outline-offset: -2px; }
   .emailPessoa { display: block; font: var(--tipo-apoio); color: var(--cor-texto-2); }
@@ -191,10 +214,14 @@
 }
 
 @container (min-width: 740px) {
-  .listaPessoas .linhaCadastro {
+  .colunas, .listaPessoas .linhaCadastro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 148px minmax(0, 1.1fr) 72px 20px;
   }
   .listaPessoas .textos { display: contents; }
   .listaPessoas .contagem { text-align: right; }
+}
+
+@media (max-width: 387px) {
+  .cores { display: grid; grid-template-columns: repeat(4, 44px); }
 }
