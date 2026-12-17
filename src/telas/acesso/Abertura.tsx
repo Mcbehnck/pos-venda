@@ -38,7 +38,7 @@ export function Abertura() {
       <div className={css.conjunto}>
         <SimboloTopus />
         <div className={css.recorte}>
-          <div className={css.nome}><MarcaProduto /></div>
+          <div className={css.nome}><MarcaProduto variante="abertura" /></div>
         </div>
       </div>
     </div>

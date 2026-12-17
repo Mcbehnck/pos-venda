@@ -19,17 +19,17 @@
 
 /* O recorte acompanha o T. O nome desliza de dentro dele para a direita. */
 .recorte {
+  margin-left: -7px;
   padding-block: var(--esp-2);
   overflow: hidden;
 }
 
 .nome {
-  padding-left: 12px;
   animation: revelarNome var(--duracao) var(--deslize) both;
 }
 
 .nome svg {
-  width: 187px;
+  width: 151px;
   height: 61px;
   transform: translateY(9%);
 }

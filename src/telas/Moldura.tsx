@@ -80,7 +80,7 @@ export function Moldura() {
           </a>
           <aside className={css.lateral} aria-label="Navegação">
             <div className={css.lateralLogo}>
-              <MarcaProduto compacta />
+              <MarcaProduto variante="cabecalho" />
             </div>
             <nav aria-label="Principal">
               <ul className={css.lateralLista}>
