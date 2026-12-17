@@ -40,6 +40,8 @@ export function gerarExemplo(agora: Date = new Date()): DadosExemplo {
     mont('Diego Martins', '55991230002', 'Centro'),
     mont('Fábio Rocha', '55991230003', 'Nossa Senhora de Lourdes'),
     mont('Gustavo Lima', '55991230004', 'Patronato'),
+    mont('Leandro Neves', '55991230005', 'Bela Vista'),
+    mont('Rodrigo Lima', '55991230006', 'Itararé'),
   ];
   const [carlos, diego, fabio, gustavo] = montadores as [Montador, Montador, Montador, Montador];
 
@@ -178,6 +180,73 @@ export function gerarExemplo(agora: Date = new Date()): DadosExemplo {
   // Entrega dos ambientes amanhã
   criar({ cliente: rita, contrato: -25, montagem: 8, fotos: 3, ambientes: [['Cozinha', fabio, -15], ['Lavanderia', fabio, -15]],
     visitas: [['vistoria_pre', -7, '11:00', null, true], ['entrega_ambientes', 1, '13:30', null, false]] });
+
+  // As 13 obras acima cobrem casos específicos. As demais dão volume às listas.
+  const nomes = [
+    'Alice', 'Bárbara', 'Caio', 'Daniel', 'Elisa', 'Felipe', 'Giovana', 'Henrique', 'Isabela', 'João',
+    'Karina', 'Leonardo', 'Márcia', 'Natália', 'Otávio', 'Patrícia', 'Rafael', 'Sofia', 'Tiago', 'Vanessa',
+    'André', 'Bianca', 'César', 'Débora', 'Enzo', 'Flávia', 'Guilherme', 'Heloísa', 'Ivone', 'José',
+    'Luana', 'Miguel', 'Nádia', 'Pedro', 'Renata', 'Samuel', 'Maria Eduarda',
+  ];
+  const sobrenomes = ['Pires', 'Machado', 'Silveira', 'Freitas', 'Cardoso', 'Antunes', 'Lopes', 'Ramos'];
+  const ruas = ['Rua das Hortênsias', 'Rua das Palmeiras', 'Avenida das Araucárias', 'Rua dos Ipês'];
+  const bairros = ['Camobi', 'Centro', 'Bela Vista', 'Patronato', 'Itararé'];
+  const plantas = [
+    ['Cozinha', 'Sala', 'Suíte', 'Lavanderia'],
+    ['Cozinha', 'Área gourmet', 'Lavabo', 'Varanda'],
+    ['Quarto', 'Closet', 'Banheiro', 'Escritório'],
+  ];
+
+  nomes.forEach((nome, i) => {
+    const extenso = i === nomes.length - 1;
+    const endereco = end(
+      extenso ? 'Avenida Professora Maria das Dores de Albuquerque' : ruas[i % ruas.length]!,
+      String(215 + i * 37), bairros[i % bairros.length]!, 'Santa Maria', '97010000',
+      extenso ? 'Condomínio Residencial Jardim das Acácias, bloco 12, apartamento 1504' : '',
+    );
+    const cliente = cli(extenso ? nome + ' de Almeida Vasconcelos e Albuquerque' : nome + ' ' + sobrenomes[i % sobrenomes.length]!,
+      '', String(55999870014 + i), endereco);
+    clientes.push(cliente);
+    const m = montadores[i % montadores.length]!;
+    const ambientesObra = [...plantas[i % plantas.length]!];
+    if (i < 4) ambientesObra.push('Quarto');
+    const plano: PlanoObra = {
+      cliente, contrato: -90 - i, montagem: null,
+      ambientes: ambientesObra.map((tipo) => [tipo, m, i < 6 ? null : -65]),
+      visitas: [], fotos: i < 15 ? 0 : i < 17 ? 7 : 6,
+    };
+    if (i < 15) {
+      // Seis aguardam vistoria e nove já têm implantação em produção.
+      if (i < 3) plano.visitas.push(['vistoria_pre', [-2, 1, 4][i]!, '16:30', null, false]);
+    } else if (i < 18) {
+      const dia = -2 - (i - 15) * 5;
+      plano.visitas.push(['vistoria_pre', dia, '11:00', null, true]);
+      plano.pendencias = [['cliente.eletrico', 0, 'Reposicionar tomada conforme projeto', dia, null]];
+    } else if (i < 21) {
+      plano.montagem = i - 18;
+      plano.visitas.push(['vistoria_pre', -25 - i, '10:00', null, true], ['montagem', plano.montagem, '11:30', m, false]);
+    } else {
+      const dia = i < 26 ? 20 - i : -i;
+      plano.montagem = dia;
+      plano.visitas.push(['entrega_ambientes', dia - 4, '09:30', null, true], ['montagem', dia, '10:00', m, true]);
+      if (i < 26) {
+        if (i < 23) {
+          plano.ambientes[1]![1] = carlos;
+          plano.visitas.push(['montagem', 0, i === 21 ? '10:00' : '16:30', carlos, false]);
+        } else if (i < 25) plano.pendencias = [['montagem.ajuste', 0, 'Regular dobradiças', dia, -1]];
+      } else {
+        // Onze entregas técnicas, quatro com assistência posterior.
+        plano.visitas.unshift(['vistoria_pre', dia - 14, '13:00', null, true]);
+        plano.visitas.push(['vistoria_pos', dia + 3, '15:00', null, true], ['entrega_tecnica', dia + 7, '16:00', null, true]);
+        plano.pendencias = [
+          ['montagem.faltando', 1, 'Instalar puxador', dia, dia + 2],
+          ['montagem.acabamento', 2, 'Revisar acabamento lateral', dia + 3, dia + 5],
+        ];
+        if (i < 30) plano.pendencias.push(['montagem.ajuste', 0, 'Ajustar alinhamento das portas', 25 - i, null]);
+      }
+    }
+    criar(plano);
+  });
 
   // total de fotos e capa (no banco real: gatilho)
   for (const o of obras) {

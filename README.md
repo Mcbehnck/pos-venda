@@ -11,7 +11,7 @@ npm ci
 VITE_SUPABASE_URL='' VITE_SUPABASE_PUBLISHABLE_KEY='' npm run dev
 ```
 
-Abra o endereço informado pelo Vite em um perfil isolado. Use e-mail e senha fictícios. Em Ajustes, confirme a seção de demonstração, onde é possível restaurar os exemplos. Os dados ficam no navegador.
+Abra o endereço informado pelo Vite em um perfil isolado. Na demonstração, os campos já vêm preenchidos com dados fictícios. Em Ajustes, confirme a seção de demonstração, onde é possível restaurar os exemplos. Os dados ficam no navegador.
 
 ## Verificação e PWA em demonstração
 
@@ -30,3 +30,7 @@ O dono alterna entre Claude e Codex. Comece pelo [registro compartilhado](REGIST
 
 - [Design system](docs/design-system.md) e [interface](docs/especificacao-interface.md)
 - [Banco, acesso e configuração do Supabase](supabase/LEIAME.md)
+
+## Prévia de testes
+
+Na Cloudflare, apenas a branch `codex/loja-demo` usa a configuração de demonstração forçada por `WORKERS_CI_BRANCH`. Confirme a mensagem “Loja de demonstração” antes de entrar. Nunca use dados reais. A prévia não altera o ambiente de produção. Cada navegador guarda suas próprias alterações. Em Ajustes, “Restaurar dados de exemplo” substitui os registros locais e recalcula as datas em relação ao dia atual.

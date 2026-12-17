@@ -50,11 +50,16 @@ const TABELAS = () => [banco.lojas, banco.usuarios, banco.clientes, banco.montad
 
 async function carregarExemplo() {
   const ex = gerarExemplo();
-  const geradas = await Promise.all(ex.fotos.map((f) => gerarFotoExemplo(f.rotulo, f.tom)));
+  // Limita a quantidade de telas de desenho simultâneas no celular.
+  const geradas: Awaited<ReturnType<typeof gerarFotoExemplo>>[] = [];
+  for (let i = 0; i < ex.fotos.length; i += 4) {
+    const lote = ex.fotos.slice(i, i + 4);
+    geradas.push(...await Promise.all(lote.map((f) => gerarFotoExemplo(f.rotulo, f.tom))));
+  }
   await banco.transaction('rw', TABELAS(), async () => {
+    const atual = await banco.usuarios.get(ex.usuario.id);
     await Promise.all(TABELAS().map((t) => t.clear()));
     await banco.lojas.put(ex.loja);
-    const atual = await banco.usuarios.get(ex.usuario.id);
     await banco.usuarios.put(atual ?? ex.usuario);
     await banco.clientes.bulkPut(ex.clientes);
     await banco.montadores.bulkPut(ex.montadores);

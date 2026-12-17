@@ -12,8 +12,8 @@ export default function Entrar() {
   const { definir } = useSessao();
   const navigate = useNavigate();
   const local = useLocation();
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
+  const [email, setEmail] = useState(repo.modo === 'demonstracao' ? 'demo@example.com' : '');
+  const [senha, setSenha] = useState(repo.modo === 'demonstracao' ? 'demonstracao' : '');
   const [erro, setErro] = useState<string | null>(null);
   const [erroEmail, setErroEmail] = useState<string | null>(null);
   const [enviado, setEnviado] = useState<string | null>(null);
@@ -64,7 +64,7 @@ export default function Entrar() {
       <div className={css.cartao}>
         <MarcaProduto />
         <h1 className={css.titulo}>Entrar</h1>
-        {repo.modo === 'demonstracao' && <p className={css.nota}>Modo de demonstração: os dados ficam só neste aparelho. Qualquer e-mail e senha entram.</p>}
+        {repo.modo === 'demonstracao' && <p className={css.nota}>Loja de demonstração. Clique em Entrar para testar com dados fictícios. As alterações ficam neste navegador.</p>}
         <form onSubmit={entrar} className={css.formulario} noValidate>
           <Campo
             rotulo="E-mail"
