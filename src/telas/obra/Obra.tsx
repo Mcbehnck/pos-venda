@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router';
-import type { Id, TipoVisita, Visita } from '../../dominio/tipos';
+import type { Id, TipoVisita } from '../../dominio/tipos';
 import { situacaoEtapas, tipoSugerido, proximaVisita, type SituacaoEtapa } from '../../dominio/visitas';
 import { etapa } from '../../dominio/etapas';
 import { estaAberta } from '../../dominio/pendencias';
@@ -110,13 +110,12 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
 
   const proxima = proximaVisita(visitas, hoje);
   let passo: { titulo: string; texto?: string; acoes: React.ReactNode; alerta?: boolean };
-  const descricao = (v: Visita) =>
-    [etapa(v.tipo).nome, formatarDataHoraRelativa(v.data, v.hora, hoje), v.montador_id ? dados.montador.get(v.montador_id)?.nome : null].filter(Boolean).join(' · ');
+  const montadorVisita = proxima?.montador_id ? dados.montador.get(proxima.montador_id)?.nome : null;
   if (proxima && proxima.data <= hoje) {
     passo = {
       titulo: proxima.data === hoje ? 'Visita de hoje' : 'Visita atrasada',
       alerta: proxima.data < hoje,
-      texto: descricao(proxima),
+      texto: etapa(proxima.tipo).nome,
       acoes: (
         <>
           <Botao variante="principal" compacto onClick={() => setAbrir({ tipo: 'feita', visitaId: proxima.id })}>
@@ -131,7 +130,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   } else if (proxima) {
     passo = {
       titulo: 'Próxima visita',
-      texto: descricao(proxima),
+      texto: etapa(proxima.tipo).nome,
       acoes: (
         <Botao variante="secundario" compacto onClick={() => setAbrir({ tipo: 'agendar', visitaId: proxima.id })}>
           Alterar
@@ -140,8 +139,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
     };
   } else if (abertas.length > 0) {
     passo = {
-      titulo: 'Pendências abertas',
-      texto: abertas.length === 1 ? '1 pendência aberta' : `${abertas.length} pendências abertas`,
+      titulo: abertas.length === 1 ? '1 pendência aberta' : `${abertas.length} pendências abertas`,
       acoes: (
         <Botao variante="secundario" compacto onClick={() => irPara('pendencias')}>
           Ver pendências
@@ -209,8 +207,14 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
               <div>
                 <h2 id="proximo-passo" className={css.passoTitulo}>
                   {passo.alerta && <Icone nome="alerta" tamanho={18} />} {passo.titulo}
+                  {proxima && (
+                    <time dateTime={`${proxima.data}T${proxima.hora}`} className={css.horario}>
+                      {proxima.data === hoje ? proxima.hora : formatarDataHoraRelativa(proxima.data, proxima.hora, hoje)}
+                    </time>
+                  )}
                 </h2>
                 {passo.texto && <p className={css.passoTexto}>{passo.texto}</p>}
+                {montadorVisita && <div className={css.responsavel}><NomeMontador selo nome={montadorVisita} /></div>}
               </div>
               {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
             </section>
