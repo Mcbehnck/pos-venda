@@ -27,6 +27,10 @@ Use textos curtos em português brasileiro, dirigidos à equipe da loja. Mantenh
 
 ### Hoje
 
+Exibir somente períodos com visitas. Sem visitas de hoje em diante, reunir o aviso em uma faixa e usar duas colunas no computador se não houver atrasos. Destacar contagens que exigem ação. Na semana, disponibilidade significa não ter visita atribuída no dia.
+
+Após amanhã, exibir até cinco visitas. Mostrar obras não concluídas sem visita pendente, as três pendências abertas mais antigas e as cinco últimas movimentações registradas entre visitas feitas, fotos e resoluções. A barra de status é visual e tem legenda com contagens. De segunda a sábado, mostrar visitas e montadores cadastrados sem visitas no dia.
+
 Número "Visitas atrasadas" é tocável quando há atrasos: com uma, abre a obra dela; com várias, desce até a lista Atrasadas.
 
 Visitas no Hoje (atrasadas, hoje, amanhã), sempre em três linhas: cliente; nome completo da visita; quem faz a visita (selo do montador ou selo neutro "Equipe da loja"). Sem bairro.

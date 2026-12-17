@@ -1,8 +1,9 @@
+import { ResumoStatus } from '../../interface/ResumoStatus';
 import { useComputador } from '../../app/tela';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
-import { NOME_STATUS, ORDEM_STATUS, type Status } from '../../dominio/status';
+import { NOME_STATUS, type Status } from '../../dominio/status';
 import { formatarDataHoraRelativa, formatarDataRelativa } from '../../dominio/datas';
 import { iniciais } from '../../dominio/texto';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -94,19 +95,6 @@ function ListaObras({ obras, d, hoje, ativa }: { obras: ResumoObra[]; d: DadosLo
         </li>
       ))}
     </ul>
-  );
-}
-
-function ResumoStatus({ contagem }: { contagem: Record<Status, number> }) {
-  const segmentos = ORDEM_STATUS.filter((s) => contagem[s] > 0);
-  const descricao = segmentos.map((s) => `${NOME_STATUS[s]}: ${contagem[s]}`).join(', ');
-  return (
-    <div className={css.barra} role="img" aria-label={descricao || 'Nenhuma obra'}>
-      {segmentos.map((s) => (
-        <span key={s} style={{ flexGrow: contagem[s], background: `var(--status-${s})` }} />
-      ))}
-      {segmentos.length === 0 && <span style={{ flexGrow: 1, background: 'var(--cor-superficie-2)' }} />}
-    </div>
   );
 }
 

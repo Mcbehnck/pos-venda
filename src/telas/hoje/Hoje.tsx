@@ -1,9 +1,10 @@
+import { AgendaSemana, Acompanhamento, Atividade } from './ResumoHoje';
 import { useComputador } from '../../app/tela';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
-import { dataDoCarimbo, formatarDataRelativa, deData, somarDias } from '../../dominio/datas';
+import { dataDoCarimbo, formatarData, formatarDataRelativa, deData, somarDias } from '../../dominio/datas';
 import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
 import { linkWhatsapp } from '../../dominio/mascaras';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -66,6 +67,8 @@ export default function Hoje() {
   const atrasadas = naoFeitas.filter((v) => v.data < hoje);
   const deHoje = dados.visitas.filter((v) => v.data === hoje);
   const deAmanha = naoFeitas.filter((v) => v.data === amanha);
+  const proximas = naoFeitas.filter((v) => v.data > amanha).slice(0, 5);
+  const agendaLivre = !deHoje.length && !deAmanha.length && !proximas.length;
   const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => b.aberta_em.localeCompare(a.aberta_em));
   const limite = somarDias(hoje, -6);
   const fotos7 = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) >= limite);
@@ -129,7 +132,7 @@ export default function Hoje() {
     return (
       <li key={v.id} className={css.linha}>
         <Link to={`/obras/${v.obra_id}`} className={css.linhaLink}>
-          <span className={[css.hora, 'tabular'].join(' ')}>{v.hora}</span>
+          <span className={[css.hora, 'tabular'].join(' ')}>{v.data > amanha && <small className={css.data}>{formatarData(v.data).slice(0, 5)}</small>}{v.hora}</span>
           <span className={css.linhaTextos}>
             <span className={css.cliente}>{c?.nome}</span>
             {detalheVisita(v, dados)}
@@ -193,12 +196,26 @@ export default function Hoje() {
           </ul>
         </Secao>
       )}
-      <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length}>
-        {deHoje.length === 0 ? <div className={css.vazio}><Icone nome="hoje" tamanho={28} /><strong>Agenda livre hoje</strong></div> : <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>}
-      </Secao>
-      <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
-        {deAmanha.length === 0 ? <div className={css.vazio}><Icone nome="calendario" tamanho={28} /><strong>Agenda livre amanhã</strong></div> : <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>}
-      </Secao>
+      {agendaLivre && (
+        <section className={css.vazio} aria-label="Agenda">
+          <Icone nome="calendario" tamanho={24} /><strong>Sem visitas agendadas de hoje em diante</strong>
+        </section>
+      )}
+      {deHoje.length > 0 && (
+        <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length}>
+          <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>
+        </Secao>
+      )}
+      {deAmanha.length > 0 && (
+        <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
+          <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>
+        </Secao>
+      )}
+      {proximas.length > 0 && (
+        <Secao titulo="Próximas visitas" id="proximas">
+          <ul className={css.lista}>{proximas.map((v) => linhaVisita(v, false))}</ul>
+        </Secao>
+      )}
     </>
   );
 
@@ -253,11 +270,15 @@ export default function Hoje() {
   return (
     <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />} largura="ampla">
       <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>
-      <div className={css.painel}>
+      <div className={css.painel} data-livre={agendaLivre && !atrasadas.length || undefined}>
         <div className={css.areaNumeros}>{numeros}</div>
         <div className={css.areaAgenda}>{agenda}</div>
-        <div className={css.areaPendencias}>{lateral}</div>
-        <div className={css.areaFotos}>{fotos}</div>
+        <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
+          {lateral}
+          <Acompanhamento dados={dados} abertas={abertas} hoje={hoje} />
+        </div>
+        <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
+        <div className={css.semana}><AgendaSemana dados={dados} hoje={hoje} /></div>
       </div>
       <Suspense fallback={null}>
         {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
