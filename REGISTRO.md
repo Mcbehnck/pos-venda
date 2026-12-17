@@ -5,7 +5,7 @@
 Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes
-- 2026-12-17 · Codex · `codex/azul-topus` — Azul #326FEA da logo nos dois temas, abertura, ações, montagem e avatares. Índigo e azul compartilham uma opção sem alterar registros. 73 testes, typecheck e build local passaram. Playwright em 393 e 1440 px nos dois temas. Contraste branco sobre azul 4,57:1. Texto azul pequeno em cinza pode ficar abaixo de 4,5:1. Revisão manual sem skills de design.
+- 2026-12-17 · Codex · `codex/azul-topus` — Azul #326FEA da logo nos dois temas, abertura, ações, montagem e avatares. Índigo e azul compartilham uma opção sem alterar registros. 73 testes, typecheck e build local passaram. Marca completa no cabeçalho com o mesmo símbolo da abertura. Playwright em seis larguras de 360 a 1440 px nos dois temas. Contraste branco sobre azul 4,57:1. Texto azul pequeno em cinza pode ficar abaixo de 4,5:1. Revisão manual sem skills de design.
 - 2026-12-17 · Codex · `codex/hoje-e-recarga` — Removida a agenda semanal da Hoje. Abertura a cada carregamento e ícones azuis do navegador e PWA. Passaram 73 testes, typecheck e build local. Chromium com recarga, reabertura, movimento reduzido e Hoje em duas larguras. Conferidos manifesto e cache. Revisão manual sem skills de design ou aparelho físico.
 
 - 2026-12-17 · Codex · `codex/simbolo-abertura` — T da abertura no azul do ícone iOS em ambos os temas. Passaram 73 testes, typecheck, build local e conferência em Chromium móvel simulado com recarga. Revisão manual sem skills de design ou iPhone físico.

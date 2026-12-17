@@ -1,8 +1,18 @@
 import css from './acesso.module.css';
 
+export function SimboloTopus({ compacto = false }: { compacto?: boolean }) {
+  return (
+    <svg width={compacto ? 32 : 52} height={compacto ? 28 : 46} viewBox="270 340 710 628" fill="var(--azul-topus)" aria-hidden="true">
+      <path d="M302 362.5H948Q968 362.5 968 383V445C968 482 942 510 908 510H302Q282 510 282 489V383Q282 362.5 302 362.5Z" />
+      <path d="M694 536Q697 536 697 539V928Q697 945.5 679 945.5H519Q501.5 945.5 501.5 928V707C501.5 614 582 536 675 536Z" />
+    </svg>
+  );
+}
+
 export function MarcaProduto({ compacta = false }: { compacta?: boolean }) {
   return (
     <div className={compacta ? css.marcaCompacta : css.marca}>
+      {compacta && <SimboloTopus compacto />}
       <svg
         className={css.logotipoTopus}
         role="img"
