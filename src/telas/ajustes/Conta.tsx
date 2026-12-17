@@ -41,7 +41,7 @@ export default function Conta() {
     <Pagina titulo="Conta" voltar={computador ? undefined : '/ajustes'} largura={computador ? 'ampla' : 'normal'}>
       <div className={css.duasColunas}>
         <div>
-          <Secao titulo="Seu nome">
+          <Secao titulo="Perfil">
             <div className={css.formulario}>
               <Campo rotulo="Nome" autoComplete="name" valor={nome} onMudar={setNome} erro={salvarNome.erro} />
               <div>
@@ -60,8 +60,7 @@ export default function Conta() {
                 </Botao>
               </div>
             </div>
-          </Secao>
-          <Secao titulo="Cor do avatar">
+            <h3 className={css.avatarTitulo}>Cor do avatar</h3>
             <div role="radiogroup" aria-label="Cor do avatar" className={css.cores}>
               {NOMES_COR.map((n, i) => n && (
                 <button
@@ -86,7 +85,7 @@ export default function Conta() {
         </div>
         <div>
           <Secao titulo="E-mail">
-            <p>{usuario.email}</p>
+            <p className={css.emailConta}>{usuario.email}</p>
           </Secao>
           <Secao titulo="Alterar senha">
             <form
