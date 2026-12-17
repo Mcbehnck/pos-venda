@@ -1,0 +1,54 @@
+.abertura {
+  --duracao: 1.2s;
+  --deslize: cubic-bezier(.22, .72, .22, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  animation: revelarApp var(--duracao) ease-in-out both;
+}
+
+.conjunto {
+  display: flex;
+  align-items: center;
+  animation: deslocar var(--duracao) var(--deslize) both;
+}
+
+/* O recorte acompanha o T. O nome desliza de dentro dele para a direita. */
+.recorte {
+  overflow: hidden;
+}
+
+.nome {
+  padding-left: 12px;
+  animation: revelarNome var(--duracao) var(--deslize) both;
+}
+
+.nome > div {
+  margin: 0;
+}
+
+@keyframes deslocar {
+  0%, 74% { opacity: 1; }
+  87%, 100% { opacity: 0; }
+  0%, 16% { transform: translateX(calc(50% - 26px)); }
+  66%, 100% { transform: translateX(0); }
+}
+
+@keyframes revelarNome {
+  0%, 16% { transform: translateX(-100%); }
+  66%, 100% { transform: translateX(0); }
+}
+
+@keyframes revelarApp {
+  0%, 87% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura { display: none; }
+}

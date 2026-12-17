@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/abertura-topus` — Abertura de 1,2 s em CSS por sessão de aba, com movimento reduzido respeitado. 73 testes, typecheck e build de demonstração passaram. Chromium móvel simulado em claro e escuro, recarga e nova abertura offline. Falta validar no aparelho após o merge.
+
 - 2026-12-17 · Codex · `codex/telas-internas` — Telas internas e painéis carregados na abertura. Fotos e ZIP seguem sob demanda. 73 testes, typecheck e build de demonstração passaram. Chromium móvel offline reproduziu a tela vazia em cinco rotas antes e nenhuma depois. Entrada cresce 24,5 kB com gzip. Conferir no celular após o merge.
 
 - 2026-12-17 · Codex · `codex/abas-celular` — Abas principais carregadas na abertura. Chromium móvel offline mostrou o estado vazio em quatro abas antes e nenhuma depois. 73 testes, typecheck e build de demonstração passaram. Acréscimo de 22 kB compactados na entrada. Conferir no aparelho após o merge.
