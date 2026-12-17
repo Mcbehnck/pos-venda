@@ -5,6 +5,8 @@
 Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes
+- 2026-12-17 · Codex · `codex/simbolo-abertura` — T da abertura no azul do ícone iOS em ambos os temas. Passaram 73 testes, typecheck, build local e conferência em Chromium móvel simulado com recarga. Revisão manual sem skills de design ou iPhone físico.
+
 
 - 2026-12-17 · Codex · `codex/abertura-topus` — Abertura de 1,2 s em CSS por sessão de aba, com movimento reduzido respeitado. 73 testes, typecheck e build de demonstração passaram. Chromium móvel simulado em claro e escuro, recarga e nova abertura offline. Falta validar no aparelho após o merge.
 
