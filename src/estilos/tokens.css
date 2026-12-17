@@ -131,3 +131,15 @@
   --status-assistencia: #eb6263;
   --status-concluida: #008a17;
 }
+
+/* Superfícies do computador com um leve tom azulado. */
+@media (min-width: 900px) {
+  [data-tema='escuro'] {
+    --cor-fundo: #191a21;
+    --cor-superficie: #22232c;
+    --cor-superficie-2: #2d2f3b;
+    --cor-superficie-3: #393c4b;
+    --cor-linha: #353743;
+    --cor-texto-2: #b5b7c6;
+  }
+}

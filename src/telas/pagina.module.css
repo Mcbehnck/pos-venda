@@ -143,7 +143,7 @@
 }
 
 @media (min-width: 900px) {
- .topo, .pagina[data-largura='larga'] .topo, .pagina[data-largura='total'] .topo { padding: var(--esp-4) var(--esp-5); background: var(--cor-superficie); margin-bottom: var(--esp-grupos); }
+ .topo, .pagina[data-largura='larga'] .topo, .pagina[data-largura='total'] .topo { padding: var(--esp-4) var(--esp-5); background: transparent; margin-bottom: var(--esp-2); }
  .corpo, .pagina[data-largura='larga'] .corpo, .pagina[data-largura='total'] .corpo, .pagina[data-largura='ampla'] .corpo { padding-inline: var(--esp-5); }
 }
 
@@ -162,3 +162,18 @@
   gap: var(--esp-2) var(--esp-3);
 }
 .titulos[data-selo] h1 { overflow-wrap: anywhere; }
+
+@media (min-width: 900px) {
+  .pagina[data-largura] .topo[data-abertura] {
+    padding-block: var(--esp-6) var(--esp-5);
+    margin-bottom: 0;
+  }
+  .data { font: var(--tipo-apoio); font-weight: 600; color: var(--cor-texto-2); margin-bottom: var(--esp-1); }
+  .topo[data-abertura] .titulo {
+    font-size: clamp(32px, 3vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
