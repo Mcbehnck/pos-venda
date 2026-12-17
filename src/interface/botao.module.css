@@ -26,8 +26,7 @@
   color: var(--marca-acao-texto);
 }
 .secundario {
-  background: var(--cor-superficie);
-  border-color: var(--cor-borda-campo);
+  background: var(--cor-controle);
   color: var(--cor-texto);
 }
 .fantasma {
@@ -44,7 +43,7 @@
 }
 .fantasma:hover:not([aria-disabled]),
 .secundario:hover:not([aria-disabled]) {
-  background: var(--cor-superficie-2);
+  background: var(--cor-controle-hover);
 }
 .botao[aria-disabled]:not([aria-busy]),
 .icone[aria-disabled] {
@@ -93,9 +92,7 @@
   border: 1px solid transparent;
   border-radius: var(--raio-2);
 }
-.icone.secundario {
-  border-color: var(--cor-borda-campo);
-}
+
 
 .botao { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .botao > svg { flex-shrink: 0; }

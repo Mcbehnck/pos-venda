@@ -15,9 +15,9 @@
 }
 /* celular: lista; cada obra é uma linha com a capa pequena */
 .grade {
-  border-radius: var(--raio-2);
+  border-radius: var(--raio-cartao);
   background: var(--cor-superficie);
-  border: 1px solid var(--cor-linha);
+  border: 0;
   overflow: hidden;
 }
 .grade > li + li {
@@ -116,14 +116,13 @@
     gap: 0;
     height: 100%;
     padding: 0;
-    border: 1px solid var(--cor-linha);
-    border-radius: var(--raio-2);
+    border: 0;
+    border-radius: var(--raio-cartao);
     background: var(--cor-superficie);
     overflow: hidden;
   }
   .bloco:hover {
-    background: var(--cor-superficie);
-    border-color: var(--cor-borda-campo);
+    background: var(--cor-controle);
   }
   .capa {
     width: 100%;
@@ -162,7 +161,7 @@
   align-items: center;
   gap: var(--esp-2);
   padding: var(--esp-3);
-  border-radius: var(--raio-2);
+  border-radius: var(--raio-cartao);
   background: var(--cor-superficie-2);
   margin-bottom: var(--esp-3);
 }
@@ -200,17 +199,17 @@
 /* fila de envio */
 .lista {
   margin-top: var(--esp-3);
-  border-radius: var(--raio-2);
+  border-radius: var(--raio-cartao);
   background: var(--cor-superficie);
-  border: 1px solid var(--cor-linha);
+  border: 0;
 }
 .lista > li + li {
   border-top: 1px solid var(--cor-linha);
 }
 
-.grade, .lista { border-radius: var(--raio-3); }
+.grade, .lista { border-radius: var(--raio-cartao); }
 .textos { gap: var(--esp-1); }
-@media (min-width: 900px) { .bloco { border-radius: var(--raio-3); } }
+@media (min-width: 900px) { .bloco { border-radius: var(--raio-cartao); } }
 
 @media (min-width: 900px) { .grade { grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: var(--esp-3); } .capa { aspect-ratio: 16 / 10; } .camera { opacity: 1; } .textos { padding: var(--esp-3); } }
 

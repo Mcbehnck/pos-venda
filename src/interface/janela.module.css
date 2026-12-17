@@ -77,7 +77,7 @@
 .fundo[data-formato='alerta'] .caixa {
   width: 100%;
   max-width: 440px;
-  border-radius: var(--raio-3);
+  border-radius: var(--raio-janela);
   box-shadow: var(--sombra-1);
   animation: escalar var(--mov-rapido) var(--curva);
 }
@@ -90,7 +90,7 @@
 }
 .fundo[data-formato='alerta'] .rodape {
   border-top: 0;
-  border-radius: 0 0 var(--raio-3) var(--raio-3);
+  border-radius: 0 0 var(--raio-janela) var(--raio-janela);
   flex-wrap: wrap-reverse;
 }
 .fundo[data-formato='tela'] .caixa {
@@ -109,15 +109,15 @@
     max-width: 100%;
     height: auto;
     max-height: min(880px, 100%);
-    border-radius: var(--raio-3);
+    border-radius: var(--raio-janela);
     box-shadow: var(--sombra-1);
     animation: escalar var(--mov-rapido) var(--curva);
   }
   .fundo[data-formato='painel'] .cabecalho {
-    border-radius: var(--raio-3) var(--raio-3) 0 0;
+    border-radius: var(--raio-janela) var(--raio-janela) 0 0;
   }
   .fundo[data-formato='painel'] .rodape {
-    border-radius: 0 0 var(--raio-3) var(--raio-3);
+    border-radius: 0 0 var(--raio-janela) var(--raio-janela);
   }
   .fundo[data-formato='folha'],
   .fundo[data-formato='central'] {
@@ -130,7 +130,7 @@
     width: 480px;
     height: auto;
     max-height: 80vh;
-    border-radius: var(--raio-3);
+    border-radius: var(--raio-janela);
     box-shadow: var(--sombra-1);
     animation: escalar var(--mov-rapido) var(--curva);
   }
@@ -145,7 +145,7 @@
   }
   .fundo[data-formato='folha'] .rodape,
   .fundo[data-formato='central'] .rodape {
-    border-radius: 0 0 var(--raio-3) var(--raio-3);
+    border-radius: 0 0 var(--raio-janela) var(--raio-janela);
   }
 }
 
@@ -191,7 +191,7 @@
 }
 
 .titulo { letter-spacing: -0.015em; }
-@media (min-width: 900px) { .fundo:not([data-formato='tela']) .caixa { border: 1px solid var(--cor-linha); } .corpo { padding: var(--esp-5); } .cabecalho { padding-left: var(--esp-5); } .rodape { padding-inline: var(--esp-5); } }
+@media (min-width: 900px) { .corpo { padding: var(--esp-5); } .cabecalho { padding-left: var(--esp-5); } .rodape { padding-inline: var(--esp-5); } }
 
 .caixa, .corpo { min-width: 0; min-height: 0; }
 .rodape { flex-wrap: wrap; }
