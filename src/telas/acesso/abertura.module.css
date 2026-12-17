@@ -8,7 +8,6 @@
   place-items: center;
   overflow: hidden;
   background: var(--cor-fundo);
-  color: var(--cor-texto);
   animation: revelarApp var(--duracao) ease-in-out both;
 }
 
