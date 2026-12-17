@@ -16,7 +16,6 @@
   min-height: 52px;
   padding: var(--esp-3);
   border: 1px solid transparent;
-  border-bottom-color: var(--cor-borda-campo);
   border-radius: var(--raio-2);
   background: var(--cor-controle);
   color: var(--cor-texto);
