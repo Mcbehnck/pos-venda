@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/hoje-rodada-2` — Hoje com oito fotos recentes, expansão da galeria, acesso à Agenda e ações alinhadas no celular. 73 testes, typecheck e build passaram. Chromium em seis larguras e dois temas, dados locais cheios e vazios simulados. Revisão manual sem skills de design ou aparelho físico.
+
 - 2026-12-17 · Codex · `codex/refino-ajustes` — Ajustes com grupos e totais no celular, colunas de contatos, busca com contagem e perfil unificado. 73 testes, typecheck e build passaram. Playwright local em seis larguras nos dois temas. Revisão manual sem skills de design ou aparelho físico.
 
 - 2026-12-17 · Codex · `codex/refino-agenda` — Agenda com contagens diárias, cartões semanais compactos e horário à esquerda na visão diária. 73 testes, typecheck e build passaram. Playwright local em seis larguras nos dois temas. Revisão manual sem skills de design ou aparelho físico.
