@@ -1,3 +1,4 @@
+import { useAtualizacao } from './pwa';
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation, useRouteError } from 'react-router';
 import { ehArquivoAntigo, recarregarParaVersaoNova } from './versaoNova';
@@ -86,11 +87,22 @@ function AvisoDeRecusas() {
   return null;
 }
 
+function AvisoDeAtualizacao() {
+  const estado = useAtualizacao();
+  const mostrar = useAvisos();
+  useEffect(() => {
+    if (estado === 'pronta') mostrar('Nova versão disponível em Ajustes → Sobre o app.');
+    if (estado === 'abas') mostrar('Para atualizar, feche as outras abas do Topus.');
+  }, [estado, mostrar]);
+  return null;
+}
+
 export function App() {
   return (
     <ProvedorSessao>
       <ProvedorAvisos>
         <AvisoDeRecusas />
+        <AvisoDeAtualizacao />
         <RouterProvider router={rotas} />
       </ProvedorAvisos>
     </ProvedorSessao>
