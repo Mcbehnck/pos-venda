@@ -5,7 +5,7 @@
 Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes
-- 2026-12-17 · Codex · `codex/alinha-hoje` — Marca alinhada à esquerda no celular e ícones de estados vazios da Hoje com 24 px. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras com dados locais e revisão manual sem skills de design. Falta conferir no iPhone físico.
+- 2026-12-17 · Codex · `codex/alinha-hoje` — Marca alinhada à esquerda no celular e ícones de estados vazios da Hoje com 24 px. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras com dados locais e revisão manual sem skills de design. Marca SVG incorporada com a cor do texto do tema. Conferidos os dois temas com pageshow simulado. Falta conferir no iPhone físico.
 
 - 2026-12-17 · Codex · `codex/topus-sem-simbolo` — Apenas o nome Topus na entrada e no cabeçalho, com ícones externos preservados. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras nos dois temas e conferência da marca compacta. Revisão manual sem skills de design.
 
