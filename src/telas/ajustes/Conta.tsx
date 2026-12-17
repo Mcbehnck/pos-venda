@@ -83,11 +83,11 @@ export default function Conta() {
             {(loja.logo_clara || loja.logo_escura) && <LogoLoja />}
             <p style={{ overflowWrap: 'anywhere' }}>{loja.nome}</p>
           </Secao>
+        </div>
+        <div>
           <Secao titulo="E-mail">
             <p>{usuario.email}</p>
           </Secao>
-        </div>
-        <div>
           <Secao titulo="Alterar senha">
             <form
               className={css.formulario}
@@ -115,11 +115,13 @@ export default function Conta() {
               </div>
             </form>
           </Secao>
-          <Secao titulo="Sair">
-            <Botao variante="secundario" icone="sair" onClick={() => void sair()}>
-              Sair
-            </Botao>
-          </Secao>
+          {!computador && (
+            <Secao titulo="Sair">
+              <Botao variante="secundario" icone="sair" onClick={() => void sair()}>
+                Sair
+              </Botao>
+            </Secao>
+          )}
         </div>
       </div>
     </Pagina>
