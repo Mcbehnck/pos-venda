@@ -21,8 +21,8 @@ export function MarcaProduto({ compacta = false }: { compacta?: boolean }) {
         preserveAspectRatio="xMinYMid meet"
         fill="currentColor"
         fillRule="evenodd"
-        width={compacta ? 97 : 153}
-        height={compacta ? 32 : 50}
+        width={compacta ? 114 : 153}
+        height={compacta ? 37 : 50}
       >
           <path d="M735 238H920Q922.5 238 922.5 241V271Q922.5 273.5 920 273.5H849.5V451Q849.5 454 847 454H811Q808 454 808 451V273.5H735Q732 273.5 732 271V241Q732 238 735 238Z"/>
           <path d="M1001 283C1053 283 1093.5 318 1093.5 370S1053 457 1001 457 908.5 422 908.5 370 949 283 1001 283ZM1001 314C971 314 949 338 949 370S971 423.5 1001 423.5 1052.5 402 1052.5 370 1031 314 1001 314Z"/>
