@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/marca-topus` — Marca e ícones vetorizados pelas referências enviadas. Faixa azul nos dois temas. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras na entrada e verificação da marca compacta. Conferidos manifesto e cache. Sem skills de design ou teste em aparelho físico. Próximo passo é revisar a prévia.
+
 - 2026-12-17 · Codex · `codex/atualizacao-pwa` — Verificação ao abrir, voltar ao app e reconectar. Recarga automática antes de interagir e confirmação em Ajustes → Sobre o app depois disso. 73 testes, typecheck, build de demonstração e Playwright no Chromium móvel simulado passaram. Falta validar no aparelho após o merge.
 
 - 2026-12-17 · Codex · PR #23 (em revisão, baseado no PR #22) — Cor azul fixa no lugar da cor configurável por loja, conforme pedido do dono. Azul escuro no tema claro e azul claro no escuro; removida aplicação dinâmica da cor da loja na sessão. Passaram 73 testes, typecheck e build de demonstração. Próximo passo: revisar o preview atualizado e fazer merge após o PR #22.
