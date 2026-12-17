@@ -1,6 +1,6 @@
 import { ResumoStatus } from '../../interface/ResumoStatus';
 import { useComputador } from '../../app/tela';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
 import { NOME_STATUS, type Status } from '../../dominio/status';
@@ -18,9 +18,8 @@ import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
 import css from './obras.module.css';
-
-const PainelFiltros = lazy(() => import('./PainelFiltros'));
-const Obra = lazy(() => import('../obra/Obra'));
+import PainelFiltros from './PainelFiltros';
+import Obra from '../obra/Obra';
 
 const ALTURA_LINHA = 96;
 const VIRTUAL_ACIMA_DE = 100;
@@ -118,9 +117,7 @@ export default function Obras() {
   // celular e computador estreito: a obra abre em página própria
   if (id) {
     return (
-      <Suspense fallback={null}>
-        <Obra id={id} />
-      </Suspense>
+      <Obra id={id} />
     );
   }
 
@@ -186,9 +183,7 @@ export default function Obras() {
         <ListaObras obras={lista} d={dados} hoje={hoje} ativa={id} />
       )}
       {painel && dados && (
-        <Suspense fallback={null}>
-          <PainelFiltros dados={dados} filtros={filtros} busca={busca} hoje={hoje} aplicar={setFiltros} onFechar={() => setPainel(false)} />
-        </Suspense>
+        <PainelFiltros dados={dados} filtros={filtros} busca={busca} hoje={hoje} aplicar={setFiltros} onFechar={() => setPainel(false)} />
       )}
     </>
   );

@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/telas-internas` — Telas internas e painéis carregados na abertura. Fotos e ZIP seguem sob demanda. 73 testes, typecheck e build de demonstração passaram. Chromium móvel offline reproduziu a tela vazia em cinco rotas antes e nenhuma depois. Entrada cresce 24,5 kB com gzip. Conferir no celular após o merge.
+
 - 2026-12-17 · Codex · `codex/abas-celular` — Abas principais carregadas na abertura. Chromium móvel offline mostrou o estado vazio em quatro abas antes e nenhuma depois. 73 testes, typecheck e build de demonstração passaram. Acréscimo de 22 kB compactados na entrada. Conferir no aparelho após o merge.
 
 - 2026-12-17 · Codex · `codex/alinha-hoje` — Marca alinhada à esquerda no celular e ícones de estados vazios da Hoje com 24 px. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras com dados locais e revisão manual sem skills de design. Marca SVG incorporada com a cor do texto do tema. Conferidos os dois temas com pageshow simulado. Falta conferir no iPhone físico.

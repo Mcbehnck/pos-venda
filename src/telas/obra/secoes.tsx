@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type { Foto, Id, Obra } from '../../dominio/tipos';
 import { etapa, TOTAL_ETAPAS } from '../../dominio/etapas';
@@ -27,11 +27,10 @@ import type { Abrir } from './Obra';
 import { NomeMontador } from '../../interface/Montador';
 import css from './obra.module.css';
 import cssForm from '../formulario.module.css';
-
-const Visualizador = lazy(() => import('./Visualizador'));
-const NovaPendencia = lazy(() => import('../paineis/NovaPendencia'));
-const EditarAmbientes = lazy(() => import('../paineis/EditarAmbientes'));
-const EnviarFotos = lazy(() => import('../paineis/EnviarFotos'));
+import Visualizador from './Visualizador';
+import NovaPendencia from '../paineis/NovaPendencia';
+import EditarAmbientes from '../paineis/EditarAmbientes';
+import EnviarFotos from '../paineis/EnviarFotos';
 
 /* ---------- Fotos ---------- */
 
@@ -161,10 +160,8 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
           </section>
         ))
       )}
-      <Suspense fallback={null}>
-        {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
-        {soltas && <EnviarFotos obraId={obraId} ambienteId={filtro ?? undefined} arquivosIniciais={soltas} onFechar={() => setSoltas(null)} />}
-      </Suspense>
+      {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
+      {soltas && <EnviarFotos obraId={obraId} ambienteId={filtro ?? undefined} arquivosIniciais={soltas} onFechar={() => setSoltas(null)} />}
     </div>
   );
 }
@@ -312,7 +309,7 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
           })}
         </ul>
       )}
-      <Suspense fallback={null}>{nova && <NovaPendencia obraId={obraId} onFechar={() => setNova(false)} />}</Suspense>
+      {nova && <NovaPendencia obraId={obraId} onFechar={() => setNova(false)} />}
     </>
   );
 }
@@ -343,7 +340,7 @@ export function SecaoAmbientes({ obraId }: { obraId: Id }) {
           </li>
         ))}
       </ol>
-      <Suspense fallback={null}>{editar && <EditarAmbientes obraId={obraId} onFechar={() => setEditar(false)} />}</Suspense>
+      {editar && <EditarAmbientes obraId={obraId} onFechar={() => setEditar(false)} />}
     </>
   );
 }

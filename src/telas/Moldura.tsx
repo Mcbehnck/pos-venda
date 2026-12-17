@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { SeletorTema } from '../interface/SeletorTema';
 import { NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router';
 import { useSessaoAtiva } from '../app/sessao';
@@ -10,9 +10,8 @@ import { BarraConexao, resumoFila } from '../interface/BarraConexao';
 import { ContextoAcoes, type AcoesGlobais } from './acoes';
 import { MarcaProduto } from './acesso/MarcaProduto';
 import css from './moldura.module.css';
-
-const BuscaGlobal = lazy(() => import('./busca/BuscaGlobal'));
-const EnviarFotos = lazy(() => import('./paineis/EnviarFotos'));
+import BuscaGlobal from './busca/BuscaGlobal';
+import EnviarFotos from './paineis/EnviarFotos';
 
 const ITENS: { para: string; nome: string; icone: NomeIcone; fim?: boolean }[] = [
   { para: '/', nome: 'Hoje', icone: 'hoje', fim: true },
@@ -138,10 +137,8 @@ export function Moldura() {
             </ul>
           </nav>
         </div>
-        <Suspense fallback={null}>
-          {busca && <BuscaGlobal onFechar={() => setBusca(false)} />}
-          {envio && <EnviarFotos obraId={envio.obraId} ambienteId={envio.ambienteId} onFechar={() => setEnvio(null)} />}
-        </Suspense>
+        {busca && <BuscaGlobal onFechar={() => setBusca(false)} />}
+        {envio && <EnviarFotos obraId={envio.obraId} ambienteId={envio.ambienteId} onFechar={() => setEnvio(null)} />}
       </ContextoAcoes.Provider>
     </ProvedorDadosLoja>
   );
