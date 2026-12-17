@@ -1,6 +1,6 @@
 import { AgendaSemana, Acompanhamento, Atividade } from './ResumoHoje';
 import { useComputador } from '../../app/tela';
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
@@ -21,10 +21,9 @@ import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
 import { MarcaProduto } from '../acesso/MarcaProduto';
 import css from './hoje.module.css';
-
-const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
-const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
-const Visualizador = lazy(() => import('../obra/Visualizador'));
+import VisitaFeita from '../paineis/VisitaFeita';
+import AgendarVisita from '../paineis/AgendarVisita';
+import Visualizador from '../obra/Visualizador';
 
 /** Visita no Hoje, sempre no mesmo padrão (o cliente vem antes): nome completo da visita embaixo e, na linha de baixo,
     quem faz a visita (o montador em selo; sem montador, a Equipe da loja). */
@@ -280,11 +279,9 @@ export default function Hoje() {
         <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
         <div className={css.semana}><AgendaSemana dados={dados} hoje={hoje} /></div>
       </div>
-      <Suspense fallback={null}>
-        {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
-        {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
-        {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
-      </Suspense>
+      {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
+      {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
+      {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
     </Pagina>
   );
 }

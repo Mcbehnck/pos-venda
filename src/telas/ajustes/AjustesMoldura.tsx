@@ -1,9 +1,7 @@
-import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { useComputador } from '../../app/tela';
 import { useContagensGerais } from '../../dados/consultas/dadosLoja';
 import { Icone, type NomeIcone } from '../../interface/Icone';
-import { Carregando } from '../Carregando';
 import { useSair } from './Ajustes';
 import { repo } from '../../app/repositorio';
 import css from './ajustes.module.css';
@@ -59,9 +57,7 @@ export default function AjustesMoldura() {
         </button>
       </nav>
       <div className={css.painelAjustes}>
-        <Suspense fallback={<Carregando />}>
-          <Outlet />
-        </Suspense>
+        <Outlet />
       </div>
     </div>
   );

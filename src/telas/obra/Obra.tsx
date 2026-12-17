@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { Navigate } from 'react-router';
 import type { Id, TipoVisita, Visita } from '../../dominio/tipos';
 import { situacaoEtapas, tipoSugerido, proximaVisita, type SituacaoEtapa } from '../../dominio/visitas';
@@ -19,9 +19,8 @@ import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { SecaoAmbientes, SecaoDados, SecaoFotos, SecaoPendencias, SecaoVisitas } from './secoes';
 import css from './obra.module.css';
-
-const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
-const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
+import AgendarVisita from '../paineis/AgendarVisita';
+import VisitaFeita from '../paineis/VisitaFeita';
 
 type Aba = 'fotos' | 'visitas' | 'pendencias' | 'ambientes' | 'dados';
 const ABAS: { id: Aba; nome: string }[] = [
@@ -271,10 +270,8 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           </div>
         </div>
       </div>
-      <Suspense fallback={null}>
-        {abrir?.tipo === 'agendar' && <AgendarVisita obraId={id} tipo={abrir.tipoVisita} visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}
-        {abrir?.tipo === 'feita' && <VisitaFeita visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}
-      </Suspense>
+      {abrir?.tipo === 'agendar' && <AgendarVisita obraId={id} tipo={abrir.tipoVisita} visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}
+      {abrir?.tipo === 'feita' && <VisitaFeita visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}
     </Pagina>
   );
 }

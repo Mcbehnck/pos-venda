@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Id, Visita } from '../../dominio/tipos';
 import { agendaDoDia } from '../../dominio/agenda';
@@ -16,9 +16,8 @@ import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
 import css from './agenda.module.css';
-
-const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
-const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
+import AgendarVisita from '../paineis/AgendarVisita';
+import VisitaFeita from '../paineis/VisitaFeita';
 
 const EQUIPE = 'Equipe da loja';
 
@@ -238,18 +237,16 @@ export default function Agenda() {
           onFechar={() => setPedido(null)}
         />
       )}
-      <Suspense fallback={null}>
-        {editar && <AgendarVisita obraId={editar.obra_id} visitaId={editar.id} onFechar={() => setEditar(null)} />}
-        {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
-        {obraEscolhida && (
-          <AgendarVisita
-            obraId={obraEscolhida.obraId}
-            doMontador={obraEscolhida.pedido.montadorId ? obraEscolhida.pedido : undefined}
-            data={obraEscolhida.pedido.data}
-            onFechar={() => setObraEscolhida(null)}
-          />
-        )}
-      </Suspense>
+      {editar && <AgendarVisita obraId={editar.obra_id} visitaId={editar.id} onFechar={() => setEditar(null)} />}
+      {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
+      {obraEscolhida && (
+        <AgendarVisita
+          obraId={obraEscolhida.obraId}
+          doMontador={obraEscolhida.pedido.montadorId ? obraEscolhida.pedido : undefined}
+          data={obraEscolhida.pedido.data}
+          onFechar={() => setObraEscolhida(null)}
+        />
+      )}
     </Pagina>
   );
 }

@@ -1,5 +1,5 @@
 import { useAtualizacao } from './pwa';
-import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation, useRouteError } from 'react-router';
 import { ehArquivoAntigo, recarregarParaVersaoNova } from './versaoNova';
 import { ProvedorSessao, useSessao } from './sessao';
@@ -7,23 +7,22 @@ import { ProvedorAvisos, useAvisos } from './avisos';
 import { aoRecusar } from '../dados/eventos';
 import { Moldura } from '../telas/Moldura';
 import { Carregando } from '../telas/Carregando';
-// As abas principais ficam prontas antes do primeiro toque, inclusive ao reabrir offline.
+// As telas de navegação ficam prontas antes do primeiro toque, inclusive ao reabrir offline.
 import Hoje from '../telas/hoje/Hoje';
 import Obras from '../telas/obras/Obras';
 import Fotos from '../telas/fotos/Fotos';
 import Agenda from '../telas/agenda/Agenda';
 import AjustesMoldura from '../telas/ajustes/AjustesMoldura';
 import Ajustes from '../telas/ajustes/Ajustes';
-
-const Entrar = lazy(() => import('../telas/acesso/Entrar'));
-const NovaSenha = lazy(() => import('../telas/acesso/NovaSenha'));
-const SeuNome = lazy(() => import('../telas/acesso/SeuNome'));
-const NovaObra = lazy(() => import('../telas/novaObra/NovaObra'));
-const Fila = lazy(() => import('../telas/fotos/Fila'));
-const Clientes = lazy(() => import('../telas/ajustes/Clientes'));
-const Montadores = lazy(() => import('../telas/ajustes/Montadores'));
-const Conta = lazy(() => import('../telas/ajustes/Conta'));
-const Sobre = lazy(() => import('../telas/ajustes/Sobre'));
+import Entrar from '../telas/acesso/Entrar';
+import NovaSenha from '../telas/acesso/NovaSenha';
+import SeuNome from '../telas/acesso/SeuNome';
+import NovaObra from '../telas/novaObra/NovaObra';
+import Fila from '../telas/fotos/Fila';
+import Clientes from '../telas/ajustes/Clientes';
+import Montadores from '../telas/ajustes/Montadores';
+import Conta from '../telas/ajustes/Conta';
+import Sobre from '../telas/ajustes/Sobre';
 
 export const PEDIU_NOME_ADIADO = 'esquadro-nome-adiado';
 
@@ -43,12 +42,10 @@ function ErroDeTela(): ReactNode {
   throw erro;
 }
 
-const s = (el: ReactNode) => <Suspense fallback={<Carregando />}>{el}</Suspense>;
-
 const rotas = createBrowserRouter([
-  { path: '/entrar', element: s(<Entrar />), errorElement: <ErroDeTela /> },
-  { path: '/nova-senha', element: s(<NovaSenha />), errorElement: <ErroDeTela /> },
-  { path: '/seu-nome', element: s(<SeuNome />), errorElement: <ErroDeTela /> },
+  { path: '/entrar', element: <Entrar />, errorElement: <ErroDeTela /> },
+  { path: '/nova-senha', element: <NovaSenha />, errorElement: <ErroDeTela /> },
+  { path: '/seu-nome', element: <SeuNome />, errorElement: <ErroDeTela /> },
   {
     path: '/',
     errorElement: <ErroDeTela />,
@@ -60,20 +57,20 @@ const rotas = createBrowserRouter([
     children: [
       { index: true, element: <Hoje /> },
       { path: 'obras', element: <Obras /> },
-      { path: 'obras/nova', element: s(<NovaObra />) },
+      { path: 'obras/nova', element: <NovaObra /> },
       { path: 'obras/:id', element: <Obras /> },
       { path: 'agenda', element: <Agenda /> },
       { path: 'fotos', element: <Fotos /> },
-      { path: 'fila', element: s(<Fila />) },
+      { path: 'fila', element: <Fila /> },
       {
         path: 'ajustes',
         element: <AjustesMoldura />,
         children: [
           { index: true, element: <Ajustes /> },
-          { path: 'clientes', element: s(<Clientes />) },
-          { path: 'montadores', element: s(<Montadores />) },
-          { path: 'conta', element: s(<Conta />) },
-          { path: 'sobre', element: s(<Sobre />) },
+          { path: 'clientes', element: <Clientes /> },
+          { path: 'montadores', element: <Montadores /> },
+          { path: 'conta', element: <Conta /> },
+          { path: 'sobre', element: <Sobre /> },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },
