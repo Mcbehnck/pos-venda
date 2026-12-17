@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/icone-ios` — Ícone Apple com T azul sobre fundo branco e novo nome de arquivo. Passaram 73 testes, typecheck e build local. Conferidos cache, dimensão e contraste em fundos simulados. Revisão manual sem skills de design. Falta confirmar o tratamento automático em iPhone físico.
+
 - 2026-12-17 · Codex · `codex/marca-topus` — Marca e ícones vetorizados pelas referências enviadas. Faixa azul nos dois temas. Passaram 73 testes, typecheck e build local. Playwright em cinco larguras na entrada e verificação da marca compacta. Conferidos manifesto e cache. Sem skills de design ou teste em aparelho físico. Próximo passo é revisar a prévia.
 
 - 2026-12-17 · Codex · `codex/atualizacao-pwa` — Verificação ao abrir, voltar ao app e reconectar. Recarga automática antes de interagir e confirmação em Ajustes → Sobre o app depois disso. 73 testes, typecheck, build de demonstração e Playwright no Chromium móvel simulado passaram. Falta validar no aparelho após o merge.
