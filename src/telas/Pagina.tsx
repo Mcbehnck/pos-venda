@@ -12,6 +12,7 @@ interface Props {
   selo?: ReactNode;
   /** título visível só no computador; no celular o topo mostra outro conteúdo (ex.: logo) */
   topoCelular?: ReactNode;
+  abertura?: { data: string; saudacao: string };
   voltar?: string | (() => void);
   acoes?: ReactNode;
   children: ReactNode;
@@ -21,7 +22,7 @@ interface Props {
 }
 
 /** Página dentro da moldura: topo com título e Buscar (celular), título grande (computador). Foco no título ao trocar de tela. */
-export function Pagina({ titulo, selo, topoCelular, voltar, acoes, children, largura = 'normal', semBusca }: Props) {
+export function Pagina({ titulo, selo, topoCelular, abertura, voltar, acoes, children, largura = 'normal', semBusca }: Props) {
   const navigate = useNavigate();
   const { abrirBusca } = useAcoes();
   const h1 = useRef<HTMLHeadingElement>(null);
@@ -37,12 +38,13 @@ export function Pagina({ titulo, selo, topoCelular, voltar, acoes, children, lar
 
   return (
     <div className={css.pagina} data-largura={largura}>
-      <header className={css.topo}>
+      <header className={css.topo} data-abertura={abertura ? true : undefined}>
         {aoVoltar && <BotaoIcone icone="voltar" rotulo="Voltar" onClick={aoVoltar} className={css.voltar} />}
         <div className={css.titulos} data-selo={selo ? true : undefined}>
           {topoCelular && <div className={css.topoCelular}>{topoCelular}</div>}
+          {abertura && <p className={css.data}>{abertura.data}</p>}
           <h1 ref={h1} tabIndex={-1} className={[css.titulo, topoCelular ? css.tituloSoComputador : ''].join(' ')}>
-            {titulo}
+            {abertura?.saudacao ?? titulo}
           </h1>
           {selo}
         </div>

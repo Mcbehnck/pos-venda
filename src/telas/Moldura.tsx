@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SeletorTema } from '../interface/SeletorTema';
 import { NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router';
 import { useSessaoAtiva } from '../app/sessao';
@@ -33,15 +33,19 @@ function SeloFila() {
   );
 }
 
-/** Moldura do app: barra inferior no celular, barra lateral no computador. */
+/** Moldura do app: barra inferior no celular, cabeçalho no computador. */
 export function Moldura() {
   const { usuario, loja } = useSessaoAtiva();
   const hoje = useHoje();
   const navegar = useNavegarFotos();
   const [busca, setBusca] = useState(false);
-  const [compacta, setCompacta] = useState(false);
+  const perfil = useRef<HTMLDivElement>(null);
   const [envio, setEnvio] = useState<{ obraId?: string; ambienteId?: string } | null>(null);
   const local = useLocation();
+
+  useEffect(() => {
+    perfil.current?.hidePopover?.();
+  }, [local.pathname]);
 
   const acoes = useMemo<AcoesGlobais>(
     () => ({ abrirBusca: () => setBusca(true), abrirEnviarFotos: (obraId, ambienteId) => setEnvio({ obraId, ambienteId }) }),
@@ -52,6 +56,7 @@ export function Moldura() {
     const atalho = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        perfil.current?.hidePopover?.();
         setBusca(true);
       }
     };
@@ -69,7 +74,7 @@ export function Moldura() {
   return (
     <ProvedorDadosLoja hoje={hoje}>
       <ContextoAcoes.Provider value={acoes}>
-        <div className={css.app} data-compacta={compacta || undefined}>
+        <div className={css.app}>
           <a href="#conteudo" className={css.pular}>
             Pular para o conteúdo
           </a>
@@ -77,42 +82,50 @@ export function Moldura() {
             <div className={css.lateralLogo}>
               <MarcaProduto compacta />
             </div>
-            <button type="button" className={css.recolher} aria-expanded={!compacta} aria-label={compacta ? "Mostrar rótulos da navegação" : "Ocultar rótulos da navegação"} onClick={() => setCompacta(v => !v)}>{compacta ? "Mostrar textos" : "Só ícones"}</button>
-            <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)}>
-              <Icone nome="buscar" tamanho={20} />
-              <span>Buscar obra</span>
-              <kbd>Ctrl K</kbd>
-            </button>
-            <NavLink to="/obras/nova" className={css.novaObra}>
-              <Icone nome="mais" tamanho={20} /> <span>Nova obra</span>
-            </NavLink>
             <nav aria-label="Principal">
               <ul className={css.lateralLista}>
                 {ITENS.filter(i => i.para !== '/fotos').map((i) => (
                   <li key={i.para}>
-                    <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome} onClick={i.para === '/fotos' ? fotos : undefined}>
+                    <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome}>
                       <Icone nome={i.icone} />
                       <span>{i.nome}</span>
-                      {i.para === '/fotos' && <SeloFila />}
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </nav>
-            <div className={css.lateralRodape}>
+            <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)} aria-label="Buscar obra, cliente ou montador">
+              <Icone nome="buscar" tamanho={20} />
+              <span>Buscar obra, cliente ou montador</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <div className={css.atalhos}>
               <BarraConexao lateral />
-              <SeletorTema />
-              <NavLink to="/ajustes/conta" className={css.conta} title={`${usuario.nome || usuario.email} — ${loja.nome}`}>
-                <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
-                <span className={css.contaIdentidade}>
-                  <span className={css.contaNome}>{usuario.nome || usuario.email}</span>
-                  <span className={css.contaLoja}>{loja.nome}</span>
-                </span>
+              <NavLink to="/fotos" className={css.fotos} onClick={fotos}>
+                <Icone nome="camera" tamanho={20} /> Fotos
+                <SeloFila />
               </NavLink>
+              <NavLink to="/obras/nova" className={css.novaObra}>
+                <Icone nome="mais" tamanho={20} /> Nova obra
+              </NavLink>
+              <button type="button" className={css.avatar} popoverTarget="perfil" aria-label="Conta e aparência">
+                <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
+              </button>
+              <div id="perfil" ref={perfil} popover="auto" className={css.perfil}>
+                <strong>{usuario.nome || usuario.email}</strong>
+                <p>{loja.nome}</p>
+                <NavLink to="/ajustes/conta" onClick={() => perfil.current?.hidePopover()}>
+                  <Icone nome="ajustes" tamanho={20} /> Minha conta
+                </NavLink>
+                <NavLink to="/fila" onClick={() => perfil.current?.hidePopover()}>
+                  <Icone nome="camera" tamanho={20} /> Fila de fotos
+                </NavLink>
+                <div className={css.aparencia}>Tema <SeletorTema /></div>
+              </div>
             </div>
           </aside>
 
-          <main id="conteudo" className={css.conteudo} key={local.pathname.startsWith('/obras') ? 'obras' : local.pathname}>
+          <main id="conteudo" className={css.conteudo} data-secao={obraId ? 'obra' : local.pathname.split('/')[1]} key={local.pathname.startsWith('/obras') ? 'obras' : local.pathname}>
             <Outlet />
           </main>
 

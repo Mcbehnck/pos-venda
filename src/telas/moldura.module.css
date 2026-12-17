@@ -94,221 +94,112 @@
 
 /* computador */
 @media (min-width: 900px) {
-  .app {
-    display: grid;
-    grid-template-columns: var(--largura-lateral) 1fr;
-  }
-  .inferior {
-    display: none;
-  }
+  .app { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); }
+  .inferior { display: none; }
   .conteudo {
-    padding-bottom: var(--esp-6);
+    width: 100%;
     min-width: 0;
+    max-width: calc(1280px + 2 * var(--esp-5));
+    margin-inline: auto;
+    padding-bottom: var(--esp-6);
   }
-  /* telas que ocupam a altura da janela e rolam por dentro (Obras com lista e obra lado a lado) */
-  .conteudo:has([data-altura-janela]) {
-    padding-bottom: 0;
-  }
-  .lateral {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    gap: var(--esp-3);
-    padding: var(--esp-4) var(--esp-3);
-    background: var(--cor-superficie);
-    border-right: 1px solid var(--cor-linha);
-    overflow-y: auto;
-  }
-  :global(.janela-aberta) .inferior {
-    visibility: visible;
-  }
-}
-.lateralLogo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: var(--esp-2) var(--esp-2) var(--esp-3);
-  text-align: center;
-}
-.logo {
-  max-width: 160px;
-  max-height: 48px;
-  object-fit: contain;
-}
-/* sem logo, o nome da loja vira a marca: maior, mais pesado, com um filete na cor da loja */
-.logoNome {
-  display: flex;
-  flex-direction: column;
-  align-items: inherit;
-  gap: 6px;
-  font: 700 24px/28px var(--fonte);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.logoNome::after {
-  content: '';
-  width: 28px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--marca-acao, currentColor);
-}
-.logoNomeTopo {
-  align-items: flex-start;
-  gap: 4px;
-  font: 700 18px/24px var(--fonte);
-}
-.logoNomeTopo::after {
-  width: 20px;
-}
-.lateralLogo .logoNome {
-  align-items: center;
-}
-.buscarLateral {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  min-height: var(--toque-min);
-  padding: 0 var(--esp-3);
-  border: 1px solid transparent;
-  border-radius: var(--raio-2);
-  background: var(--cor-controle);
-  color: var(--cor-texto-2);
-  font: var(--tipo-apoio);
-  text-align: left;
-}
-.buscarLateral span {
-  flex: 1;
-}
-.buscarLateral kbd {
-  font: var(--tipo-detalhe);
-  padding: 0 var(--esp-1);
-  border-radius: var(--raio-1);
-  background: var(--cor-superficie-2);
-}
-.novaObra {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--esp-2);
-  min-height: 48px;
-  border-radius: var(--raio-2);
-  background: var(--marca-acao);
-  color: var(--marca-acao-texto);
-  font: var(--tipo-corpo-forte);
-  text-decoration: none;
-}
-.lateralLista {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.lateralItem {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--esp-3);
-  min-height: 44px;
-  padding: 0 var(--esp-3);
-  border-radius: var(--raio-2);
-  color: var(--cor-texto);
-  text-decoration: none;
-}
-.lateralItem:hover {
-  background: var(--cor-superficie-2);
-}
-.lateralItem[aria-current='page'] {
-  background: var(--cor-superficie-3);
-  font-weight: 700;
-}
-.lateralItem .selo {
-  position: static;
-  margin-left: auto;
-  box-shadow: none;
-}
-.lateralRodape {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-2);
-}
-.conta {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  min-height: 52px;
-  padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--raio-2);
-  color: var(--cor-texto);
-  text-decoration: none;
-}
-.conta:hover,
-.conta[aria-current='page'] {
-  background: var(--cor-superficie-2);
-}
-.contaNome {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.contaIdentidade {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-.conta > :first-child { flex-shrink: 0; }
-.contaLoja {
-  font: var(--tipo-apoio-menor);
-  color: var(--cor-texto-2);
-  overflow-wrap: anywhere;
-}
-
-.lateralItem { font: var(--tipo-apoio); }
-.lateralItem[aria-current='page'] { font-weight: 700; }
-.lateralLista { gap: var(--esp-1); }
-.lateralRodape { border-top: 1px solid var(--cor-linha); padding-top: var(--esp-3); }
-.contaNome { font: var(--tipo-apoio); }
-
-/* Cabeçalho horizontal: altura acompanha o conteúdo, sem cálculos de pixels da janela. */
-.recolher { min-height: var(--toque-min); border: 0; border-radius: var(--raio-2); background: var(--cor-controle); color: var(--cor-texto); font: var(--tipo-apoio); padding-inline: var(--esp-3); white-space: nowrap; }
-@media (min-width: 900px) {
-  .app { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .conteudo[data-secao="obras"] { max-width: calc(1440px + 2 * var(--esp-5)); }
+  .conteudo[data-secao="agenda"] { max-width: calc(1600px + 2 * var(--esp-5)); }
+  .conteudo[data-secao="ajustes"] { max-width: 1100px; }
   .app:has([data-altura-janela]) { height: 100dvh; grid-template-rows: auto minmax(0, 1fr); }
-  .conteudo { min-width: 0; min-height: 0; }
-  .conteudo:has([data-altura-janela]) { --altura-area-trabalho: 100%; }
-  .lateral { position: relative; z-index: 35; height: auto; display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: var(--esp-2); padding: var(--esp-2) var(--esp-4); border: 0; overflow: visible; }
-  .lateralLogo { grid-column: 1; grid-row: 1; padding: 0; min-height: var(--toque-min); }
-  .lateral nav { grid-column: 2; grid-row: 1; min-width: 0; }
-  .lateralLista { flex-direction: row; gap: var(--esp-1); overflow-x: auto; padding: var(--esp-1); }
-  .lateralItem { white-space: nowrap; gap: var(--esp-2); }
-  .lateralItem[aria-current='page'] { background: var(--cor-produto); color: var(--cor-sobre-produto); }
-  .buscarLateral { grid-column: 3; grid-row: 1; }
-  .novaObra { grid-column: 4; grid-row: 1; padding-inline: var(--esp-3); white-space: nowrap; }
-  .lateralRodape { grid-column: 2 / -1; grid-row: 2; flex-direction: row; align-items: center; justify-content: flex-end; margin: 0; padding: 0; border: 0; min-width: 0; }
-  .recolher { grid-column: 1; grid-row: 2; }
-  .lateralItem, .buscarLateral, .novaObra, .recolher, .conta { height: var(--toque-min); min-height: var(--toque-min); border-radius: var(--raio-2); font: var(--tipo-apoio); }
-  .conta:hover, .recolher:hover { background: var(--cor-controle-hover); }
-  .lateralItem { border: 1px solid transparent; }
-  .lateralItem[aria-current='page'] { font-weight: 600; }
-  .novaObra { border: 1px solid transparent; font-weight: 600; }
-  .conta { max-width: 224px; min-width: 0; }
-  .contaLoja { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
-  .contaIdentidade { gap: 0; }
-  .lateralRodape > :not(.conta) { flex-shrink: 0; }
-  .app[data-compacta] .buscarLateral span, .app[data-compacta] .buscarLateral kbd, .app[data-compacta] .lateralItem > span:not(.selo), .app[data-compacta] .novaObra span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .app[data-compacta] .lateralItem, .app[data-compacta] .buscarLateral, .app[data-compacta] .novaObra { min-width: var(--toque-min); justify-content: center; }
+  .conteudo:has([data-altura-janela]) { --altura-area-trabalho: 100%; padding-bottom: 0; }
+
+  .lateral {
+    position: relative;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: var(--esp-4);
+    padding-inline: var(--esp-5);
+    background: var(--cor-superficie);
+    font: var(--tipo-apoio);
+  }
+  .lateralLogo { flex: none; }
+  .lateralLista, .atalhos, .lateralItem, .buscarLateral, .novaObra, .fotos, .avatar, .perfil a, .aparencia {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+  }
+  .lateralLista { gap: 0; }
+  .lateralItem, .buscarLateral, .novaObra, .fotos, .avatar, .perfil a {
+    min-height: var(--toque-min);
+    padding-inline: var(--esp-3);
+    border: 0;
+    border-radius: var(--raio-2);
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--cor-texto);
+    font-weight: 600;
+  }
+  .lateralItem {
+    position: relative;
+    min-height: 64px;
+    color: var(--cor-texto-2);
+    border-radius: 0;
+  }
+  .lateralItem:is(:hover, [aria-current]) { color: var(--cor-texto); }
+  .lateralItem[aria-current] svg { color: var(--azul-topus); }
+  .lateralItem[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--esp-3) 0;
+    height: 3px;
+    border-radius: var(--raio-pilula);
+    background: var(--azul-topus);
+  }
+  .lateralItem:focus-visible { outline-offset: -3px; }
+  .buscarLateral {
+    flex: 1 1 390px;
+    min-width: 44px;
+    max-width: 390px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto-2);
+    font-weight: 400;
+  }
+  .buscarLateral svg { flex: none; }
+  .buscarLateral span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  .buscarLateral kbd { font: var(--tipo-detalhe); padding: 2px 6px; background: var(--cor-superficie); border-radius: var(--raio-1); }
+  .atalhos { margin-left: auto; }
+  .novaObra { background: var(--marca-acao); color: var(--marca-acao-texto); }
+  .fotos { position: relative; background: var(--cor-controle); }
+  .fotos:is(:hover, [aria-current]), .buscarLateral:hover { background: var(--cor-controle-hover); }
+  .avatar { padding: 0; width: var(--toque-min); background: transparent; justify-content: center; border-radius: 50%; }
+  .perfil {
+    position: fixed;
+    inset: 70px var(--esp-5) auto auto;
+    margin: 0;
+    width: 300px;
+    max-height: calc(100dvh - 84px);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    border: 0;
+    padding: var(--esp-4);
+    border-radius: var(--raio-cartao);
+    box-shadow: var(--sombra-1);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+  }
+  .perfil p { color: var(--cor-texto-2); margin-bottom: var(--esp-3); }
+  .perfil a:hover { background: var(--cor-controle); }
+  .aparencia { justify-content: space-between; margin-top: var(--esp-2); padding-inline: var(--esp-3); }
 }
-@media (min-width: 1600px) {
-  .lateral { grid-template-columns: auto minmax(0,1fr) auto auto auto auto; }
-  .lateralRodape { grid-column: 5; grid-row: 1; }
-  .recolher { grid-column: 6; grid-row: 1; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .lateral { padding-inline: var(--esp-3); gap: var(--esp-2); }
+  .lateralItem, .novaObra, .fotos { padding-inline: var(--esp-2); gap: var(--esp-1); }
+  .buscarLateral kbd { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+  .buscarLateral { flex: 0 0 44px; justify-content: center; }
+  .buscarLateral span { display: none; }
+  .lateralItem svg { width: 18px; }
 }
 @media (max-width: 899px) {
+  .perfil { display: none; }
   .inferior { border-radius: var(--raio-3) var(--raio-3) 0 0; }
   .inferiorItem:not(.inferiorFotos)[aria-current='page'] .inferiorIcone { background: var(--cor-superficie-2); border-radius: var(--raio-2); padding: var(--esp-1) var(--esp-3); }
 }

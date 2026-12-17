@@ -1,10 +1,11 @@
 import { Acompanhamento, Atividade } from './ResumoHoje';
 import { useComputador } from '../../app/tela';
-import { useState } from 'react';
+import { useSessaoAtiva } from '../../app/sessao';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import type { Foto, Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
-import { dataDoCarimbo, formatarData, formatarDataRelativa, deData, somarDias } from '../../dominio/datas';
+import { dataDoCarimbo, formatarData, formatarDataRelativa, deData, nomeDoDia, somarDias } from '../../dominio/datas';
 import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
 import { linkWhatsapp } from '../../dominio/mascaras';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
@@ -40,7 +41,14 @@ function detalheVisita(v: Visita, d: DadosLoja) {
   );
 }
 
+function saudacaoAtual() {
+  const hora = new Date().getHours();
+  return hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+}
+
 export default function Hoje() {
+  const { usuario } = useSessaoAtiva();
+  const [saudacao, definirSaudacao] = useState(saudacaoAtual);
   const computador = useComputador();
   const dados = useDadosLoja();
   const hoje = useHoje();
@@ -50,12 +58,23 @@ export default function Hoje() {
   const [reagendar, setReagendar] = useState<Visita | null>(null);
   const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
 
+  useEffect(() => {
+    if (!computador) return;
+    const timer = setInterval(() => definirSaudacao(saudacaoAtual()), 60_000);
+    return () => clearInterval(timer);
+  }, [computador]);
+
   const titulo = 'Hoje';
+  const nome = usuario.nome?.trim().split(/\s+/)[0];
+  const abertura = computador ? {
+    data: nomeDoDia(hoje) + ', ' + deData(hoje).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }),
+    saudacao: nome ? saudacao + ', ' + nome : saudacao,
+  } : undefined;
   const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
     return (
-      <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />}>
-        <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>
+      <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto compacta />}>
+        {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -195,19 +214,23 @@ export default function Hoje() {
           </ul>
         </Secao>
       )}
-      {agendaLivre && (
+      {!computador && agendaLivre && (
         <section className={css.vazio} aria-label="Agenda">
           <Icone nome="calendario" tamanho={24} /><strong>Sem visitas agendadas de hoje em diante</strong>
         </section>
       )}
-      {deHoje.length > 0 && (
-        <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length}>
-          <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul>
+      {(computador || deHoje.length > 0) && (
+        <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length} acao={computador && <Link className={css.verAgenda} to="/agenda">Ver agenda →</Link>}>
+          {deHoje.length ? <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul> : (
+            <div className={css.vazio}><Icone nome="calendario" tamanho={24} /><strong>Agenda livre hoje</strong></div>
+          )}
         </Secao>
       )}
-      {deAmanha.length > 0 && (
+      {(computador || deAmanha.length > 0) && (
         <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
-          <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul>
+          {deAmanha.length ? <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul> : (
+            <div className={css.vazio}><Icone nome="calendario" tamanho={24} /><strong>Agenda livre amanhã</strong></div>
+          )}
         </Secao>
       )}
       {proximas.length > 0 && (
@@ -267,16 +290,18 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} topoCelular={<MarcaProduto compacta />} largura="ampla">
-      <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>
-      <div className={css.painel} data-livre={agendaLivre && !atrasadas.length || undefined}>
+    <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto compacta />} largura="ampla">
+      {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
+      <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
         <div className={css.areaAgenda}>{agenda}</div>
-        <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
-          {lateral}
-          <Acompanhamento dados={dados} abertas={abertas} hoje={hoje} />
+        <div className={css.resumos}>
+          <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
+            {lateral}
+            <Acompanhamento dados={dados} abertas={abertas} hoje={hoje} />
+          </div>
+          <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
         </div>
-        <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
       </div>
       {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
       {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
