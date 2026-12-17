@@ -292,8 +292,10 @@
   .lateralRodape { grid-column: 2 / -1; grid-row: 2; flex-direction: row; align-items: center; justify-content: flex-end; margin: 0; padding: 0; border: 0; min-width: 0; }
   .recolher { grid-column: 1; grid-row: 2; }
   .lateralItem, .buscarLateral, .novaObra, .recolher, .conta { height: var(--toque-min); min-height: var(--toque-min); border-radius: var(--raio-2); font: var(--tipo-apoio); }
-  .lateralItem, .conta { border: 1px solid var(--cor-linha); }
-  .lateralItem[aria-current='page'], .novaObra { border: 1px solid transparent; font-weight: 600; }
+  .conta { border: 1px solid var(--cor-linha); }
+  .lateralItem { border: 1px solid transparent; }
+  .lateralItem[aria-current='page'] { font-weight: 600; }
+  .novaObra { border: 1px solid transparent; font-weight: 600; }
   .conta { max-width: 224px; min-width: 0; }
   .contaLoja { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
   .contaIdentidade { gap: 0; }
