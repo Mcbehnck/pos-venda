@@ -31,6 +31,10 @@ function estado(v: Visita, hoje: string) {
   return v.feita ? 'Realizada' : v.data < hoje ? 'Atrasada' : 'Agendada';
 }
 
+function totalVisitas(n: number) {
+  return n === 1 ? '1 visita' : `${n} visitas`;
+}
+
 function Resumo({ visitas, hoje }: { visitas: Visita[]; hoje: string }) {
   const realizadas = visitas.filter((v) => v.feita).length;
   const atrasadas = visitas.filter((v) => estado(v, hoje) === 'Atrasada').length;
@@ -67,6 +71,7 @@ export default function Agenda() {
   const selecionado = opcoes.find((o) => o.valor === filtro);
   const grupos = todos.filter((g) => !selecionado || (g.id ?? 'equipe') === filtro);
   const visitas = dados.visitas.filter((v) => semana.includes(v.data) && (!selecionado || (v.montador_id ?? 'equipe') === filtro));
+  const totais = new Map(semana.map((d) => [d, visitas.filter((v) => v.data === d).length]));
   const porDia = new Map(semana.map((d) => [d, agendaDoDia(visitas, d)]));
   const atual = dados.visitas.find((v) => v.id === detalhe);
   const obra = atual && dados.obra.get(atual.obra_id);
@@ -99,7 +104,7 @@ export default function Agenda() {
   };
 
   return (
-    <Pagina titulo="Agenda" largura={computador ? 'total' : 'normal'}>
+    <Pagina titulo="Agenda" largura={computador ? 'ampla' : 'normal'}>
       <div className={css.barra}>
         <div className={css.navegacao}>
           <BotaoIcone icone="voltar" rotulo={semanal ? 'Semana anterior' : 'Dia anterior'} onClick={() => setDia(somarDias(dia, semanal ? -7 : -1))} />
@@ -130,8 +135,9 @@ export default function Agenda() {
                 <th scope="col">Responsável</th>
                 {semana.map((d) => (
                   <th key={d} scope="col" aria-current={d === hoje ? 'date' : undefined}>
-                    <button type="button" onClick={() => { setDia(d); setModo('dia'); }}>
-                      {nomeDoDia(d).slice(0, 3)} {formatarData(d).slice(0, 5)}
+                    <button type="button" className={css.diaSemana} onClick={() => { setDia(d); setModo('dia'); }}>
+                      <strong>{nomeDoDia(d).slice(0, 3)} {formatarData(d).slice(0, 5)}</strong>
+                      <span>{totalVisitas(totais.get(d)!)}</span>
                     </button>
                   </th>
                 ))}
@@ -172,7 +178,7 @@ export default function Agenda() {
         <>
           <ul className={css.faixa} aria-label="Dias da semana">
             {semana.map((d) => {
-              const n = visitas.filter((v) => v.data === d).length;
+              const n = totais.get(d)!;
               return (
                 <li key={d}>
                   <button type="button" aria-pressed={d === dia} aria-current={d === hoje ? 'date' : undefined} onClick={() => setDia(d)}>
@@ -183,7 +189,10 @@ export default function Agenda() {
               );
             })}
           </ul>
-          <h2 className={css.titulo}>{formatarDiaCurto(dia)}</h2>
+          <h2 className={css.titulo}>
+            {formatarDiaCurto(dia)}
+            <span>{totalVisitas(totais.get(dia)!)}</span>
+          </h2>
           {grupos.map((g) => {
             const vs = porDia.get(dia)!.get(g.id) ?? [];
             return (

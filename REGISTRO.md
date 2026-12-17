@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/refino-agenda` — Agenda com contagens diárias, cartões semanais compactos e horário à esquerda na visão diária. 73 testes, typecheck e build passaram. Playwright local em seis larguras nos dois temas. Revisão manual sem skills de design ou aparelho físico.
+
 - 2026-12-17 · Codex · `codex/refino-ficha` — Ficha com horário em destaque, montador separado, pendências sem repetição e filtros de ambientes em linhas. 73 testes, typecheck e build passaram. Playwright em seis larguras e dois temas com dados locais. Revisão manual sem skills de design ou aparelho físico.
 
 - 2026-12-17 · Codex · `codex/refino-obras` — Lista de Obras com total filtrado, busca e filtros alinhados e horários nos cartões do computador. Passaram 73 testes, typecheck e build local. Chromium em seis larguras e dois temas. Revisão manual sem skills de design ou aparelho físico.
