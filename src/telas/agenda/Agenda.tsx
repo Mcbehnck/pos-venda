@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import type { Id, Visita } from '../../dominio/tipos';
 import { agendaDoDia } from '../../dominio/agenda';
@@ -11,13 +11,14 @@ import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Calendario } from '../../interface/Calendario';
 import { Escolha } from '../../interface/Escolha';
 import { Icone } from '../../interface/Icone';
-import { Ocupacao } from '../../interface/Ocupacao';
+import { Janela } from '../../interface/Janela';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
 import { NomeMontador } from '../../interface/Montador';
 import css from './agenda.module.css';
 
 const AgendarVisita = lazy(() => import('../paineis/AgendarVisita'));
+const VisitaFeita = lazy(() => import('../paineis/VisitaFeita'));
 
 const EQUIPE = 'Equipe da loja';
 
@@ -27,206 +28,201 @@ function nomeCliente(d: DadosLoja, v: Visita) {
   return d.cliente.get(d.obra.get(v.obra_id)?.cliente_id ?? '')?.nome ?? '';
 }
 
-/** Agenda: um dia no celular (montadores e Equipe da loja, cada um com as visitas embaixo); semana no computador (montadores × dias). */
+function estado(v: Visita, hoje: string) {
+  return v.feita ? 'Realizada' : v.data < hoje ? 'Atrasada' : 'Agendada';
+}
+
+function Resumo({ visitas, hoje }: { visitas: Visita[]; hoje: string }) {
+  const realizadas = visitas.filter((v) => v.feita).length;
+  const atrasadas = visitas.filter((v) => estado(v, hoje) === 'Atrasada').length;
+  return (
+    <dl className={css.resumo} aria-label="Resumo da semana" aria-live="polite">
+      <div><dt>Visitas na semana</dt><dd>{visitas.length}</dd></div>
+      <div><dt>Realizadas</dt><dd>{realizadas}</dd></div>
+      <div><dt>Agendadas</dt><dd>{visitas.length - realizadas - atrasadas}</dd></div>
+      <div data-alerta={atrasadas > 0 || undefined}><dt>Atrasadas</dt><dd>{atrasadas}</dd></div>
+    </dl>
+  );
+}
+
 export default function Agenda() {
   const dados = useDadosLoja();
   const hoje = useHoje();
-  const tela = useTela();
+  const computador = useTela() !== 'celular';
+  const [modo, setModo] = useState<'dia' | 'semana'>('semana');
+  const semanal = computador && modo === 'semana';
   const [dia, setDia] = useState(hoje);
   const [calendario, setCalendario] = useState(false);
+  const [filtro, setFiltro] = useState<Id | null>(null);
+  const [filtrando, setFiltrando] = useState(false);
+  const [detalhe, setDetalhe] = useState<Id | null>(null);
+  const [feita, setFeita] = useState<Id | null>(null);
+  const [editar, setEditar] = useState<Visita | null>(null);
   const [pedido, setPedido] = useState<Pedido | null>(null);
   const [obraEscolhida, setObraEscolhida] = useState<{ obraId: Id; pedido: Pedido } | null>(null);
+  if (!dados) return <Pagina titulo="Agenda"><Esqueleto linhas={4} /></Pagina>;
+
   const semana = diasDaSemana(dia);
-  const computador = tela !== 'celular';
-  const faixa = useRef<HTMLUListElement>(null);
-  const temDados = !!dados;
+  const todos = [...dados.montadores.map(({ id, nome }) => ({ id, nome })), { id: null, nome: EQUIPE }];
+  const opcoes = todos.map((g) => ({ valor: g.id ?? 'equipe', rotulo: g.nome }));
+  const selecionado = opcoes.find((o) => o.valor === filtro);
+  const grupos = todos.filter((g) => !selecionado || (g.id ?? 'equipe') === filtro);
+  const visitas = dados.visitas.filter((v) => semana.includes(v.data) && (!selecionado || (v.montador_id ?? 'equipe') === filtro));
+  const porDia = new Map(semana.map((d) => [d, agendaDoDia(visitas, d)]));
+  const atual = dados.visitas.find((v) => v.id === detalhe);
+  const obra = atual && dados.obra.get(atual.obra_id);
+  const dataInicial = semanal && semana.includes(hoje) ? hoje : dia;
+  const periodo = semanal
+    ? new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).formatRange(deData(semana[0]!), deData(semana[6]!))
+    : formatarData(dia);
 
-  // na faixa da semana, o dia escolhido fica sempre à vista (a faixa rola de lado em telas estreitas)
-  useEffect(() => {
-    const ul = faixa.current;
-    const botao = ul?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!ul || !botao) return;
-    const esq = botao.offsetLeft - ul.offsetLeft;
-    if (esq < ul.scrollLeft || esq + botao.offsetWidth > ul.scrollLeft + ul.clientWidth) {
-      ul.scrollLeft = esq - (ul.clientWidth - botao.offsetWidth) / 2;
-    }
-  }, [dia, computador, temDados]);
+  const cartoes = (lista: Visita[]) => {
+    return (
+      <ul className={css.cartoes}>
+        {lista.map((v) => {
+          const situacao = estado(v, hoje);
+          return (
+            <li key={v.id}>
+              <button type="button" className={css.visita} data-estado={situacao} onClick={() => setDetalhe(v.id)}>
+                <strong className={css.hora}>
+                  {v.hora}
+                  {situacao !== 'Agendada' && <Icone nome={v.feita ? 'feito' : 'alerta'} tamanho={16} />}
+                  <span className="so-leitor"> {situacao}</span>
+                </strong>
+                <strong>{nomeCliente(dados, v)}</strong>
+                <span>{etapa(v.tipo).nome}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  };
 
-  const navegacao = (
-    <div className={css.navegacao}>
-      <BotaoIcone icone="voltar" rotulo={computador ? 'Semana anterior' : 'Dia anterior'} onClick={() => setDia(somarDias(dia, computador ? -7 : -1))} />
-      <button type="button" className={css.periodo} onClick={() => setCalendario(true)}>
-        {formatarData(semana[0]!).slice(0, 5)} a {formatarData(semana[6]!).slice(0, 5)}
-        <span className="so-leitor">, escolher semana</span>
-      </button>
-      <BotaoIcone icone="avancar" rotulo={computador ? 'Próxima semana' : 'Próximo dia'} onClick={() => setDia(somarDias(dia, computador ? 7 : 1))} />
-      <Botao variante="secundario" compacto onClick={() => setDia(hoje)} disabled={computador ? inicioSemana(dia) === inicioSemana(hoje) : dia === hoje}>
-        Hoje
-      </Botao>
-    </div>
-  );
-
-  let conteudo: React.ReactNode = <Esqueleto linhas={4} />;
-  if (dados) {
-    const grupos: { id: Id | null; nome: string }[] = [...dados.montadores.map((m) => ({ id: m.id as Id | null, nome: m.nome })), { id: null, nome: EQUIPE }];
-    if (computador) {
-      const linhaGrade = (g: { id: Id | null; nome: string }) => (
-        <tr key={g.id ?? 'equipe'}>
-          <th scope="row" className={css.nomeLinha}>
-            {g.id ? <NomeMontador nome={g.nome} /> : g.nome}
-          </th>
-          {semana.map((d) => {
-            const vs = agendaDoDia(dados.visitas, d).get(g.id) ?? [];
-            return (
-              <td key={d} className={css.celula} data-hoje={d === hoje || undefined}>
-                <div className={css.celulaConteudo}>
-                  {vs.length > 0 && (
-                    <>
-                      <Ocupacao visitas={vs} />
-                      <ul className={css.visitasCelula}>
-                        {vs.map((v) => (
-                          <li key={v.id}>
-                            <Link to={`/obras/${v.obra_id}`} className={css.visita} data-feita={v.feita || undefined}>
-                              <span>
-                                <span className={[css.horaVisita, 'tabular'].join(' ')}>{v.hora}</span> {nomeCliente(dados, v)}
-                              </span>
-                              <span className={css.tipoVisita}>{etapa(v.tipo).curto}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  <button
-                    type="button"
-                    className={css.agendarCelula}
-                    onClick={() => setPedido({ montadorId: g.id, data: d })}
-                    aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}
-                    title="Agendar"
-                  >
-                    <Icone nome="mais" tamanho={20} />
-                  </button>
-                </div>
-              </td>
-            );
-          })}
-        </tr>
-      );
-      const colunas = (
-        <colgroup>
-          <col className={css.colunaNome} />
-          {semana.map((d) => (
-            <col key={d} />
-          ))}
-        </colgroup>
-      );
-      const cabecalho = (visivel: boolean) => (
-        <thead className={visivel ? undefined : 'so-leitor'}>
-          <tr>
-            <th scope="col" className={css.cantoGrade}>
-              {visivel ? 'Montador' : 'Equipe'}
-            </th>
-            {semana.map((d) => (
-              <th key={d} scope="col" className={css.cabecalhoDia} data-hoje={d === hoje || undefined}>
-                {formatarDiaCurto(d)}
-                {d === hoje && <span className="so-leitor"> (hoje)</span>}
-              </th>
-            ))}
-          </tr>
-        </thead>
-      );
-      conteudo = (
-        <div className={css.gradeRolagem}>
-          <div className={css.blocoGrade}>
-            <table className={css.grade}>
-              <caption className="so-leitor">Visitas da semana por montador</caption>
-              {colunas}
-              {cabecalho(true)}
-              <tbody>{grupos.filter((g) => g.id !== null).map(linhaGrade)}</tbody>
-            </table>
-          </div>
-          <div className={css.blocoGrade}>
-            <table className={css.grade}>
-              <caption className="so-leitor">Visitas da semana da equipe da loja</caption>
-              {colunas}
-              {cabecalho(false)}
-              <tbody>{grupos.filter((g) => g.id === null).map(linhaGrade)}</tbody>
-            </table>
-          </div>
+  return (
+    <Pagina titulo="Agenda" largura={computador ? 'total' : 'normal'}>
+      <div className={css.barra}>
+        <div className={css.navegacao}>
+          <BotaoIcone icone="voltar" rotulo={semanal ? 'Semana anterior' : 'Dia anterior'} onClick={() => setDia(somarDias(dia, semanal ? -7 : -1))} />
+          <button type="button" className={css.periodo} onClick={() => setCalendario(true)}>
+            {periodo}<span className="so-leitor">, escolher {semanal ? 'semana' : 'dia'}</span>
+          </button>
+          <BotaoIcone icone="avancar" rotulo={semanal ? 'Próxima semana' : 'Próximo dia'} onClick={() => setDia(somarDias(dia, semanal ? 7 : 1))} />
+          <Botao compacto onClick={() => setDia(hoje)} disabled={semanal ? inicioSemana(dia) === inicioSemana(hoje) : dia === hoje}>Hoje</Botao>
         </div>
-      );
-    } else {
-      const doDia = agendaDoDia(dados.visitas, dia);
-      // cada montador (e a Equipe da loja) é uma linha: nome, ocupação e as visitas do dia logo embaixo
-      const linhaGrupo = (g: { id: Id | null; nome: string }) => {
-        const vs = doDia.get(g.id) ?? [];
-        return (
-          <li key={g.id ?? 'equipe'} className={css.grupo}>
-            <div className={css.grupoTopo}>
-              <span className={css.grupoNome}>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</span>
-              {vs.length === 0 && <span className={css.livre}>Livre</span>}
-              <BotaoIcone icone="mais" rotulo={`Agendar para ${g.nome}`} onClick={() => setPedido({ montadorId: g.id, data: dia })} />
-            </div>
-            {vs.length > 0 && (
-              <div className={css.ocupacaoGrupo}>
-                <Ocupacao visitas={vs} />
-              </div>
-            )}
-            {vs.length > 0 && (
-              <ul className={css.visitasGrupo}>
-                {vs.map((v) => (
-                  <li key={v.id}>
-                    <Link to={`/obras/${v.obra_id}`} className={css.itemTempo} data-feita={v.feita || undefined}>
-                      <span className={[css.horaTempo, 'tabular'].join(' ')}>{v.hora}</span>
-                      <span className={css.textosTempo}>
-                        <strong>{nomeCliente(dados, v)}</strong>
-                        <span>
-                          {etapa(v.tipo).nome}
-                          {v.feita && ' · feita'}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
+        {computador && (
+          <div className={css.modo} role="group" aria-label="Visualização">
+            <button type="button" aria-pressed={!semanal} onClick={() => setModo('dia')}>Dia</button>
+            <button type="button" aria-pressed={semanal} onClick={() => setModo('semana')}>Semana</button>
+          </div>
+        )}
+        <Botao compacto className={css.filtro} onClick={() => setFiltrando(true)} aria-label={`Filtrar por montador, ${selecionado?.rotulo ?? 'Todos'}`}>
+          <span className={css.rotuloFiltro}><Icone nome="montador" tamanho={16} /><span>{selecionado?.rotulo ?? 'Todos'}</span></span>
+        </Botao>
+        <Botao compacto variante="principal" icone="mais" onClick={() => setPedido({ montadorId: grupos.length === 1 ? grupos[0]!.id : null, data: dataInicial })}>Agendar visita</Botao>
+      </div>
+      <Resumo visitas={visitas} hoje={hoje} />
+      {semanal ? (
+        <div className={css.rolagem}>
+          <table className={css.grade}>
+            <caption className="so-leitor">Visitas da semana por montador</caption>
+            <thead>
+              <tr>
+                <th scope="col">Responsável</th>
+                {semana.map((d) => (
+                  <th key={d} scope="col" aria-current={d === hoje ? 'date' : undefined}>
+                    <button type="button" onClick={() => { setDia(d); setModo('dia'); }}>
+                      {nomeDoDia(d).slice(0, 3)} {formatarData(d).slice(0, 5)}
+                    </button>
+                  </th>
                 ))}
-              </ul>
-            )}
-          </li>
-        );
-      };
-      conteudo = (
+              </tr>
+            </thead>
+            <tbody>
+              {grupos.map((g) => (
+                <tr key={g.id ?? 'equipe'}>
+                  <th scope="row">{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</th>
+                  {semana.map((d) => {
+                    const vs = porDia.get(d)!.get(g.id) ?? [];
+                    return (
+                      <td key={d}>
+                        {vs.length > 0 && cartoes(vs.slice(0, 2))}
+                        {vs.length > 2 && (
+                          <details className={css.outras}>
+                            <summary>
+                              <span className="so-leitor">Mais visitas às </span>
+                              {vs.slice(2).map((v) => v.hora).join(' · ')}
+                            </summary>
+                            {cartoes(vs.slice(2))}
+                          </details>
+                        )}
+                        <button type="button" className={css.agendar} onClick={() => setPedido({ montadorId: g.id, data: d })}
+                          aria-label={`Agendar para ${g.nome} em ${formatarData(d)}`}>
+                          {vs.length === 0 && <span>Livre</span>}
+                          <Icone nome="mais" tamanho={16} />
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
         <>
-          <ul ref={faixa} className={css.faixaSemana} aria-label="Dias da semana">
+          <ul className={css.faixa} aria-label="Dias da semana">
             {semana.map((d) => {
-              const n = dados.visitas.filter((v) => v.data === d).length;
+              const n = visitas.filter((v) => v.data === d).length;
               return (
                 <li key={d}>
-                  <button type="button" className={css.diaSemana} aria-pressed={d === dia} aria-current={d === hoje ? 'date' : undefined} data-hoje={d === hoje || undefined} onClick={() => setDia(d)}>
-                    <span className={css.nomeDia}>{nomeDoDia(d)}</span>
-                    <strong>{deData(d).getDate()}</strong>
-                    <span className={css.contagemDia}>
-                      {n}
-                      <span className="so-leitor"> {n === 1 ? 'visita' : 'visitas'}</span>
-                    </span>
+                  <button type="button" aria-pressed={d === dia} aria-current={d === hoje ? 'date' : undefined} onClick={() => setDia(d)}>
+                    {nomeDoDia(d).slice(0, 3)}<strong>{deData(d).getDate()}</strong>
+                    <span>{n}<span className="so-leitor"> {n === 1 ? 'visita' : 'visitas'}</span></span>
                   </button>
                 </li>
               );
             })}
           </ul>
-          <h2 className={css.diaTitulo}>{formatarDiaCurto(dia)}</h2>
-          <h3 className={css.grupoTitulo}>Montadores</h3>
-          <ul className={css.grupos}>{grupos.filter((g) => g.id !== null).map(linhaGrupo)}</ul>
-          <ul className={[css.grupos, css.gruposEquipe].join(' ')}>{grupos.filter((g) => g.id === null).map(linhaGrupo)}</ul>
+          <h2 className={css.titulo}>{formatarDiaCurto(dia)}</h2>
+          {grupos.map((g) => {
+            const vs = porDia.get(dia)!.get(g.id) ?? [];
+            return (
+              <section className={css.grupo} key={g.id ?? 'equipe'}>
+                <div className={css.topo}>
+                  <h3>{g.id ? <NomeMontador nome={g.nome} /> : g.nome}</h3>
+                  {!vs.length && <span>Livre</span>}
+                  <BotaoIcone icone="mais" rotulo={`Agendar para ${g.nome}`} onClick={() => setPedido({ montadorId: g.id, data: dia })} />
+                </div>
+                {vs.length > 0 && cartoes(vs)}
+              </section>
+            );
+          })}
         </>
-      );
-    }
-  }
-
-  return (
-    <Pagina titulo="Agenda" largura={computador ? 'total' : 'normal'}>
-      {navegacao}
-      {conteudo}
+      )}
+      {filtrando && (
+        <Escolha titulo="Filtrar por montador" valor={selecionado?.valor ?? null} opcaoVazia="Todos"
+          opcoes={opcoes} onEscolher={setFiltro} onFechar={() => setFiltrando(false)} />
+      )}
+      {atual && (
+        <Janela titulo={nomeCliente(dados, atual)} sobretitulo={estado(atual, hoje)} onFechar={() => setDetalhe(null)}>
+          <div className={css.detalhe}>
+            <strong>{formatarData(atual.data)} · {atual.hora}</strong>
+            <p>{etapa(atual.tipo).nome} · {dados.montador.get(atual.montador_id ?? '')?.nome ?? EQUIPE}</p>
+            {obra && <p>{[obra.rua, obra.numero, obra.complemento, obra.bairro, obra.cidade].filter(Boolean).join(', ')}</p>}
+            {atual.observacao && <p>{atual.observacao}</p>}
+            <Link to={`/obras/${atual.obra_id}`}>Abrir obra</Link>
+            {!atual.feita && (
+              <>
+                <Botao onClick={() => { setDetalhe(null); setEditar(atual); }}>Reagendar</Botao>
+                <Botao variante="principal" onClick={() => { setDetalhe(null); setFeita(atual.id); }}>Visita feita</Botao>
+              </>
+            )}
+          </div>
+        </Janela>
+      )}
       {calendario && (
-        <Calendario titulo="Escolher semana" modo={computador ? 'semana' : 'dia'} valor={dia} permitirLimpar={false} onEscolher={(d) => d && setDia(d)} onFechar={() => setCalendario(false)} />
+        <Calendario titulo={semanal ? 'Escolher semana' : 'Escolher dia'} modo={semanal ? 'semana' : 'dia'} valor={dia} permitirLimpar={false} onEscolher={(d) => d && setDia(d)} onFechar={() => setCalendario(false)} />
       )}
       {pedido && dados && (
         <Escolha
@@ -243,6 +239,8 @@ export default function Agenda() {
         />
       )}
       <Suspense fallback={null}>
+        {editar && <AgendarVisita obraId={editar.obra_id} visitaId={editar.id} onFechar={() => setEditar(null)} />}
+        {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
         {obraEscolhida && (
           <AgendarVisita
             obraId={obraEscolhida.obraId}

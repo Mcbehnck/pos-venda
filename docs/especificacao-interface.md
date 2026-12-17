@@ -93,8 +93,10 @@ Tela cheia, fundo preto em qualquer tema. Barra superior: fechar, posição "3 d
 
 ### Agenda
 
-- Celular: faixa da semana (Domingo a Sábado, rola para o lado em telas estreitas) com contagem por dia, hoje destacado, setas e "Hoje", calendário no modo semana; abaixo, um bloco "Montadores" com uma linha por montador e, 16 px abaixo, o bloco "Equipe da loja". Cada linha: nome, "Livre" sem visitas e botão "+" (Agendar; montagem no 1º horário livre); com visitas, a faixa de ocupação 07h–19h (4 px) e, embaixo do nome, as visitas do dia (hora, cliente, nome completo da visita). Sem linha do tempo separada (decisão do dono).
-- Computador: grade montadores × 7 dias e, 16 px abaixo, um segundo bloco só com a linha "Equipe da loja", com as mesmas colunas (o cabeçalho dos dias aparece só no bloco de cima). Só linhas horizontais; dias em `--cor-texto-2`, hoje em negrito com sublinhado e coluna levemente tingida. Faixa de ocupação (4 px) só nas células com visitas; cada visita: hora em negrito + cliente, tipo embaixo. Passar o mouse numa célula mostra a área de agendar (borda tracejada e "+" no meio), que ocupa todo o espaço livre da célula: a célula inteira num dia vazio, o espaço abaixo das visitas num dia com visitas.
+- O resumo semanal exibe total, realizadas, agendadas e atrasadas, considerando o filtro de responsável. Atrasadas são visitas não realizadas em dias anteriores a hoje.
+- No computador, alternar entre dia e semana. A grade de domingo a sábado tem uma linha por montador e outra para a equipe da loja. Selecionar o cabeçalho de um dia abre a visão diária. Em dias com mais de duas visitas por responsável, expandir os demais horários para ver seus cartões.
+- No celular, a faixa de sete dias traz contagens e seleção do dia. Abaixo, as visitas aparecem por responsável.
+- Cada cartão mostra horário, cliente e tipo. Abrir o cartão exibe detalhes e acesso à obra. Visitas em aberto permitem reagendar e registrar a conclusão. Usar o espaço livre ou o botão de adição para agendar.
 
 ### Busca global
 

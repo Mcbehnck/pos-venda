@@ -1,301 +1,138 @@
-.navegacao {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-1);
-  margin-bottom: var(--esp-3);
-}
-.periodo {
-  flex: 1;
-  min-height: var(--toque-min);
-  border: 0;
-  border-radius: var(--raio-2);
-  background: transparent;
-  font: var(--tipo-corpo-forte);
-  font-variant-numeric: tabular-nums;
-}
-.periodo:hover {
-  background: var(--cor-superficie-2);
-}
-@media (min-width: 900px) {
-  .periodo {
-    flex: none;
-    padding: 0 var(--esp-3);
-  }
-}
-.faixaSemana {
-  position: relative; /* textos para leitor de tela (posição absoluta) ficam dentro da faixa e não alargam a página */
-  display: grid;
-  grid-template-columns: repeat(7, minmax(64px, 1fr));
-  gap: 2px;
-  margin: 0 calc(-1 * var(--esp-4));
-  padding: 0 var(--esp-4);
-  overflow-x: auto;
-  scroll-padding: 0 var(--esp-4);
-  scrollbar-width: none;
-}
-.faixaSemana::-webkit-scrollbar {
-  display: none;
-}
-.diaSemana {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  min-height: 72px;
-  padding: var(--esp-1) 0;
-  border: 0;
-  border-radius: var(--raio-2);
-  background: transparent;
-  font: var(--tipo-apoio);
-}
-.diaSemana strong {
-  font: var(--tipo-titulo-3);
-  font-variant-numeric: tabular-nums;
-}
-.diaSemana[data-hoje] {
-  box-shadow: inset 0 0 0 1px var(--cor-texto);
-}
-.diaSemana[aria-pressed='true'] {
-  background: var(--marca-acao);
-  color: var(--marca-acao-texto);
-}
-.nomeDia {
-  font: var(--tipo-detalhe);
-}
-.contagemDia {
-  font: var(--tipo-detalhe);
-}
-.diaTitulo {
-  font: var(--tipo-titulo-3);
-  margin: var(--esp-5) 0 var(--esp-2);
-}
-.vazio {
-  color: var(--cor-texto-2);
-}
-/* celular: um bloco só, uma linha por montador; as visitas ficam embaixo do nome */
-.grupos {
-  border: 1px solid var(--cor-linha);
-  border-radius: var(--raio-2);
-  background: var(--cor-superficie);
-}
-.gruposEquipe {
-  margin-top: var(--esp-4);
-}
-.grupo {
-  padding: var(--esp-1) var(--esp-1) var(--esp-2) var(--esp-4);
-}
-.grupo + .grupo {
-  border-top: 1px solid var(--cor-linha);
-}
-.grupoTopo {
+.barra, .navegacao, .topo, .modo {
   display: flex;
   align-items: center;
   gap: var(--esp-2);
-  min-height: var(--toque-min);
 }
-.grupoNome {
-  flex: 1;
-  min-width: 0;
-  font: var(--tipo-corpo-forte);
-}
-.livre {
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-}
-.ocupacaoGrupo {
-  margin: var(--esp-1) var(--esp-3) var(--esp-1) 0;
-}
-.visitasGrupo {
-  margin-right: var(--esp-3);
-}
-.itemTempo {
-  display: flex;
-  gap: var(--esp-3);
-  padding: var(--esp-2) 0;
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--raio-1);
-}
-.itemTempo:hover {
-  background: var(--cor-superficie-2);
-}
-.itemTempo[data-feita] {
-  color: var(--cor-texto-2);
-}
-.horaTempo {
-  font: var(--tipo-corpo-forte);
-  width: 48px;
-  flex: none;
-}
-.textosTempo {
-  display: flex;
-  flex-direction: column;
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-}
-.textosTempo strong {
-  font: var(--tipo-corpo-forte);
-  color: var(--cor-texto);
-}
-.gradeRolagem {
-  overflow-x: auto;
-}
-.grade {
-  width: 100%;
-  min-width: 960px;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.cantoGrade,
-.nomeLinha {
-  width: 160px;
-  text-align: left;
-  padding: var(--esp-2) var(--esp-3);
-  font: var(--tipo-corpo-forte);
-}
-.cabecalhoDia {
-  padding: var(--esp-3) var(--esp-2) var(--esp-2);
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-  text-align: left;
-}
-.cabecalhoDia[data-hoje] {
-  color: var(--cor-texto);
-  font-weight: 700;
-  box-shadow: inset 0 -2px 0 var(--cor-texto);
-}
-.celula {
-  vertical-align: top;
-  padding: var(--esp-2) var(--esp-1);
-  border-top: 1px solid var(--cor-linha);
-}
-.celula[data-hoje] {
-  background: color-mix(in srgb, var(--cor-superficie-2) 45%, transparent);
-}
-.nomeLinha {
-  border-top: 1px solid var(--cor-linha);
-  vertical-align: top;
-}
-.visitasCelula {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-1);
-}
-.visitasCelula:not(:first-child) {
-  margin-top: var(--esp-2);
-}
-.visita {
-  display: flex;
-  flex-direction: column;
-  padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--raio-1);
-  background: var(--cor-superficie-2);
-  color: var(--cor-texto);
-  font: var(--tipo-apoio-menor);
-  text-decoration: none;
-  overflow: hidden;
-}
-.visita:hover {
-  box-shadow: inset 0 0 0 1px var(--cor-borda-campo);
-}
-.horaVisita {
-  font-weight: 700;
-}
-.visita[data-feita] {
-  color: var(--cor-texto-2);
-}
-.tipoVisita {
-  color: var(--cor-texto-2);
-}
-/* a área de agendar ocupa todo o espaço livre da célula (a célula inteira quando o dia está vazio) */
-.celula {
-  height: 1px; /* deixa o conteúdo usar height: 100% dentro da célula da tabela */
-}
-.celulaConteudo {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 56px;
-}
-.agendarCelula {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 40px;
-  margin-top: var(--esp-1);
-  border: 1px solid transparent;
-  border-radius: var(--raio-1);
+.barra { flex-wrap: wrap; margin-block: var(--esp-3); }
+.navegacao { margin-right: auto; gap: var(--esp-1); }
+.periodo, .modo button, .faixa button, .grade button {
+  border: 0;
   background: transparent;
+  color: inherit;
+  min-height: var(--toque-min);
+  border-radius: var(--raio-2);
+  font: var(--tipo-apoio);
+  font-variant-numeric: tabular-nums;
+}
+.periodo { flex: 1; font: var(--tipo-corpo-forte); }
+.modo { gap: 0; padding: 2px; background: var(--cor-superficie-2); border-radius: var(--raio-2); }
+.modo button { padding-inline: var(--esp-3); font-weight: 600; }
+.modo button[aria-pressed='true'] { background: var(--cor-superficie); box-shadow: 0 0 0 1px var(--cor-linha); }
+.filtro { max-width: 220px; min-width: 0; }
+.filtro span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filtro .rotuloFiltro { display: flex; align-items: center; gap: var(--esp-2); }
+.filtro svg { flex: none; }
+.resumo, .rolagem, .grupo, .faixa {
+  border: 1px solid var(--cor-linha);
+  background: var(--cor-superficie);
+  border-radius: var(--raio-3);
+}
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--cor-linha);
+  overflow: hidden;
+  margin-bottom: var(--esp-4);
+}
+.resumo div { background: var(--cor-superficie); padding: var(--esp-3) var(--esp-4); }
+.resumo dt { font: var(--tipo-detalhe); color: var(--cor-texto-2); }
+.resumo dd { margin: var(--esp-1) 0 0; font: var(--tipo-titulo-1); font-variant-numeric: tabular-nums; }
+.resumo [data-alerta] { background: var(--cor-perigo-fundo); }
+.resumo [data-alerta] :is(dt, dd) { color: var(--cor-perigo-texto); }
+.rolagem { overflow: auto; max-height: 74dvh; }
+.grade {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 1020px;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+.grade :is(td, th) { padding: var(--esp-1); position: relative; }
+.grade tbody :is(th, td) { border-top: 1px solid var(--cor-linha); }
+.grade th {
+  font: var(--tipo-corpo-forte);
+  background: var(--cor-superficie);
+  position: sticky;
+  z-index: 1;
+}
+.grade th:first-child { left: 0; width: 16%; text-align: left; padding-inline: var(--esp-3); overflow-wrap: anywhere; }
+.grade th > span, .topo h3 > span { white-space: normal; }
+.grade thead th { top: 0; z-index: 3; }
+.grade thead th:first-child { z-index: 4; }
+.grade td { vertical-align: top; }
+.grade :is(td, th) + :is(td, th) { border-left: 1px solid var(--cor-linha); }
+.grade button { width: 100%; }
+.grade th button { font-weight: 600; }
+.grade [aria-current] button, .faixa [aria-pressed='true'] {
+  background: var(--marca-acao);
+  color: var(--marca-acao-texto);
+}
+.grade .agendar {
+  display: flex;
+  gap: var(--esp-1);
+  justify-content: center;
+  align-items: center;
   color: var(--cor-texto-2);
-  opacity: 0;
+}
+.grade td:has(> .agendar:only-child) { vertical-align: middle; }
+.agendar::after { content: ""; position: absolute; inset: 0; }
+.grade .cartoes, .outras { position: relative; z-index: 1; }
+.grade tbody th { z-index: 2; }
+.outras summary {
+  padding: var(--esp-2) var(--esp-1);
+  min-height: var(--toque-min);
+  color: var(--marca-texto);
   cursor: pointer;
-  transition: opacity var(--mov-rapido);
+  font: var(--tipo-detalhe);
+  font-variant-numeric: tabular-nums;
 }
-.celulaConteudo > .agendarCelula:first-child {
-  margin-top: 0;
+.grade button:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .agendar:only-child svg { display: none; }
+  .agendar:only-child:is(:hover, :focus-visible) svg { display: block; }
+  .grade .agendar:hover, .periodo:hover, .grade th:not([aria-current]) button:hover,
+  .faixa button[aria-pressed='false']:hover { background: var(--cor-superficie-2); color: var(--marca-texto); }
 }
-/* abaixo das visitas, a área de agendar fica baixa: a linha do montador não sobra altura */
-.celulaConteudo > .agendarCelula:not(:first-child) {
-  flex: none;
-  min-height: 28px;
-}
-.celula:hover .agendarCelula,
-.agendarCelula:focus-visible {
-  opacity: 1;
-  border-color: var(--cor-borda-campo);
-}
-.agendarCelula:hover {
-  background: color-mix(in srgb, var(--cor-superficie-2) 60%, transparent);
-  color: var(--cor-texto);
-}
-@media (prefers-reduced-motion: reduce) {
-  .agendarCelula {
-    transition: none;
-  }
-}
-
-/* Montadores e Equipe da loja: dois blocos com as mesmas colunas, separados por espaço.
-   O cabeçalho dos dias aparece uma vez, no bloco de cima; o de baixo segue as mesmas colunas. */
-.colunaNome {
-  width: 160px;
-}
-.blocoGrade {
-  min-width: 960px;
+.cartoes { display: grid; gap: var(--esp-1); }
+.cartoes .visita {
+  display: grid;
+  width: 100%;
+  gap: var(--esp-1);
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio-2);
-  background: var(--cor-superficie);
-  overflow: hidden;
-}
-.blocoGrade + .blocoGrade {
-  margin-top: var(--esp-4);
-}
-.blocoGrade + .blocoGrade .nomeLinha,
-.blocoGrade + .blocoGrade .celula {
-  border-top: 0;
-}
-.grupoTitulo {
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto);
+  padding: var(--esp-2);
+  text-align: left;
   font: var(--tipo-apoio);
-  font-weight: 600;
-  color: var(--cor-texto-2);
-  margin: 0 0 var(--esp-2);
+  overflow-wrap: anywhere;
 }
-.cartoesEquipe {
-  margin-top: var(--esp-5);
+.visita > span { color: var(--cor-texto-2); font: var(--tipo-detalhe); }
+.hora { display: flex; justify-content: space-between; align-items: center; font: var(--tipo-corpo-forte); font-variant-numeric: tabular-nums; }
+.cartoes [data-estado='Realizada'] { background: color-mix(in srgb, var(--cor-sucesso) 9%, var(--cor-superficie)); }
+.cartoes [data-estado='Realizada'] .hora { color: var(--cor-sucesso); }
+.cartoes [data-estado='Atrasada'] { background: var(--cor-perigo-fundo); }
+.cartoes [data-estado='Atrasada'] .hora { color: var(--cor-perigo-texto); }
+.cartoes .visita:hover { border-color: var(--marca-texto); }
+.faixa { display: grid; grid-template-columns: repeat(7, 1fr); padding: var(--esp-1); }
+.faixa button { width: 100%; display: grid; justify-items: center; padding: var(--esp-2) 0; gap: 2px; font: var(--tipo-detalhe); }
+.faixa button[aria-current] { box-shadow: inset 0 0 0 2px var(--marca-texto); }
+.faixa strong { font: var(--tipo-titulo-3); }
+.titulo { font: var(--tipo-titulo-3); margin-block: var(--esp-4) var(--esp-2); }
+.grupo { margin-bottom: var(--esp-2); padding: var(--esp-1) var(--esp-3); }
+.topo h3 { margin-right: auto; min-width: 0; overflow-wrap: anywhere; font: var(--tipo-corpo-forte); }
+.topo > span { font: var(--tipo-apoio); color: var(--cor-texto-2); }
+.grupo .cartoes { padding-bottom: var(--esp-2); gap: var(--esp-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.grupo .visita { padding: var(--esp-3); font: var(--tipo-corpo); }
+.detalhe { display: grid; gap: var(--esp-3); overflow-wrap: anywhere; }
+.detalhe a { color: var(--marca-texto); font: var(--tipo-corpo-forte); }
+@media (max-width: 899px) {
+  .navegacao { flex-basis: 100%; }
+  .barra > button { flex: 1; max-width: none; }
 }
-
-.blocoGrade, .grupos { border-radius: var(--raio-3); }
-.cabecalhoDia, .cantoGrade { background: var(--cor-superficie-2); }
-.visita { border-radius: var(--raio-2); padding: var(--esp-2); }
-.horaTempo, .horaVisita { font-variant-numeric: tabular-nums; }
-@media (hover: none) { .agendarCelula { opacity: 1; } }
-
-@media (min-width: 900px) { .gradeRolagem { background: transparent; border: 0; } .celula { border-left: 1px solid var(--cor-linha); } .visita { border: 1px solid var(--cor-linha); background: var(--cor-fundo); } .navegacao { background: var(--cor-superficie); padding: var(--esp-2); border-radius: var(--raio-2); } }
-
-@media (min-width: 900px) {
-  .grade, .blocoGrade { min-width: 880px; }
-  .navegacao { display: flex; flex-wrap: wrap; margin-bottom: var(--esp-3); }
-  .visita { overflow-wrap: anywhere; }
-  .blocoGrade + .blocoGrade { margin-top: var(--esp-5); }
+@media (max-width: 599px) {
+  .resumo { grid-template-columns: repeat(2, 1fr); }
+  .resumo div { padding: var(--esp-2) var(--esp-3); }
+  .resumo dd { font: var(--tipo-titulo-2); }
 }
