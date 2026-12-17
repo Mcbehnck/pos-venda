@@ -57,12 +57,13 @@ Confira o cálculo em [contraste.ts](../src/dominio/contraste.ts). Teste com cor
 A cor da loja nunca é usada para status, foco ou perigo.
 
 ## 4. Espaçamento, raios, sombras, movimento
+Separe grupos com espaço e superfícies de fundo. Use `--cor-controle` e `--cor-controle-hover` nas ações secundárias. Reserve linhas discretas para separar registros e mantenha sinais de foco, seleção e erro. Use sombras em elementos sobrepostos.
 
 | Grupo | Tokens |
 | --- | --- |
 | Espaço (base 4) | `--esp-1` 4 · `--esp-2` 8 · `--esp-3` 12 · `--esp-4` 16 · `--esp-5` 24 · `--esp-6` 32 · `--esp-7` 48 px |
 | Toque | `--toque-min` 44 px (todos os alvos); linhas de lista 56–72 px |
-| Raio | 4, 6 e 10 px, além do token de pílula |
+| Raio | 8 px nos detalhes, 14 px nos controles, 20 px nos cartões e 24 px nas janelas flutuantes, além do token de pílula |
 | Movimento | 120 ou 220 ms. Respeite movimento reduzido. |
 | Quebras | Computador a partir de 900 px e visão larga a partir de 1440 px |
 
@@ -78,7 +79,7 @@ A cor da loja nunca é usada para status, foco ou perigo.
 
 | Componente | Variantes e estados | Acessibilidade |
 | --- | --- | --- |
-| Botão | principal (cor da loja), secundário (contorno), fantasma, perigo; normal, foco, pressionado, desativado, "Salvando…" com indicador | `<button>`; ícone sozinho leva `aria-label`; desativado com `aria-disabled` e motivo visível |
+| Botão | principal (azul Topus), secundário (fundo neutro), fantasma, perigo; normal, foco, pressionado, desativado, "Salvando…" com indicador | `<button>`; ícone sozinho leva `aria-label`; desativado com `aria-disabled` e motivo visível |
 | Janela de escolha | lista simples, com busca opcional, com opção vazia opcional; celular: folha de baixo para cima em tela cheia; computador: janela central | `role="dialog"`, `aria-modal`, foco preso, Esc fecha, foco volta ao campo de origem |
 | Calendário | mês com semana no domingo, Hoje, Limpar data, modo escolher semana | grade com setas do teclado, dia de hoje anunciado |
 | Horários | grupos Manhã (07:00–11:30), Tarde (12:00–17:30), Noite (18:00–19:00); ocupados riscados e com texto "ocupado" para o montador escolhido | cada horário é um botão; ocupados desativados com motivo |

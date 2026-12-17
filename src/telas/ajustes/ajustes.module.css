@@ -1,7 +1,7 @@
 .lista {
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
-  border: 1px solid var(--cor-linha);
+  border: 0;
 }
 .lista > li + li {
   border-top: 1px solid var(--cor-linha);
@@ -191,7 +191,7 @@
     background: transparent;
   }
   .listaGrade > li {
-    border: 1px solid var(--cor-linha);
+    border: 0;
     border-radius: var(--raio-2);
     background: var(--cor-superficie);
     overflow: hidden;
@@ -213,7 +213,7 @@
   font: var(--tipo-corpo-forte);
 }
 
-.lista, .listaGrade > li { border-radius: var(--raio-3); }
+.lista, .listaGrade > li { border-radius: var(--raio-cartao); }
 .menuGrupo { font: var(--tipo-detalhe); }
 .itemMenu { font: var(--tipo-apoio); }
 .itemMenu[aria-current='page'] { font-weight: 700; }

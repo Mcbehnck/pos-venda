@@ -21,14 +21,14 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  border: 1px solid var(--cor-borda-campo);
+  border: 1px solid transparent;
   border-radius: var(--raio-2);
-  background: var(--cor-superficie);
+  background: var(--cor-controle);
   font: var(--tipo-corpo);
   font-variant-numeric: tabular-nums;
 }
-.hora:hover:not([aria-disabled]) {
-  background: var(--cor-superficie-2);
+.hora:hover:not([aria-disabled], [aria-pressed='true']) {
+  background: var(--cor-controle-hover);
 }
 .hora[aria-pressed='true'] {
   background: var(--marca-acao);
@@ -37,8 +37,7 @@
   font-weight: 700;
 }
 .hora[aria-disabled] {
-  background: var(--cor-superficie-2);
-  border-color: var(--cor-linha);
+  background: transparent;
   color: var(--cor-texto-2);
   cursor: not-allowed;
 }

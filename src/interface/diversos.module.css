@@ -132,14 +132,14 @@
   flex: 1;
   min-height: 44px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--raio-2);
   background: transparent;
   font: var(--tipo-corpo);
 }
 .segmento[aria-checked='true'] {
-  background: var(--cor-superficie);
   font-weight: 700;
-  box-shadow: inset 0 0 0 2px var(--cor-texto);
+  color: var(--cor-sobre-produto);
+  background: var(--cor-produto);
 }
 .fichas {
   display: flex;
@@ -155,15 +155,15 @@
   flex: none;
   min-height: var(--toque-min);
   padding: 0 var(--esp-3);
-  border: 1px solid var(--cor-borda-campo);
+  border: 1px solid transparent;
   border-radius: var(--raio-pilula);
-  background: var(--cor-superficie);
+  background: var(--cor-controle);
   font: var(--tipo-apoio);
   font-weight: 600;
   white-space: nowrap;
 }
-.ficha:hover {
-  background: var(--cor-superficie-2);
+.ficha:hover:not([aria-pressed="true"]) {
+  background: var(--cor-controle-hover);
 }
 .ficha[aria-pressed='true'] {
   background: var(--marca-acao);
@@ -175,5 +175,5 @@
   opacity: 0.85;
 }
 
-.vazio { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-3); font: var(--tipo-apoio); }
+.vazio { background: var(--cor-superficie); border: 0; border-radius: var(--raio-cartao); font: var(--tipo-apoio); }
 .miniatura, .miniaturaVazia { border-radius: var(--raio-2); }

@@ -17,15 +17,15 @@
 .periodo { flex: 1; font: var(--tipo-corpo-forte); }
 .modo { gap: 0; padding: 2px; background: var(--cor-superficie-2); border-radius: var(--raio-2); }
 .modo button { padding-inline: var(--esp-3); font-weight: 600; }
-.modo button[aria-pressed='true'] { background: var(--cor-superficie); box-shadow: 0 0 0 1px var(--cor-linha); }
+.modo button[aria-pressed='true'] { background: var(--cor-superficie); }
 .filtro { max-width: 220px; min-width: 0; }
 .filtro span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .filtro .rotuloFiltro { display: flex; align-items: center; gap: var(--esp-2); }
 .filtro svg { flex: none; }
 .resumo, .rolagem, .grupo, .faixa {
-  border: 1px solid var(--cor-linha);
+  border: 0;
   background: var(--cor-superficie);
-  border-radius: var(--raio-3);
+  border-radius: var(--raio-cartao);
 }
 .resumo {
   display: grid;
@@ -61,7 +61,6 @@
 .grade thead th { top: 0; z-index: 3; }
 .grade thead th:first-child { z-index: 4; }
 .grade td { vertical-align: top; }
-.grade :is(td, th) + :is(td, th) { border-left: 1px solid var(--cor-linha); }
 .grade button { width: 100%; }
 .grade th button { font-weight: 600; }
 .grade [aria-current] button, .faixa [aria-pressed='true'] {
@@ -99,7 +98,7 @@
   display: grid;
   width: 100%;
   gap: var(--esp-1);
-  border: 1px solid var(--cor-linha);
+  border: 0;
   border-radius: var(--raio-2);
   background: var(--cor-superficie-2);
   color: var(--cor-texto);
@@ -114,7 +113,7 @@
 .cartoes [data-estado='Realizada'] .hora { color: var(--cor-sucesso); }
 .cartoes [data-estado='Atrasada'] { background: var(--cor-perigo-fundo); }
 .cartoes [data-estado='Atrasada'] .hora { color: var(--cor-perigo-texto); }
-.cartoes .visita:hover { border-color: var(--marca-texto); }
+.cartoes .visita:hover { box-shadow: inset 0 0 0 2px var(--marca-acao); }
 .faixa { display: grid; grid-template-columns: repeat(7, 1fr); padding: var(--esp-1); }
 .faixa button { width: 100%; display: grid; justify-items: center; padding: var(--esp-2) 0; gap: 2px; font: var(--tipo-detalhe); }
 .faixa button[aria-current] { box-shadow: inset 0 0 0 2px var(--marca-texto); }

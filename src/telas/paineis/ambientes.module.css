@@ -27,7 +27,7 @@
 }
 .item {
   padding: var(--esp-2) var(--esp-2) var(--esp-3);
-  border: 1px solid var(--cor-linha);
+  border: 1px solid transparent;
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
 }
@@ -72,7 +72,7 @@
   color: var(--cor-texto-2);
 }
 
-.item { border-radius: var(--raio-3); padding: var(--esp-3); }
+.item { border-radius: var(--raio-cartao); padding: var(--esp-3); }
 .linhaCampos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .linhaNome > :nth-child(2), .outro > :first-child { min-width: 0; }

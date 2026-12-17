@@ -5,6 +5,8 @@
 Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes
+- 2026-12-17 · Codex · `codex/superficies` — Superfícies sem contornos decorativos, cantos de 8 a 24 px e controles compartilhados. Passaram 73 testes, typecheck e build local. Capturas antes e depois em Chromium com 393 e 1440 px nos dois temas, incluindo Hoje, Agenda, Obras, detalhe e Ajustes. Conferido foco de teclado no agendamento. Revisão manual sem skills de design ou aparelho físico.
+
 - 2026-12-17 · Codex · `codex/menu-sem-contornos` — Removidos contornos visíveis dos quatro links do menu no computador. Passaram 73 testes, typecheck e build local. Playwright nos dois temas com Agenda ativa, área de clique e foco de teclado. Revisão manual sem skills de design.
 
 - 2026-12-17 · Codex · `codex/azul-topus` — Azul #326FEA da logo nos dois temas, abertura, ações, montagem e avatares. Índigo e azul compartilham uma opção sem alterar registros. 73 testes, typecheck e build local passaram. Marca completa com nome ampliado e alinhado ao símbolo na abertura e nos cabeçalhos. Playwright em seis larguras de 360 a 1440 px nos dois temas. Contraste branco sobre azul 4,57:1. Texto azul pequeno em cinza pode ficar abaixo de 4,5:1. Revisão manual sem skills de design.

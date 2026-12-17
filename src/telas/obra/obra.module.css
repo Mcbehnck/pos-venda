@@ -43,15 +43,15 @@
   gap: var(--esp-2);
   min-height: 48px;
   padding: 0 var(--esp-3);
-  border: 1px solid var(--cor-borda-campo);
+  border: 1px solid transparent;
   border-radius: var(--raio-2);
-  background: var(--cor-superficie);
+  background: var(--cor-controle);
   color: var(--cor-texto);
   font: var(--tipo-corpo-forte);
   text-decoration: none;
 }
 .contato:hover:not([aria-disabled]) {
-  background: var(--cor-superficie-2);
+  background: var(--cor-controle-hover);
 }
 .contato[aria-disabled] {
   opacity: 0.4;
@@ -61,7 +61,7 @@
 .conteudo, .lateral { min-width: 0; }
 .lateral {
   background: var(--cor-superficie);
-  border-radius: var(--raio-3);
+  border-radius: var(--raio-cartao);
   overflow-wrap: anywhere;
 }
 .regua, .resumo {
@@ -87,7 +87,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   flex-direction: column;
   gap: var(--esp-3);
   padding: var(--esp-4);
-  border-radius: var(--raio-3);
+  border-radius: var(--raio-cartao);
 }
 .passoTitulo {
   display: flex;
@@ -118,7 +118,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   padding: 0 var(--esp-2);
   overflow-x: auto;
   background: var(--cor-fundo);
-  border-bottom: 1px solid var(--cor-linha);
+  gap: var(--esp-1);
 }
 .aba {
   position: relative;
@@ -156,6 +156,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   right: var(--esp-2);
   bottom: 0;
   height: 3px;
+  border-radius: var(--raio-pilula);
   background: var(--marca-texto);
   animation: sublinhar var(--mov-rapido) var(--curva);
 }
@@ -292,7 +293,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   margin-top: var(--esp-4);
   padding: var(--esp-5);
   background: var(--cor-superficie);
-  border-radius: var(--raio-3);
+  border-radius: var(--raio-cartao);
   text-align: center;
   color: var(--cor-texto-2);
   font: var(--tipo-apoio);
@@ -309,7 +310,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 .lista {
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
-  border: 1px solid var(--cor-linha);
+  border: 0;
 }
 .item {
   display: flex;
@@ -378,7 +379,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   border-top: 1px solid var(--cor-linha);
 }
 
-.lista { border-radius: var(--raio-3); }
+.lista { border-radius: var(--raio-cartao); }
 .endereco { color: var(--cor-texto-2); }
 .passo[data-alerta] { background: var(--cor-perigo-fundo); }
 

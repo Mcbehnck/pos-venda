@@ -33,7 +33,7 @@
   align-items: center;
   gap: var(--esp-2);
   padding: var(--esp-5);
-  border: 2px solid var(--cor-borda-campo);
+  border: 2px solid transparent;
   border-radius: var(--raio-2);
   color: var(--cor-texto-2);
 }
@@ -74,7 +74,7 @@
   background: var(--cor-superficie);
 }
 
-.soltar { border-radius: var(--raio-3); background: var(--cor-fundo); }
+.soltar { border-radius: var(--raio-3); background: var(--cor-controle); }
 .grade { gap: var(--esp-2); }
 
 .instrucao {

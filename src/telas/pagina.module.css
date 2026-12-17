@@ -143,9 +143,8 @@
 }
 
 @media (min-width: 900px) {
- .topo, .pagina[data-largura='larga'] .topo, .pagina[data-largura='total'] .topo { padding: var(--esp-4) var(--esp-5); background: var(--cor-superficie); border-bottom: 1px solid var(--cor-linha); margin-bottom: var(--esp-3); }
+ .topo, .pagina[data-largura='larga'] .topo, .pagina[data-largura='total'] .topo { padding: var(--esp-4) var(--esp-5); background: var(--cor-superficie); margin-bottom: var(--esp-grupos); }
  .corpo, .pagina[data-largura='larga'] .corpo, .pagina[data-largura='total'] .corpo, .pagina[data-largura='ampla'] .corpo { padding-inline: var(--esp-5); }
- .secaoTopo { border-bottom: 1px solid var(--cor-linha); }
 }
 
 /* Um só eixo de margens para títulos e conteúdo, inclusive Agenda total. */
