@@ -24,9 +24,9 @@ export default defineConfig({
         background_color: '#f2f3f4',
         theme_color: '#2b3036',
         icons: [
-          { src: '/icone-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icone-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icone-mascara-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/topus-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/topus-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/topus-mascara-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       injectManifest: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] },
