@@ -92,6 +92,7 @@ export default function Hoje() {
   const deAmanha = naoFeitas.filter((v) => v.data === amanha);
   const proximas = naoFeitas.filter((v) => v.data > amanha).slice(0, 5);
   const agendaLivre = !deHoje.length && !deAmanha.length && !proximas.length;
+  const fotosNaAgenda = computador && agendaLivre && atrasadas.length === 0;
   const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => a.aberta_em.localeCompare(b.aberta_em));
   const limite = somarDias(hoje, -6);
   const fotos7 = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) >= limite);
@@ -302,13 +303,19 @@ export default function Hoje() {
       {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
-        <div className={css.areaAgenda}>{agenda}</div>
+        <div className={css.areaAgenda}>
+          {agenda}
+          {fotosNaAgenda && fotos}
+        </div>
         <div className={css.resumos}>
           <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
             {lateral}
             <Acompanhamento dados={dados} />
           </div>
-          <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
+          <div className={css.areaFotos}>
+            {!fotosNaAgenda && fotos}
+            <Atividade dados={dados} hoje={hoje} />
+          </div>
         </div>
       </div>
       {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}

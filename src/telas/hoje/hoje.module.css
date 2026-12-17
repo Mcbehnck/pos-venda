@@ -327,7 +327,7 @@
   .cartaoLink { flex-basis: 100%; }
 }
 @media (min-width: 900px) {
-  .areaFotos .grade { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .painel .grade { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
 }
 .data { display: block; font: var(--tipo-detalhe); color: var(--cor-texto-2); }
 .resumoLista { max-height: 21rem; overflow-y: auto; }
