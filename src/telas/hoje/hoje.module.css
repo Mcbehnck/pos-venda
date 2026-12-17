@@ -337,6 +337,7 @@
   color: var(--cor-texto-2);
   font: var(--tipo-apoio);
 }
+.vazio > svg { flex-shrink: 0; }
 .vazio strong { font: var(--tipo-corpo-forte); color: var(--cor-texto); }
 .areaAgenda, .areaPendencias, .areaFotos { min-width: 0; }
 .painel { padding-bottom: var(--esp-5); }
