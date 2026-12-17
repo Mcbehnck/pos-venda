@@ -26,8 +26,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [atualizar]);
 
   useEffect(() => {
-    aplicarMarca(sessao?.loja.cor ?? null);
-  }, [sessao?.loja.cor]);
+    aplicarMarca();
+  }, []);
 
   return <Contexto.Provider value={{ sessao, carregando, atualizar, definir: setSessao }}>{children}</Contexto.Provider>;
 }

@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · PR #23 (em revisão, baseado no PR #22) — Cor azul fixa no lugar da cor configurável por loja, conforme pedido do dono. Azul escuro no tema claro e azul claro no escuro; removida aplicação dinâmica da cor da loja na sessão. Passaram 73 testes, typecheck e build de demonstração. Próximo passo: revisar o preview atualizado e fazer merge após o PR #22.
+
 - 2026-12-17 · Codex · `codex/ficha-obra` — Ficha da obra com lateral de acompanhamento, etapas verticais recolhíveis no celular, abas com contagens, edição no topo e galeria integrada. Preview normal da loja, PR #20 separado. Passaram 73 testes, typecheck e build local. Playwright verificou sete larguras e dois temas com e sem fotos. Revisão manual sem skills de design, axe ou Lighthouse. Próximo passo é revisar o preview.
 
 - 2026-12-17 · Codex · PR #21 — Corrigido o botão Livre que excedia as linhas vazias em 12 px. Playwright verificou semanas vazias e mistas, clique por linha e ausência de rolagem vertical extra em semana vazia (900, 1280 e 2048 px nos dois temas). Passaram 73 testes, typecheck e build de demonstração. Revisão manual sem skills de design. Próximo passo é conferir o preview.

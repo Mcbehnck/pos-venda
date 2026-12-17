@@ -120,9 +120,15 @@
   --status-concluida: #008a17;
 }
 
-/* cor da loja: definida em tempo de execução (marca/aplicarMarca.ts); grafite até lá */
+/* Azul fixo da marca do produto. */
 :root {
-  --marca-acao: var(--cor-produto);
-  --marca-acao-texto: var(--cor-sobre-produto);
-  --marca-texto: var(--cor-texto);
+  --marca-acao: #1d4ed8;
+  --marca-acao-texto: #ffffff;
+  --marca-texto: #1d4ed8;
+}
+
+[data-tema='escuro'] {
+  --marca-acao: #93b4ff;
+  --marca-acao-texto: #111827;
+  --marca-texto: #93b4ff;
 }
