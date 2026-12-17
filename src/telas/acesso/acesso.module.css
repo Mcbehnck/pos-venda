@@ -66,6 +66,8 @@
 }
 
 .logotipoTopus { display: block; max-width: 100%; color: var(--cor-texto); }
+/* Alinha a linha de base ao símbolo e deixa a haste do p descer. */
+.marcaCompacta .logotipoTopus { transform: translateY(9%); }
 
 .marca { justify-content: center; }
 .titulo { letter-spacing: -0.025em; }

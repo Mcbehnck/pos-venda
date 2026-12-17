@@ -14,7 +14,7 @@ import { useSair } from './Ajustes';
 import css from './ajustes.module.css';
 import cssForm from '../formulario.module.css';
 
-const NOMES_COR = ['Grafite', 'Índigo', 'Roxo', 'Vermelho', 'Marrom', 'Verde', 'Verde-azulado', 'Azul'];
+const NOMES_COR = ['Grafite', null, 'Roxo', 'Vermelho', 'Marrom', 'Verde', 'Verde-azulado', 'Azul'];
 
 export default function Conta() {
   const computador = useComputador();
@@ -63,12 +63,12 @@ export default function Conta() {
           </Secao>
           <Secao titulo="Cor do avatar">
             <div role="radiogroup" aria-label="Cor do avatar" className={css.cores}>
-              {NOMES_COR.map((n, i) => (
+              {NOMES_COR.map((n, i) => n && (
                 <button
                   key={n}
                   type="button"
                   role="radio"
-                  aria-checked={usuario.cor_avatar === i}
+                  aria-checked={(usuario.cor_avatar === 1 ? 7 : usuario.cor_avatar) === i}
                   aria-label={n}
                   className={css.cor}
                   style={{ background: `var(--avatar-${i})` }}

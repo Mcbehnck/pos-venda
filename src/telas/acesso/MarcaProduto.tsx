@@ -1,8 +1,18 @@
 import css from './acesso.module.css';
 
+export function SimboloTopus({ compacto = false }: { compacto?: boolean }) {
+  return (
+    <svg width={compacto ? 32 : 52} height={compacto ? 28 : 46} viewBox="270 340 710 628" fill="var(--azul-topus)" aria-hidden="true">
+      <path d="M302 362.5H948Q968 362.5 968 383V445C968 482 942 510 908 510H302Q282 510 282 489V383Q282 362.5 302 362.5Z" />
+      <path d="M694 536Q697 536 697 539V928Q697 945.5 679 945.5H519Q501.5 945.5 501.5 928V707C501.5 614 582 536 675 536Z" />
+    </svg>
+  );
+}
+
 export function MarcaProduto({ compacta = false }: { compacta?: boolean }) {
   return (
     <div className={compacta ? css.marcaCompacta : css.marca}>
+      {compacta && <SimboloTopus compacto />}
       <svg
         className={css.logotipoTopus}
         role="img"
@@ -11,8 +21,8 @@ export function MarcaProduto({ compacta = false }: { compacta?: boolean }) {
         preserveAspectRatio="xMinYMid meet"
         fill="currentColor"
         fillRule="evenodd"
-        width={compacta ? 97 : 153}
-        height={compacta ? 32 : 50}
+        width={compacta ? 114 : 153}
+        height={compacta ? 37 : 50}
       >
           <path d="M735 238H920Q922.5 238 922.5 241V271Q922.5 273.5 920 273.5H849.5V451Q849.5 454 847 454H811Q808 454 808 451V273.5H735Q732 273.5 732 271V241Q732 238 735 238Z"/>
           <path d="M1001 283C1053 283 1093.5 318 1093.5 370S1053 457 1001 457 908.5 422 908.5 370 949 283 1001 283ZM1001 314C971 314 949 338 949 370S971 423.5 1001 423.5 1052.5 402 1052.5 370 1031 314 1001 314Z"/>
