@@ -26,6 +26,8 @@ import VisitaFeita from '../paineis/VisitaFeita';
 import AgendarVisita from '../paineis/AgendarVisita';
 import Visualizador from '../obra/Visualizador';
 
+const LIMITE_FOTOS = 8;
+
 function tempoAberta(dias: number) {
   return dias <= 0 ? 'Aberta hoje' : dias === 1 ? 'Há 1 dia' : `Há ${dias} dias`;
 }
@@ -60,6 +62,7 @@ export default function Hoje() {
   const conectado = useConectado();
   const [feita, setFeita] = useState<Id | null>(null);
   const [reagendar, setReagendar] = useState<Visita | null>(null);
+  const [todasFotos, setTodasFotos] = useState(false);
   const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
 
   useEffect(() => {
@@ -229,7 +232,7 @@ export default function Hoje() {
         </section>
       )}
       {(computador || deHoje.length > 0) && (
-        <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length} acao={computador && <Link className={css.verAgenda} to="/agenda">Ver agenda →</Link>}>
+        <Secao titulo="Visitas de hoje" id="hoje" contagem={deHoje.length} acao={<Link className={css.verAgenda} to="/agenda">Ver agenda →</Link>}>
           {deHoje.length ? <ul className={css.lista}>{deHoje.map((v) => linhaVisita(v, true))}</ul> : (
             <div className={css.vazio}><Icone nome="calendario" tamanho={24} /><strong>Agenda livre hoje</strong></div>
           )}
@@ -278,14 +281,25 @@ export default function Hoje() {
     </>
   );
 
+  const fotosVisiveis = todasFotos ? fotos7 : fotos7.slice(0, LIMITE_FOTOS);
   const fotos = (
     <>
-      <Secao titulo="Fotos dos últimos 7 dias" id="fotos" contagem={fotos7.length}>
+      <Secao
+        titulo="Fotos dos últimos 7 dias"
+        id="fotos"
+        contagem={fotos7.length}
+        acao={fotos7.length > LIMITE_FOTOS && (
+          <button type="button" className={css.alternarFotos} aria-controls="fotos-recentes"
+            aria-expanded={todasFotos} onClick={() => setTodasFotos((valor) => !valor)}>
+            {todasFotos ? 'Ver menos' : 'Ver todas'}
+          </button>
+        )}
+      >
         {fotos7.length === 0 ? (
           <div className={css.vazio}><Icone nome="galeria" tamanho={24} /><strong>Sem fotos recentes</strong></div>
         ) : (
-          <ul className={css.grade}>
-            {fotos7.map((f, i) => (
+          <ul className={css.grade} id="fotos-recentes">
+            {fotosVisiveis.map((f, i) => (
               <li key={f.id}>
                 <button type="button" className={css.foto} onClick={() => setVisor({ fotos: fotos7, indice: i })}>
                   <Miniatura foto={f} alt={`${cliente(f.obra_id)?.nome ?? ''}, ${dados.ambiente.get(f.ambiente_id)?.nome ?? ''}`} />
