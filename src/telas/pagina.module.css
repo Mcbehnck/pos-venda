@@ -154,3 +154,11 @@
   .secaoTopo { min-height: var(--toque-min); }
   .secaoTitulo { min-width: 0; overflow-wrap: anywhere; }
 }
+
+.titulos[data-selo] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+}
+.titulos[data-selo] h1 { overflow-wrap: anywhere; }

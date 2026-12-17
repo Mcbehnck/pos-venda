@@ -1,134 +1,59 @@
 .marcas {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  position: relative;
+  --lado: 28px;
+  margin-top: var(--esp-2);
 }
-/* a régua: linha de base com marcações */
-.marcas::before {
+.item { position: relative; }
+.item:not(:last-child)::before {
   content: '';
   position: absolute;
-  left: calc(100% / 12);
-  right: calc(100% / 12);
-  top: 21px;
-  height: 2px;
+  left: calc(var(--lado) / 2 - 1px);
+  top: 50%;
+  height: 100%;
+  width: 2px;
   background: var(--cor-linha);
+  pointer-events: none;
 }
-.item {
+.etapa {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--esp-1);
-}
-.marca {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--esp-2) 0;
   background: transparent;
-  font: var(--tipo-detalhe);
-  font-variant-numeric: tabular-nums;
+  border: 0;
+  border-radius: var(--raio-2);
+  text-align: left;
+  font: var(--tipo-apoio);
   color: var(--cor-texto-2);
 }
-.marca:disabled {
-  cursor: default;
-}
-.marca::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border-radius: var(--raio-2);
-  z-index: -1;
+.etapa:hover > span:last-child { text-decoration: underline; }
+.marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lado);
+  height: var(--lado);
   border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-2);
   background: var(--cor-superficie);
-  transition: background-color var(--mov-medio) var(--curva);
+  font: var(--tipo-detalhe);
 }
+.quando { display: block; font: var(--tipo-apoio); color: var(--cor-texto-2); }
+.item:not([data-estado='sem_visita']) .etapa,
+.etapa[aria-current] { color: var(--cor-texto); font-weight: 600; }
+.etapa[aria-current] .marca { background: var(--marca-acao); color: var(--marca-acao-texto); border: 0; }
 .item[data-estado='feita'] .marca {
-  color: var(--cor-superficie);
-}
-.item[data-estado='feita'] .marca::before {
-  border: 0;
-  background: var(--cor-texto);
-  animation: encher var(--mov-medio) var(--curva);
-}
-.item[data-estado='agendada'] .marca,
-.item[data-estado='hoje'] .marca {
-  color: var(--cor-texto);
-}
-.item[data-estado='agendada'] .marca::before,
-.item[data-estado='hoje'] .marca::before {
-  border: 2px solid var(--cor-texto);
-}
-.item[data-estado='hoje'] .marca::before {
-  border-color: var(--marca-texto);
-  box-shadow: 0 0 0 2px var(--cor-superficie), 0 0 0 4px var(--marca-texto);
+  color: var(--cor-sucesso);
+  border-color: currentColor;
 }
 .item[data-estado='atrasada'] .marca {
-  color: var(--cor-perigo);
-}
-.item[data-estado='atrasada'] .marca::before {
-  border: 2px solid var(--cor-perigo);
-}
-.item[data-atual] .marca {
-  font-weight: 700;
-}
-.nome {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  font: var(--tipo-apoio);
-}
-.nomeEtapa {
-  font-weight: 600;
-}
-.quando {
-  color: var(--cor-texto-2);
-  font: var(--tipo-apoio-menor);
-}
-.item[data-estado='atrasada'] .quando {
+  background: var(--cor-perigo-fundo);
   color: var(--cor-perigo-texto);
+  border: 1px solid var(--cor-perigo);
 }
-.linhaAtual {
-  margin-top: var(--esp-1);
-  font: var(--tipo-apoio);
-  color: var(--cor-texto-2);
-  text-align: center;
-}
-.linhaAtual [data-estado='atrasada'] {
-  color: var(--cor-perigo-texto);
-  font-weight: 600;
-}
-.forte {
-  color: var(--cor-texto);
-  font-weight: 600;
-}
-@media (min-width: 900px) {
-  .completa .nome {
-    display: flex;
-  }
-  .completa .linhaAtual {
-    display: none;
-  }
-}
-@keyframes encher {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .item[data-estado='feita'] .marca::before {
-    animation: none;
-  }
-}
+.item[data-estado='atrasada'] .quando { color: var(--cor-perigo); }
 
 .compacta {
   display: inline-flex;

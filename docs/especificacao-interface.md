@@ -62,10 +62,11 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 ### Obra
 
 - Cabeçalho: selo de status, nome do cliente (`--tipo-titulo-2`), endereço, montadores por ambiente; Ligar, WhatsApp e Mapa (3 colunas no celular, botões à direita no computador). Sem telefone: Ligar e WhatsApp desativados com motivo.
-- Régua: celular mostra marcas numeradas 1–6 + linha "Etapa N de 6 · Nome · quando"; computador mostra nomes e datas sob cada marca. Tocar numa marca sem visita abre Agendar visita daquele tipo; com visita, abre a visita.
+- Computador: abas e galeria à esquerda (70%), próximo passo, andamento e resumo à direita (30%). No celular, o andamento é recolhível e aparece antes das abas. Editar obra abre Dados.
+- Andamento vertical com seis marcadores arredondados. Verde para etapas realizadas, vermelho para atrasadas e cor da loja para a atual. Mostrar nome completo e data quando disponível. Selecionar uma etapa permite agendar, alterar ou consultar as visitas realizadas.
 - Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
-- Abas nos dois formatos. Fotos abre por padrão, seguida de Visitas, Pendências, Ambientes e Dados.
-- Fotos agrupadas por ambiente, com filtros e download ZIP. No celular, a câmera da barra inferior abre o envio diretamente. No computador, preserve o envio por arraste.
+- Abas sublinhadas com contagens de fotos, visitas, pendências abertas e ambientes. Fotos abre por padrão, seguida de Visitas, Pendências, Ambientes e Dados.
+- Fotos agrupadas por ambiente, com filtros e download ZIP. No celular, a câmera da barra inferior abre o envio diretamente. No computador, preserve o envio por arraste. A galeria vazia reúne instrução e botão de envio em uma área.
 
 - Visitas: lista por data com tipo, data, hora, montador, feita/não feita; ações Alterar, Excluir, Visita feita.
 - Pendências: abertas primeiro; categoria, tipo, ambiente, descrição, aberta em; Resolver / Reabrir; "Nova pendência" no topo, à esquerda (o mesmo vale para "Agendar visita" na aba Visitas).
@@ -128,13 +129,13 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 - Nome de cliente longo: 1 linha com reticências na lista; quebra livre na obra.
 - Endereço sem número ou sem complemento: omite a parte vazia e o separador.
 - Obra sem fotos: capa com iniciais; estado vazio sem botão redundante.
-- Obra sem visitas: régua toda vazada; Próximo passo "Agendar Vistoria pré".
+- Obra sem visitas: primeira etapa destacada; Próximo passo "Agendar Vistoria pré".
 - Muitos ambientes (> 6): fichas de filtro roláveis.
 - Muitos montadores na agenda do celular: lista rolável; Equipe da loja sempre por último.
 - Sem conexão: tudo funciona com os dados do aparelho; CEP e WhatsApp avisam que precisam de conexão; fotos vão para a fila.
 - Recusa do servidor: desfaz no aparelho e mostra aviso de erro.
 - Fotos falhando: selo vermelho no botão Fotos; Fila mostra "Falhou" com Reenviar e Descartar.
-- Tela de 360 px: régua compacta, abas roláveis, números do dia 2 × 2, botões de ação lado a lado com no mínimo 44 px.
+- Tela de 360 px: andamento recolhível, abas roláveis, números do dia 2 × 2, botões de ação lado a lado com no mínimo 44 px.
 - Tela de 1920 px: aproveitar a largura preservando a legibilidade.
 
 ## 5. Movimento
@@ -144,7 +145,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 | Folha / painel | abrir / fechar | celular: sobe da borda; computador: cresce de 98% a 100% no meio + fundo escurece | `--mov-medio` 220 ms | `cubic-bezier(.2,.8,.2,1)` |
 | Janela central | abrir | aparece com leve escala 0,98→1 | `--mov-rapido` 120 ms | mesma |
 | Aviso | entrar / sair | sobe 8 px + opacidade | 120 ms | mesma |
-| Marca da régua | visita feita | a marca enche de baixo para cima | 220 ms | mesma |
+| Marca da régua | visita feita | confirmação verde | imediata | mesma |
 | Troca de aba | toque | sublinhado desliza | 120 ms | mesma |
 
 Com `prefers-reduced-motion: reduce`: só opacidade, sem deslocamento nem escala; a régua troca de estado sem animação.

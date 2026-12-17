@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · `codex/ficha-obra` — Ficha da obra com lateral de acompanhamento, etapas verticais recolhíveis no celular, abas com contagens, edição no topo e galeria integrada. Preview normal da loja, PR #20 separado. Passaram 73 testes, typecheck e build local. Playwright verificou sete larguras e dois temas com e sem fotos. Revisão manual sem skills de design, axe ou Lighthouse. Próximo passo é revisar o preview.
+
 - 2026-12-17 · Codex · PR #21 — Corrigido o botão Livre que excedia as linhas vazias em 12 px. Playwright verificou semanas vazias e mistas, clique por linha e ausência de rolagem vertical extra em semana vazia (900, 1280 e 2048 px nos dois temas). Passaram 73 testes, typecheck e build de demonstração. Revisão manual sem skills de design. Próximo passo é conferir o preview.
 
 - 2026-12-17 · Codex · `codex/agenda-semanal` — Agenda por responsável com cartões, resumo semanal, filtro e detalhes. PR #20 preservado. Passaram 73 testes, typecheck e build de demonstração. Playwright local com dados do #20 em seis larguras e dois temas, incluindo criação, troca de horário e conclusão. Revisão manual sem skills de design, axe ou Lighthouse. Próximo passo é revisar a Agenda.
