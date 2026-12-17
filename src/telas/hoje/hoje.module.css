@@ -119,7 +119,7 @@
 .equipe {
   padding: 1px var(--esp-2);
   border: 0;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-1);
   font: var(--tipo-detalhe);
   color: var(--cor-texto-2);
 }
@@ -292,7 +292,10 @@
 .painel { padding-bottom: var(--esp-5); }
 @media (max-width: 599px) {
   .numero { padding: var(--esp-3); }
-  .numero dt { flex-direction: column-reverse; }
+  .numero dt { flex: 1; font: var(--tipo-detalhe); }
+  .numero dt svg { width: 16px; height: 16px; }
+  .numeros .numero dd { font-size: 28px; }
+  .numeros .numero { gap: var(--esp-1); }
   .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); }
 }
 @media (min-width: 900px) {
@@ -365,7 +368,7 @@
   margin-inline-start: var(--esp-2);
   min-width: 24px;
   padding: 2px var(--esp-2);
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-1);
   background: var(--cor-superficie-2);
   color: var(--cor-texto-2);
   text-align: center;
@@ -381,4 +384,14 @@
 .areaPendencias :global(#sem-agenda):has(ul) h2 > span {
   background: var(--marca-acao);
   color: var(--marca-acao-texto);
+}
+
+.progresso {
+  font: var(--tipo-detalhe);
+  color: var(--cor-texto-2);
+  margin-left: var(--esp-1);
+}
+.numero dd { flex-wrap: wrap; }
+@container (max-width: 460px) {
+  .areaPendencias .linhaLink { flex: 1 1 120px; }
 }
