@@ -23,7 +23,6 @@
 .marca {
   display: flex;
   align-items: center;
-  gap: var(--esp-3);
   margin-bottom: var(--esp-6);
 }
 .nomeProduto {
@@ -68,6 +67,7 @@
 /* Alinha a linha de base ao símbolo e deixa a haste do p descer. */
 .marcaCompacta .logotipoTopus { margin-left: -4px; transform: translateY(9%); }
 
+.marca > svg + .logotipoTopus { margin-left: -7px; transform: translateY(9%); }
 .marca { justify-content: center; }
 .titulo { letter-spacing: -0.025em; }
 @media (min-width: 900px) { .cartao { max-width: 440px; padding: var(--esp-7); } }
