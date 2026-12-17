@@ -70,6 +70,14 @@ export function Atividade({ dados, hoje }: Props) {
   for (const o of dados.resumos) contagem[o.status]++;
   return (
     <>
+      <Secao titulo="Obras por status" id="status-obras" contagem={dados.resumos.length}>
+        <ResumoStatus contagem={contagem} />
+        <ul className={css.legenda}>
+          {ORDEM_STATUS.filter((s) => contagem[s]).map((s) => (
+            <li key={s}><span style={{ background: `var(--status-${s})` }} />{NOME_STATUS[s]}<strong>{contagem[s]}</strong></li>
+          ))}
+        </ul>
+      </Secao>
       {eventos.length > 0 && (
         <Secao titulo="Últimas movimentações" id="movimentacoes">
           <ul className={css.resumoLista}>
@@ -80,23 +88,21 @@ export function Atividade({ dados, hoje }: Props) {
           </ul>
         </Secao>
       )}
-      <Secao titulo="Obras por status" id="status-obras" contagem={dados.resumos.length}>
-        <ResumoStatus contagem={contagem} />
-        <ul className={css.legenda}>
-          {ORDEM_STATUS.filter((s) => contagem[s]).map((s) => (
-            <li key={s}><span style={{ background: `var(--status-${s})` }} />{NOME_STATUS[s]}<strong>{contagem[s]}</strong></li>
-          ))}
-        </ul>
-      </Secao>
     </>
   );
+}
+
+function disponibilidade(livres: number, total: number) {
+  if (livres === total) return 'Equipe livre';
+  if (!livres) return 'Equipe ocupada';
+  return livres === 1 ? '1 disponível' : `${livres} disponíveis`;
 }
 
 export function AgendaSemana({ dados, hoje }: Props) {
   const equipe = dados.montadores;
   return (
     <Secao titulo="Agenda da semana" id="semana">
-      {equipe.length > 0 && <p className={css.nota}>Disponibilidade dos montadores cadastrados</p>}
+      {equipe.length > 0 && <p className={css.nota}>Disponíveis são os montadores sem visitas no dia.</p>}
       <ul className={css.dias}>
         {diasDaSemana(hoje).slice(1).map((dia) => {
           const visitas = dados.visitas.filter((v) => v.data === dia);
@@ -106,7 +112,7 @@ export function AgendaSemana({ dados, hoje }: Props) {
             <li key={dia} aria-current={dia === hoje ? 'date' : undefined}>
               <span>{nomeDoDia(dia).slice(0, 3)} · {formatarData(dia).slice(0, 5)}</span>
               <strong>{visitas.length} {visitas.length === 1 ? 'visita' : 'visitas'}</strong>
-              {equipe.length > 0 && <span>{livres} de {equipe.length} sem visitas</span>}
+              {equipe.length > 0 && <span>{disponibilidade(livres, equipe.length)}</span>}
             </li>
           );
         })}

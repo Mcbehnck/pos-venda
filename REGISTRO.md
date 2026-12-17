@@ -6,6 +6,8 @@ Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celul
 
 ## Entregas recentes
 
+- 2026-12-17 · Codex · PR #19 — Agenda compacta, colunas adaptadas, contadores e disponibilidade simplificada. Passaram 73 testes, typecheck e build de demonstração. Playwright em cinco larguras e dois temas com dados de exemplo e cenário reduzido. Sem skills de design, axe ou Lighthouse. Próximo passo é revisar o preview.
+
 - 2026-12-16 · Codex · `codex/painel-hoje` — Seis resumos em Hoje e galeria com rolagem. Disponibilidade considera montadores cadastrados sem visita no dia. Passaram 73 testes, typecheck e build de demonstração. Playwright em cinco larguras e dois temas. Sem skills de design, axe ou Lighthouse. Próximo passo é revisar o PR.
 
 - 2026-12-16 · Codex · `codex/barra-visual` — Barra de Obras apenas visual. Seleção por status em Filtros. Passaram 73 testes, typecheck e build de demonstração. Playwright validou a barra isolada em cinco larguras e dois temas. Skills de design indisponíveis. Falta revisão da tela completa no PR.
