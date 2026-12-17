@@ -1,4 +1,4 @@
-import { Abertura, primeiraAbertura } from './telas/acesso/Abertura';
+import { Abertura } from './telas/acesso/Abertura';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './estilos/fontes.css';
@@ -13,7 +13,7 @@ ouvirArquivosAntigos();
 createRoot(document.getElementById('raiz')!).render(
   <StrictMode>
     <App />
-    {primeiraAbertura() && <Abertura />}
+    <Abertura />
   </StrictMode>,
 );
 registrarServiceWorker();

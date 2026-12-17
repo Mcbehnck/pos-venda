@@ -1,4 +1,4 @@
-import { AgendaSemana, Acompanhamento, Atividade } from './ResumoHoje';
+import { Acompanhamento, Atividade } from './ResumoHoje';
 import { useComputador } from '../../app/tela';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -277,7 +277,6 @@ export default function Hoje() {
           <Acompanhamento dados={dados} abertas={abertas} hoje={hoje} />
         </div>
         <div className={css.areaFotos}>{fotos}<Atividade dados={dados} hoje={hoje} /></div>
-        <div className={css.semana}><AgendaSemana dados={dados} hoje={hoje} /></div>
       </div>
       {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
       {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
