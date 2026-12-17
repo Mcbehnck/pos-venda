@@ -7,9 +7,10 @@ import { estaAberta } from '../../dominio/pendencias';
 import { enderecoEmLinha, linkLigacao, linkMapa, linkWhatsapp } from '../../dominio/mascaras';
 import { formatarDataHoraRelativa } from '../../dominio/datas';
 import { useDadosLoja } from '../../dados/consultas/dadosLoja';
+import { useComputador } from '../../app/tela';
 import { useHoje } from '../../app/hoje';
 import { useConectado } from '../../app/conexao';
-import { Botao } from '../../interface/Botao';
+import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { NomeMontador } from '../../interface/Montador';
 import { SeloStatus } from '../../interface/Status';
@@ -54,6 +55,7 @@ function Contato({ href, icone, rotulo, motivo }: { href: string | null; icone: 
 export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const dados = useDadosLoja();
   const hoje = useHoje();
+  const computador = useComputador();
   const conectado = useConectado();
   const [aba, setAba] = useState<Aba>('fotos');
   const [abrir, setAbrir] = useState<Abrir>(null);
@@ -100,7 +102,11 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   }
   function irPara(a: Aba) {
     setAba(a);
-    requestAnimationFrame(() => document.getElementById(`aba-${a}`)?.focus());
+    requestAnimationFrame(() => {
+      const destino = document.getElementById(`aba-${a}`);
+      destino?.focus({ preventScroll: true });
+      destino?.scrollIntoView({ block: 'start', inline: 'nearest' });
+    });
   }
 
   const proxima = proximaVisita(visitas, hoje);
@@ -148,15 +154,24 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   } else {
     const t = tipoSugerido(visitas);
     passo = {
-      titulo: `Agendar ${etapa(t).nome.toLowerCase()}`,
+      titulo: 'Próximo passo',
+      texto: etapa(t).nome,
       acoes: (
         <Botao variante="principal" compacto onClick={() => setAbrir({ tipo: 'agendar', tipoVisita: t })}>
-          Agendar
+          {t === 'vistoria_pre' ? 'Agendar vistoria' : 'Agendar visita'}
         </Botao>
       ),
     };
   }
 
+  const contagens = {
+    fotos: dados.fotosDaObra.get(id)?.length ?? 0,
+    visitas: visitas.length,
+    pendencias: abertas.length,
+    ambientes: ambientes.length,
+    dados: null,
+  };
+  const andamento = <Regua atual={proxima?.tipo ?? tipoSugerido(visitas)} situacao={situacao} hoje={hoje} onMarca={aoMarca} />;
   const secoes: Record<Aba, React.ReactNode> = {
     fotos: <SecaoFotos obraId={id} />,
     visitas: <SecaoVisitas obraId={id} abrir={setAbrir} />,
@@ -166,11 +181,19 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   };
 
   return (
-    <Pagina titulo={cliente?.nome ?? 'Obra'} voltar={embutida ? undefined : '/obras'} largura={embutida ? 'coluna' : 'larga'}>
+    <Pagina
+      titulo={cliente?.nome ?? 'Obra'}
+      selo={computador && <SeloStatus status={status} />}
+      voltar={embutida ? undefined : '/obras'}
+      largura={embutida ? 'coluna' : 'larga'}
+      acoes={computador
+        ? <Botao compacto icone="editar" onClick={() => irPara('dados')}>Editar obra</Botao>
+        : <BotaoIcone icone="editar" rotulo="Editar obra" onClick={() => irPara('dados')} />}
+    >
       <div className={css.obra}>
         <header className={css.cabecalho}>
           <div className={css.cabecalhoTextos}>
-            <SeloStatus status={status} />
+            {!computador && <SeloStatus status={status} />}
             <p className={css.endereco}>{enderecoEmLinha(obra)}</p>
             {montadoresPorAmbiente && <div className={css.montadores}>{montadoresPorAmbiente}</div>}
           </div>
@@ -181,21 +204,41 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           </div>
         </header>
 
-        <section className={css.regua} aria-label="Etapas da obra">
-          <Regua situacao={situacao} hoje={hoje} onMarca={aoMarca} completa />
-        </section>
+        <div className={css.ficha}>
+          <aside className={css.lateral} aria-label="Acompanhamento da obra">
+            <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
+              <div>
+                <h2 id="proximo-passo" className={css.passoTitulo}>
+                  {passo.alerta && <Icone nome="alerta" tamanho={18} />} {passo.titulo}
+                </h2>
+                {passo.texto && <p className={css.passoTexto}>{passo.texto}</p>}
+              </div>
+              {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
+            </section>
 
-        <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
-          <div>
-            <h2 id="proximo-passo" className={css.passoTitulo}>
-              {passo.alerta && <Icone nome="alerta" tamanho={18} />} {passo.titulo}
-            </h2>
-            {passo.texto && <p className={css.passoTexto}>{passo.texto}</p>}
-          </div>
-          {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
-        </section>
-
-        <>
+            {computador ? (
+              <>
+                <section className={css.regua}>
+                  <h2>Andamento da obra</h2>
+                  {andamento}
+                </section>
+                <section className={css.resumo}>
+                  <h2>Resumo da obra</h2>
+                  <dl>
+                    <div><dt>Ambientes</dt><dd>{contagens.ambientes}</dd></div>
+                    <div><dt>Fotos</dt><dd>{contagens.fotos}</dd></div>
+                    <div><dt>Pendências abertas</dt><dd>{contagens.pendencias}</dd></div>
+                  </dl>
+                </section>
+              </>
+            ) : (
+              <details className={css.regua}>
+                <summary>Andamento da obra</summary>
+                {andamento}
+              </details>
+            )}
+          </aside>
+          <div className={css.conteudo}>
             <div role="tablist" aria-label="Seções da obra" className={[css.abas, 'rolagem-oculta'].join(' ')}>
               {ABAS.map((a) => (
                 <button
@@ -218,14 +261,15 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
                   }}
                 >
                   {a.nome}
-                  {a.id === 'pendencias' && abertas.length > 0 && <span className={css.abaContagem}>{abertas.length}</span>}
+                  {contagens[a.id] !== null && <span className={css.abaContagem}>{contagens[a.id]}</span>}
                 </button>
               ))}
             </div>
             <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} className={css.painelAba}>
               {secoes[aba]}
             </div>
-        </>
+          </div>
+        </div>
       </div>
       <Suspense fallback={null}>
         {abrir?.tipo === 'agendar' && <AgendarVisita obraId={id} tipo={abrir.tipoVisita} visitaId={abrir.visitaId} onFechar={() => setAbrir(null)} />}

@@ -1,72 +1,49 @@
 import type { SituacaoEtapa } from '../dominio/visitas';
-import { ETAPAS, TOTAL_ETAPAS } from '../dominio/etapas';
-import { formatarDataHoraRelativa, formatarDataRelativa } from '../dominio/datas';
+import { etapa, TOTAL_ETAPAS } from '../dominio/etapas';
+import { dataDoCarimbo, formatarData, formatarDataHoraRelativa } from '../dominio/datas';
 import { Icone } from './Icone';
 import css from './regua.module.css';
 
-const NOME_ESTADO = {
-  feita: 'feita',
-  hoje: 'hoje',
-  atrasada: 'atrasada',
-  agendada: 'agendada',
-  sem_visita: 'sem visita',
-} as const;
-
-/** Etapa em destaque: a da próxima visita; sem próxima, a última feita; sem nada, a 1. */
-export function etapaAtual(situacao: readonly SituacaoEtapa[]): number {
-  const comVisita = situacao.findIndex((s) => s.estado === 'atrasada' || s.estado === 'hoje' || s.estado === 'agendada');
-  if (comVisita >= 0) return comVisita;
-  let ultima = -1;
-  situacao.forEach((s, i) => {
-    if (s.estado === 'feita') ultima = i;
-  });
-  return Math.max(0, ultima);
-}
-
-function quando(s: SituacaoEtapa, hoje: string): string {
-  if (!s.visita) return 'sem visita';
-  if (s.estado === 'feita') return `feita ${formatarDataRelativa(s.visita.data, hoje).toLowerCase()}`;
-  return formatarDataHoraRelativa(s.visita.data, s.visita.hora, hoje).replace(/^Hoje/, 'hoje').replace(/^Amanhã/, 'amanhã').replace(/^Ontem/, 'ontem');
+function quando(s: SituacaoEtapa, hoje: string) {
+  if (!s.visita) return null;
+  if (s.estado === 'feita') {
+    const data = s.visita.feita_em ? dataDoCarimbo(s.visita.feita_em) : s.visita.data;
+    return `Realizada em ${formatarData(data)}`;
+  }
+  const data = formatarDataHoraRelativa(s.visita.data, s.visita.hora, hoje);
+  return s.estado === 'atrasada' ? `Atrasada · ${data}` : `Agendada · ${data}`;
 }
 
 interface Props {
   situacao: readonly SituacaoEtapa[];
   hoje: string;
-  /** toque numa marca: sem visita agenda aquele tipo; com visita abre a visita */
-  onMarca?: (s: SituacaoEtapa) => void;
-  completa?: boolean;
+  atual: SituacaoEtapa['tipo'];
+  onMarca: (s: SituacaoEtapa) => void;
 }
 
-/** Régua de etapas, a assinatura do produto. Lista ordenada com o estado de cada etapa em texto. */
-export function Regua({ situacao, hoje, onMarca, completa }: Props) {
-  const atual = etapaAtual(situacao);
-  const sAtual = situacao[atual]!;
+export function Regua({ situacao, hoje, atual, onMarca }: Props) {
   return (
-    <div className={[css.regua, completa ? css.completa : ''].join(' ')}>
-      <ol className={css.marcas}>
-        {situacao.map((s, i) => {
-          const e = ETAPAS[i]!;
-          const rotulo = `Etapa ${e.numero}, ${e.nome}: ${NOME_ESTADO[s.estado]}${s.visita && s.estado !== 'sem_visita' ? `, ${quando(s, hoje)}` : ''}`;
-          return (
-            <li key={e.tipo} className={css.item} data-estado={s.estado} data-atual={i === atual || undefined}>
-              <button type="button" className={css.marca} aria-label={rotulo} onClick={onMarca ? () => onMarca(s) : undefined} disabled={!onMarca}>
-                {s.estado === 'feita' ? <Icone nome="feito" tamanho={16} espessura={3} /> : s.estado === 'atrasada' ? <Icone nome="alerta" tamanho={16} /> : e.numero}
-              </button>
-              <span className={css.nome} aria-hidden="true">
-                <span className={css.nomeEtapa}>{e.curto}</span>
-                <span className={css.quando}>{s.estado === 'sem_visita' ? '—' : quando(s, hoje)}</span>
+    <ol className={css.marcas}>
+      {situacao.map((s) => {
+        const e = etapa(s.tipo);
+        const data = quando(s, hoje);
+        return (
+          <li key={s.tipo} className={css.item} data-estado={s.estado}>
+            <button type="button" className={css.etapa} onClick={() => onMarca(s)}
+              aria-current={s.tipo === atual && s.estado !== 'feita' ? 'step' : undefined}>
+              <span className={css.marca} aria-hidden="true">
+                {s.estado === 'feita' ? <Icone nome="feito" tamanho={16} espessura={3} /> : e.numero}
               </span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className={css.linhaAtual} aria-hidden="true">
-        <span className={css.forte}>
-          Etapa {atual + 1} de {TOTAL_ETAPAS}
-        </span>{' '}
-        · {ETAPAS[atual]!.curto} · <span data-estado={sAtual.estado}>{quando(sAtual, hoje)}</span>
-      </p>
-    </div>
+              <span>
+                <span className="so-leitor">Etapa {e.numero}. </span>
+                {e.nome}
+                {data ? <span className={css.quando}>{data}</span> : <span className="so-leitor">, sem visita. Agendar</span>}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

@@ -9,6 +9,7 @@ let primeiraTela = true;
 
 interface Props {
   titulo: string;
+  selo?: ReactNode;
   /** título visível só no computador; no celular o topo mostra outro conteúdo (ex.: logo) */
   topoCelular?: ReactNode;
   voltar?: string | (() => void);
@@ -20,7 +21,7 @@ interface Props {
 }
 
 /** Página dentro da moldura: topo com título e Buscar (celular), título grande (computador). Foco no título ao trocar de tela. */
-export function Pagina({ titulo, topoCelular, voltar, acoes, children, largura = 'normal', semBusca }: Props) {
+export function Pagina({ titulo, selo, topoCelular, voltar, acoes, children, largura = 'normal', semBusca }: Props) {
   const navigate = useNavigate();
   const { abrirBusca } = useAcoes();
   const h1 = useRef<HTMLHeadingElement>(null);
@@ -38,11 +39,12 @@ export function Pagina({ titulo, topoCelular, voltar, acoes, children, largura =
     <div className={css.pagina} data-largura={largura}>
       <header className={css.topo}>
         {aoVoltar && <BotaoIcone icone="voltar" rotulo="Voltar" onClick={aoVoltar} className={css.voltar} />}
-        <div className={css.titulos}>
+        <div className={css.titulos} data-selo={selo ? true : undefined}>
           {topoCelular && <div className={css.topoCelular}>{topoCelular}</div>}
           <h1 ref={h1} tabIndex={-1} className={[css.titulo, topoCelular ? css.tituloSoComputador : ''].join(' ')}>
             {titulo}
           </h1>
+          {selo}
         </div>
         <div className={css.acoes}>
           {acoes}

@@ -103,16 +103,16 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
             ))}
           </Fichas>
         )}
-        <div className={css.fotosAcoes}>
-          {fotos.length > 0 && (
+        {fotos.length > 0 && (
+          <div className={css.fotosAcoes}>
             <Botao variante="secundario" compacto icone="baixar" salvando={baixando === 'obra'} textoSalvando="Gerando…" onClick={() => zip('obra', fotos, `fotos-${cliente}`)}>
               Baixar .zip
             </Botao>
-          )}
-          <Botao variante="principal" compacto icone="camera" className={css.enviarComputador} onClick={() => abrirEnviarFotos(obraId, filtro ?? undefined)}>
-            Enviar fotos
-          </Botao>
-        </div>
+            <Botao variante="principal" compacto icone="camera" className={css.enviarComputador} onClick={() => abrirEnviarFotos(obraId, filtro ?? undefined)}>
+              Enviar fotos
+            </Botao>
+          </div>
+        )}
       </div>
       {naFila > 0 && (
         <p className={css.notaFila}>
@@ -120,7 +120,14 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
         </p>
       )}
       {fotos.length === 0 ? (
-        <Vazio texto="Nenhuma foto ainda." />
+        <div className={css.galeriaVazia}>
+          <Icone nome="galeria" tamanho={40} />
+          <h2>Adicione as primeiras fotos da obra</h2>
+          {tela !== 'celular' && <p>Arraste as imagens para cá ou selecione os arquivos.</p>}
+          <Botao variante="principal" icone="camera" onClick={() => abrirEnviarFotos(obraId, filtro ?? undefined)}>
+            Enviar fotos
+          </Botao>
+        </div>
       ) : (
         grupos.map((g) => (
           <section key={g.ambiente.id} className={css.grupoFotos} aria-labelledby={`amb-${g.ambiente.id}`}>
@@ -154,7 +161,6 @@ export function SecaoFotos({ obraId }: { obraId: Id }) {
           </section>
         ))
       )}
-      {tela !== 'celular' && <p className={css.soltar}>Arraste as fotos para cá</p>}
       <Suspense fallback={null}>
         {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
         {soltas && <EnviarFotos obraId={obraId} ambienteId={filtro ?? undefined} arquivosIniciais={soltas} onFechar={() => setSoltas(null)} />}
