@@ -9,7 +9,7 @@ export function MarcaProduto({ compacta = false }: { compacta?: boolean }) {
         className={css.logotipoTopus}
         src={tema === 'escuro' ? '/topus-logo.svg#escuro' : '/topus-logo.svg'}
         alt="Topus"
-        width={compacta ? 132 : 208}
+        width={compacta ? 97 : 153}
         height={compacta ? 32 : 50}
       />
     </div>
