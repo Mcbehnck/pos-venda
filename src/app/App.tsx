@@ -7,18 +7,19 @@ import { ProvedorAvisos, useAvisos } from './avisos';
 import { aoRecusar } from '../dados/eventos';
 import { Moldura } from '../telas/Moldura';
 import { Carregando } from '../telas/Carregando';
+// As abas principais ficam prontas antes do primeiro toque, inclusive ao reabrir offline.
+import Hoje from '../telas/hoje/Hoje';
+import Obras from '../telas/obras/Obras';
+import Fotos from '../telas/fotos/Fotos';
+import Agenda from '../telas/agenda/Agenda';
+import AjustesMoldura from '../telas/ajustes/AjustesMoldura';
+import Ajustes from '../telas/ajustes/Ajustes';
 
 const Entrar = lazy(() => import('../telas/acesso/Entrar'));
 const NovaSenha = lazy(() => import('../telas/acesso/NovaSenha'));
 const SeuNome = lazy(() => import('../telas/acesso/SeuNome'));
-const Hoje = lazy(() => import('../telas/hoje/Hoje'));
-const Obras = lazy(() => import('../telas/obras/Obras'));
 const NovaObra = lazy(() => import('../telas/novaObra/NovaObra'));
-const Agenda = lazy(() => import('../telas/agenda/Agenda'));
-const Fotos = lazy(() => import('../telas/fotos/Fotos'));
 const Fila = lazy(() => import('../telas/fotos/Fila'));
-const AjustesMoldura = lazy(() => import('../telas/ajustes/AjustesMoldura'));
-const Ajustes = lazy(() => import('../telas/ajustes/Ajustes'));
 const Clientes = lazy(() => import('../telas/ajustes/Clientes'));
 const Montadores = lazy(() => import('../telas/ajustes/Montadores'));
 const Conta = lazy(() => import('../telas/ajustes/Conta'));
@@ -57,18 +58,18 @@ const rotas = createBrowserRouter([
       </Protegida>
     ),
     children: [
-      { index: true, element: s(<Hoje />) },
-      { path: 'obras', element: s(<Obras />) },
+      { index: true, element: <Hoje /> },
+      { path: 'obras', element: <Obras /> },
       { path: 'obras/nova', element: s(<NovaObra />) },
-      { path: 'obras/:id', element: s(<Obras />) },
-      { path: 'agenda', element: s(<Agenda />) },
-      { path: 'fotos', element: s(<Fotos />) },
+      { path: 'obras/:id', element: <Obras /> },
+      { path: 'agenda', element: <Agenda /> },
+      { path: 'fotos', element: <Fotos /> },
       { path: 'fila', element: s(<Fila />) },
       {
         path: 'ajustes',
-        element: s(<AjustesMoldura />),
+        element: <AjustesMoldura />,
         children: [
-          { index: true, element: s(<Ajustes />) },
+          { index: true, element: <Ajustes /> },
           { path: 'clientes', element: s(<Clientes />) },
           { path: 'montadores', element: s(<Montadores />) },
           { path: 'conta', element: s(<Conta />) },
