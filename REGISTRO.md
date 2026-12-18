@@ -2,6 +2,8 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removida a caixa cinza das obras sem agendamento; miniatura, nome do cliente e status foram preservados. Testes e typecheck passaram. Push não realizado.
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Cada obra sem agendamento recebeu uma caixa cinza própria na aba Hoje, com estado de hover preservado. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Obras sem agendamento na aba Hoje passaram a usar miniatura de capa (ou iniciais), nome do cliente e status em linha, no padrão da lista de obras do celular. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Caixas da aba Hoje passaram a preencher o espaço vertical disponível; Obras sem agendamento acompanha a margem inferior de Visitas de hoje no computador. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigido o hover do indicador Visitas atrasadas para preservar os cantos arredondados da caixa. Testes e typecheck passaram. Push não realizado.
