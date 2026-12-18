@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Caixas de Pendências abertas e Obras sem agendamento voltaram a ter altura natural, removendo o espaço vazio criado pelo alinhamento vertical. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removida a caixa cinza das obras sem agendamento; miniatura, nome do cliente e status foram preservados. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Cada obra sem agendamento recebeu uma caixa cinza própria na aba Hoje, com estado de hover preservado. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Obras sem agendamento na aba Hoje passaram a usar miniatura de capa (ou iniciais), nome do cliente e status em linha, no padrão da lista de obras do celular. Testes e typecheck passaram. Push não realizado.
