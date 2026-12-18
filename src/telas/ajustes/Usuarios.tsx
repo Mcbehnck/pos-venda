@@ -74,6 +74,7 @@ export default function Usuarios() {
   const [erro, setErro] = useState<string | null>(null);
   const [convidando, setConvidando] = useState(false);
   const [alterando, setAlterando] = useState<UsuarioDaLoja | null>(null);
+  const [cancelando, setCancelando] = useState<UsuarioDaLoja | null>(null);
 
   const carregar = useCallback(async () => {
     try {
@@ -133,9 +134,15 @@ export default function Usuarios() {
                       Reenviar convite
                     </Botao>
                   )}
-                  <Botao variante="secundario" compacto onClick={() => setAlterando(u)}>
-                    {u.ativo ? 'Desativar' : 'Reativar'}
-                  </Botao>
+                  {u.ativo && !u.nome ? (
+                    <Botao variante="secundario" compacto onClick={() => setCancelando(u)}>
+                      Cancelar convite
+                    </Botao>
+                  ) : (
+                    <Botao variante="secundario" compacto onClick={() => setAlterando(u)}>
+                      {u.ativo ? 'Desativar' : 'Reativar'}
+                    </Botao>
+                  )}
                 </span>
               )}
             </li>
@@ -143,6 +150,21 @@ export default function Usuarios() {
         </ul>
       )}
       {convidando && <Convidar onFechar={() => setConvidando(false)} onConvidado={() => void carregar()} />}
+      {cancelando && (
+        <Confirmacao
+          titulo="Cancelar convite?"
+          confirmar="Cancelar convite"
+          perigo
+          onFechar={() => setCancelando(null)}
+          onConfirmar={async () => {
+            await repo.cancelarConvite!(cancelando.id);
+            avisar('Convite cancelado.');
+            await carregar();
+          }}
+        >
+          <p>O link enviado para {cancelando.email} deixa de funcionar. Você pode convidar de novo depois.</p>
+        </Confirmacao>
+      )}
       {alterando && (
         <Confirmacao
           titulo={alterando.ativo ? 'Desativar acesso?' : 'Reativar acesso?'}

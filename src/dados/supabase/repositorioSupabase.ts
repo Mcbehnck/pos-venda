@@ -17,6 +17,20 @@ const agora = () => new Date().toISOString();
 const online = () => navigator.onLine;
 const CHAVE_USUARIO = 'usuario-local';
 const SEM_CONEXAO = 'Sem conexão. Tente de novo quando tiver sinal.';
+
+/** Chama uma Edge Function e traduz a recusa do servidor em mensagem para a pessoa. */
+async function chamarFuncao(nome: string, corpo: Record<string, string>) {
+  if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
+  const { error } = await (await sb()).functions.invoke(nome, { body: corpo });
+  if (!error) return;
+  const resposta = (error as { context?: unknown }).context;
+  if (resposta instanceof Response) {
+    const r = (await resposta.json().catch(() => null)) as { erro?: string } | null;
+    throw new ErroDeRegra(r?.erro ?? 'O servidor não aceitou o pedido. Tente de novo.');
+  }
+  console.error(error);
+  throw new ErroDeRegra('Não foi possível falar com o servidor. Tente de novo.');
+}
 const BUCKET = 'fotos';
 
 let atual: Sessao | null = null;
@@ -280,16 +294,10 @@ export function criarRepositorioSupabase(): Repositorio {
       return (data ?? []).map((u): UsuarioDaLoja => ({ id: u.id, nome: u.nome, email: u.email, ativo: u.ativo, responsavel: u.papel === 'responsavel' }));
     },
     async convidarUsuario(email) {
-      if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
-      const { error } = await (await sb()).functions.invoke('convidar-usuario', { body: { email } });
-      if (!error) return;
-      const resposta = (error as { context?: unknown }).context;
-      if (resposta instanceof Response) {
-        const corpo = (await resposta.json().catch(() => null)) as { erro?: string } | null;
-        throw new ErroDeRegra(corpo?.erro ?? 'Não foi possível enviar o convite. Tente de novo.');
-      }
-      console.error(error);
-      throw new ErroDeRegra('Não foi possível falar com o servidor. Tente de novo.');
+      await chamarFuncao('convidar-usuario', { email });
+    },
+    async cancelarConvite(id) {
+      await chamarFuncao('cancelar-convite', { id });
     },
     async alterarAcessoUsuario(id, ativo) {
       if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
