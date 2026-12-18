@@ -281,10 +281,15 @@ export function criarRepositorioSupabase(): Repositorio {
     },
     async convidarUsuario(email) {
       if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
-      const { error, response } = await (await sb()).functions.invoke('convidar-usuario', { body: { email } }).then((r) => ({ error: r.error, response: (r.error as { context?: Response } | null)?.context }));
+      const { error } = await (await sb()).functions.invoke('convidar-usuario', { body: { email } });
       if (!error) return;
-      const corpo = (await response?.json().catch(() => null)) as { erro?: string } | null;
-      throw new ErroDeRegra(corpo?.erro ?? 'Não foi possível enviar o convite. Tente de novo.');
+      const resposta = (error as { context?: unknown }).context;
+      if (resposta instanceof Response) {
+        const corpo = (await resposta.json().catch(() => null)) as { erro?: string } | null;
+        throw new ErroDeRegra(corpo?.erro ?? 'Não foi possível enviar o convite. Tente de novo.');
+      }
+      console.error(error);
+      throw new ErroDeRegra('Não foi possível falar com o servidor. Tente de novo.');
     },
     async alterarAcessoUsuario(id, ativo) {
       if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
