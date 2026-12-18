@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removidas da aba Hoje as seções Fotos dos últimos 7 dias, Obras por status e Últimas movimentações. O indicador Fotos hoje foi preservado. Testes, typecheck e build passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Na Agenda semanal, a Equipe da loja passou a ficar em uma caixa própria, separada da tabela dos montadores. Testes, typecheck e build passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Na aba Hoje, a data da abertura passou para baixo da saudação.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — CPF e e-mail de clientes, além de CPF e endereço de montadores, saíram da interface e das buscas; dados do banco preservados.
