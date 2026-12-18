@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigido o hover do indicador Visitas atrasadas para preservar os cantos arredondados da caixa. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Data da abertura centralizada abaixo da saudação da aba Hoje. Testes e typecheck passaram. Push não realizado, conforme pedido.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Saudação da aba Hoje centralizada horizontalmente no cabeçalho do computador. Testes e typecheck passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Os três indicadores restantes da aba Hoje passaram a ficar em caixas separadas, também no computador. Testes e typecheck passaram.

@@ -16,6 +16,7 @@
   flex-direction: column-reverse;
   padding: var(--esp-3) var(--esp-4);
   background: var(--cor-superficie);
+  overflow: hidden;
 }
 .numero dt {
   font: var(--tipo-apoio);
