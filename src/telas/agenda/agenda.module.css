@@ -41,6 +41,7 @@
 .resumo [data-alerta] { background: var(--cor-perigo-fundo); }
 .resumo [data-alerta] :is(dt, dd) { color: var(--cor-perigo-texto); }
 .rolagem { overflow: auto; max-height: 74dvh; }
+.rolagem + .rolagem { margin-top: var(--esp-3); }
 .grade {
   table-layout: fixed;
   width: 100%;
