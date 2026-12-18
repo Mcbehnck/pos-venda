@@ -70,7 +70,7 @@ export default function Ajustes() {
   if (computador && !demo) return <Navigate to="/ajustes/clientes" replace />;
 
   return (
-    <Pagina titulo={computador ? 'Dados de demonstração' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
+    <Pagina semBusca titulo={computador ? 'Dados de demonstração' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
       {computador ? (
         <div className={css.duasColunas}>
           <div>{dados}</div>

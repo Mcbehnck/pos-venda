@@ -22,7 +22,7 @@ export default function Sobre() {
   }[estado];
   const computador = useComputador();
   return (
-    <Pagina titulo="Sobre o app" voltar={computador ? undefined : '/ajustes'}>
+    <Pagina semBusca titulo="Sobre o app" voltar={computador ? undefined : '/ajustes'}>
       <Secao titulo="Topus">
         <div className={css.sobre}>
           <p>Pós-venda e montagem de móveis planejados.</p>

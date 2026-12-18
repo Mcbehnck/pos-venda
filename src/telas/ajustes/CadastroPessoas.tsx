@@ -147,13 +147,9 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       titulo={t.titulo}
       voltar={computador ? undefined : '/ajustes'}
       largura={computador ? 'ampla' : 'normal'}
-      acoes={
-        <Botao variante="principal" compacto icone="mais" onClick={() => setEditando(novo())}>
-          {computador ? t.novo : 'Novo'}
-        </Botao>
-      }
+      buscaLocal={{ valor: busca, onMudar: setBusca, placeholder: 'Nome ou telefone', rotulo: `Buscar ${t.um}` }}
+      adicionar={{ rotulo: t.novo, onClick: () => setEditando(novo()) }}
     >
-      <Campo rotulo={`Buscar ${t.um}`} rotuloOculto icone="buscar" type="search" placeholder="Nome ou telefone" valor={busca} onMudar={setBusca} />
       <p className={css.resultado} aria-live="polite">
         {dados && busca.trim() && `${lista.length} de ${pessoas.length} ${pessoas.length === 1 ? t.um : t.titulo.toLowerCase()}`}
       </p>

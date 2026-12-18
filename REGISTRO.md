@@ -2,6 +2,8 @@
 
 ## Estado atual
 
+- **Claude, branch `redesign-visual`, etapa 5 lote 3 (Fotos, Ajustes, Cadastros, Conta, Sobre, Fila):** Fotos e os cadastros de Clientes e Montadores usam a barra de ações (pesquisa local; Adicionar = Novo cliente/montador). Ajustes, Conta, Sobre e Fila sem barra de pesquisa. Telas de Acesso herdam os tokens novos (não reestilizadas à parte). Funções preservadas. Pendente: etapa 6 (revisão, Lighthouse, WCAG, abertura, ícones PNG do PWA, docs e AGENTS.md).
+
 - **Claude, branch `redesign-visual`, etapa 5 lote 2 (Obras, Obra, Nova obra):** Obras usa a barra de ações (pesquisa local da lista, Filtrar = painel de filtros com marca azul quando ativo, Adicionar = Nova obra). Obra e Nova obra sem a pesquisa; Editar obra no título. Campos de formulário agora com fundo da superfície e borda visível. Botões deixam de quebrar palavra. Funções preservadas. Pendente: lote 3.
 
 - **Claude, branch `redesign-visual`, etapa 5 lote 1 (Hoje e Agenda):** `Pagina` ganhou a barra de ações (pesquisa à esquerda; Filtrar e Adicionar só com ícone, com aria-label e tooltip) e o topo sem logo/título duplicado no celular. Hoje: Adicionar = Nova obra. Agenda: Filtrar = montador, Adicionar = Agendar visita; visita de montador com barra azul de 3 px. Funções preservadas. Pendente: lotes 2 e 3 (as demais páginas mostram a barra com pesquisa até serem revisadas).

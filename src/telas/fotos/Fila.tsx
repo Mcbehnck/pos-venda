@@ -37,7 +37,7 @@ export default function Fila() {
   const feitas = (fila ?? []).filter((f) => f.estado === 'enviando' || f.estado === 'comprimindo' || f.estado === 'falhou').length;
 
   return (
-    <Pagina titulo="Fila de fotos" voltar={() => history.back()}>
+    <Pagina semBusca titulo="Fila de fotos" voltar={() => history.back()}>
       {!conectado && (
         <p className={css.aviso}>
           <Icone nome="semConexao" tamanho={18} /> Sem conexão. As fotos serão enviadas quando o sinal voltar.

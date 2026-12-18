@@ -6,7 +6,6 @@ import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
 import { useComputador } from '../../app/tela';
 import { Miniatura } from '../../interface/Miniatura';
 import { useHoje } from '../../app/hoje';
-import { Campo } from '../../interface/Campo';
 import { Icone } from '../../interface/Icone';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
@@ -75,12 +74,13 @@ export default function Fotos() {
     );
 
   return (
-    <Pagina titulo="Enviar fotos" largura={computador ? 'ampla' : 'normal'}>
+    <Pagina
+      titulo="Enviar fotos"
+      largura={computador ? 'ampla' : 'normal'}
+      buscaLocal={{ valor: busca, onMudar: setBusca, placeholder: 'Buscar obras', rotulo: 'Buscar obra' }}
+    >
       <div className={css.topo}>
         <p className={css.intro}>Escolha a obra das fotos.</p>
-        <div className={css.busca}>
-          <Campo rotulo="Buscar obra" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
-        </div>
       </div>
       {!dados ? (
         <Esqueleto />
