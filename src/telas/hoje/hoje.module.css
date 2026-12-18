@@ -371,6 +371,31 @@
   font: var(--tipo-corpo-forte);
   color: var(--cor-texto);
 }
+.capaResumo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.capaResumo > img, .iniciaisResumo {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--raio-1);
+  object-fit: cover;
+}
+.iniciaisResumo {
+  background: var(--cor-superficie-2);
+  color: var(--cor-texto-2);
+  font: var(--tipo-corpo-forte);
+}
+.itemResumo .textosResumo {
+  flex: 1;
+  max-width: none;
+  text-align: left;
+}
+.textosResumo > span { display: block; }
 .legenda { margin-top: var(--esp-2); }
 .legenda li { display: flex; gap: var(--esp-2); align-items: center; padding: var(--esp-1) 0; }
 .legenda strong { margin-left: auto; }
