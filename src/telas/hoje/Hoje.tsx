@@ -229,18 +229,6 @@ export default function Hoje() {
           )}
         </Secao>
       )}
-      {(computador || deAmanha.length > 0) && (
-        <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
-          {deAmanha.length ? <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul> : (
-            <div className={css.vazio}><Icone nome="calendario" tamanho={24} /><strong>Agenda livre amanhã</strong></div>
-          )}
-        </Secao>
-      )}
-      {proximas.length > 0 && (
-        <Secao titulo="Próximas visitas" id="proximas">
-          <ul className={css.lista}>{proximas.map((v) => linhaVisita(v, false))}</ul>
-        </Secao>
-      )}
     </>
   );
 
