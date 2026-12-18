@@ -87,6 +87,8 @@ export interface Repositorio {
   usuariosDaLoja?(): Promise<UsuarioDaLoja[]>;
   convidarUsuario?(email: string): Promise<void>;
   alterarAcessoUsuario?(id: Id, ativo: boolean): Promise<void>;
+  /** Só para convites que ainda não foram aceitos. */
+  cancelarConvite?(id: Id): Promise<void>;
 
   // Cadastros
   salvarCliente(c: Cliente): Promise<void>;

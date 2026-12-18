@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
 import type { UsuarioDaLoja } from '../../dados/repositorio';
+import { combina } from '../../dominio/texto';
 import { mensagemDeErro } from '../../dados/erros';
 import { repo } from '../../app/repositorio';
 import { useAvisos } from '../../app/avisos';
@@ -72,8 +73,10 @@ export default function Usuarios() {
   const avisar = useAvisos();
   const [lista, setLista] = useState<UsuarioDaLoja[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [busca, setBusca] = useState('');
   const [convidando, setConvidando] = useState(false);
   const [alterando, setAlterando] = useState<UsuarioDaLoja | null>(null);
+  const [cancelando, setCancelando] = useState<UsuarioDaLoja | null>(null);
 
   const carregar = useCallback(async () => {
     try {
@@ -89,6 +92,8 @@ export default function Usuarios() {
 
   if (!usuario.responsavel || !repo.usuariosDaLoja) return <Navigate to="/ajustes" replace />;
 
+  const filtrada = (lista ?? []).filter((u) => combina(busca, [u.nome, u.email]));
+
   async function reenviar(u: UsuarioDaLoja) {
     try {
       await repo.enviarLinkNovaSenha(u.email);
@@ -100,8 +105,8 @@ export default function Usuarios() {
 
   return (
     <Pagina
-      semBusca
       titulo="Usuários"
+      buscaLocal={{ valor: busca, onMudar: setBusca, placeholder: 'Nome ou e-mail', rotulo: 'Buscar usuário' }}
       voltar={computador ? undefined : '/ajustes'}
       largura={computador ? 'ampla' : 'normal'}
       adicionar={{ rotulo: 'Convidar pessoa', onClick: () => setConvidando(true) }}
@@ -115,9 +120,11 @@ export default function Usuarios() {
         <Esqueleto linhas={4} altura={64} />
       ) : lista.length === 0 ? (
         <Vazio texto="Nenhum usuário." />
+      ) : filtrada.length === 0 ? (
+        <Vazio texto={`Nada encontrado para "${busca}".`} />
       ) : (
         <ul className={css.lista}>
-          {lista.map((u) => (
+          {filtrada.map((u) => (
             <li key={u.id} className={css.linhaCadastro} style={{ opacity: u.ativo ? 1 : 0.6 }}>
               <span className={css.textos}>
                 <span className={css.nome}>{u.nome || u.email}</span>
@@ -133,9 +140,15 @@ export default function Usuarios() {
                       Reenviar convite
                     </Botao>
                   )}
-                  <Botao variante="secundario" compacto onClick={() => setAlterando(u)}>
-                    {u.ativo ? 'Desativar' : 'Reativar'}
-                  </Botao>
+                  {u.ativo && !u.nome ? (
+                    <Botao variante="secundario" compacto onClick={() => setCancelando(u)}>
+                      Cancelar convite
+                    </Botao>
+                  ) : (
+                    <Botao variante="secundario" compacto onClick={() => setAlterando(u)}>
+                      {u.ativo ? 'Desativar' : 'Reativar'}
+                    </Botao>
+                  )}
                 </span>
               )}
             </li>
@@ -143,6 +156,21 @@ export default function Usuarios() {
         </ul>
       )}
       {convidando && <Convidar onFechar={() => setConvidando(false)} onConvidado={() => void carregar()} />}
+      {cancelando && (
+        <Confirmacao
+          titulo="Cancelar convite?"
+          confirmar="Cancelar convite"
+          perigo
+          onFechar={() => setCancelando(null)}
+          onConfirmar={async () => {
+            await repo.cancelarConvite!(cancelando.id);
+            avisar('Convite cancelado.');
+            await carregar();
+          }}
+        >
+          <p>O link enviado para {cancelando.email} deixa de funcionar. Você pode convidar de novo depois.</p>
+        </Confirmacao>
+      )}
       {alterando && (
         <Confirmacao
           titulo={alterando.ativo ? 'Desativar acesso?' : 'Reativar acesso?'}
