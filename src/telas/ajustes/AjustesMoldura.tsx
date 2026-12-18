@@ -4,6 +4,7 @@ import { useContagensGerais } from '../../dados/consultas/dadosLoja';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { useSair } from './Ajustes';
 import { repo } from '../../app/repositorio';
+import { useSessao } from '../../app/sessao';
 import { RodapeAjustes } from './RodapeAjustes';
 import css from './ajustes.module.css';
 
@@ -27,6 +28,8 @@ export default function AjustesMoldura() {
   const computador = useComputador();
   const contagens = useContagensGerais();
   const sair = useSair();
+  const { sessao } = useSessao();
+  const mostrarUsuarios = !!sessao?.usuario.responsavel && !!repo.usuariosDaLoja;
   if (!computador) return <div className={css.escopo}><Outlet /></div>;
   return (
     <div className={[css.escopo, css.dividido].join(' ')}>
@@ -45,6 +48,7 @@ export default function AjustesMoldura() {
         <ul>
           <ItemMenu para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
           <ItemMenu para="/ajustes/montadores" icone="montador" nome="Montadores" contagem={contagens?.montadores} />
+          {mostrarUsuarios && <ItemMenu para="/ajustes/usuarios" icone="montador" nome="Usuários" />}
         </ul></div>
         <div><p className={css.menuGrupo}>Você</p>
         <ul>

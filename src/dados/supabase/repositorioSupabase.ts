@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { banco } from '../banco';
-import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao } from '../repositorio';
+import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao, UsuarioDaLoja } from '../repositorio';
 import type { Cliente, Foto, Id, Loja, Montador, Obra, Pendencia, Usuario, Visita } from '../../dominio/tipos';
 import { novoId } from '../../dominio/ids';
 import { validarAmbientes, mensagemErroAmbientes } from '../../dominio/ambientes';
@@ -83,7 +83,7 @@ function validarPerfil(perfil: Linha & { papel: string; ativo: unknown }, loja: 
   if (!perfil.ativo) throw new ErroDeRegra('Este acesso foi desativado. Fale com o administrador do sistema.');
   if (!loja) throw new ErroDeRegra('Esta conta não está ligada a nenhuma loja. Fale com o administrador do sistema.');
   if (!loja.ativa) throw new ErroDeRegra('Esta loja está desativada. Fale com o administrador do sistema.');
-  return { usuario: linhaDoServidor<Usuario>(perfil), loja: linhaDoServidor<Loja>(loja) };
+  return { usuario: { ...linhaDoServidor<Usuario>(perfil), responsavel: perfil.papel === 'responsavel' }, loja: linhaDoServidor<Loja>(loja) };
 }
 
 async function abrirSessao(s: Sessao) {
@@ -270,6 +270,25 @@ export function criarRepositorioSupabase(): Repositorio {
       if (conferir.error) throw conferir.error.code === 'invalid_credentials' ? new ErroDeRegra('Senha atual incorreta.') : erroDeAcesso(conferir.error);
       const { error } = await cliente.auth.updateUser({ password: nova });
       if (error) throw erroDeAcesso(error);
+    },
+
+    async usuariosDaLoja() {
+      if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
+      const { data, error } = await (await sb()).from('usuarios').select('id,nome,email,ativo,papel').order('email');
+      if (error) throw erroDeAcesso(error);
+      return (data ?? []).map((u): UsuarioDaLoja => ({ id: u.id, nome: u.nome, email: u.email, ativo: u.ativo, responsavel: u.papel === 'responsavel' }));
+    },
+    async convidarUsuario(email) {
+      if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
+      const { error, response } = await (await sb()).functions.invoke('convidar-usuario', { body: { email } }).then((r) => ({ error: r.error, response: (r.error as { context?: Response } | null)?.context }));
+      if (!error) return;
+      const corpo = (await response?.json().catch(() => null)) as { erro?: string } | null;
+      throw new ErroDeRegra(corpo?.erro ?? 'Não foi possível enviar o convite. Tente de novo.');
+    },
+    async alterarAcessoUsuario(id, ativo) {
+      if (!online()) throw new ErroDeRegra(SEM_CONEXAO);
+      const { error } = await (await sb()).from('usuarios').update({ ativo }).eq('id', id);
+      if (error) throw error.code === '42501' ? new ErroDeRegra('Só o responsável da loja ativa ou desativa a equipe.') : erroDeAcesso(error);
     },
 
     async salvarCliente(c: Cliente) {

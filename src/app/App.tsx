@@ -21,6 +21,7 @@ import NovaObra from '../telas/novaObra/NovaObra';
 import Fila from '../telas/fotos/Fila';
 import Clientes from '../telas/ajustes/Clientes';
 import Montadores from '../telas/ajustes/Montadores';
+import Usuarios from '../telas/ajustes/Usuarios';
 import Conta from '../telas/ajustes/Conta';
 import Sobre from '../telas/ajustes/Sobre';
 
@@ -69,6 +70,7 @@ const rotas = createBrowserRouter([
           { index: true, element: <Ajustes /> },
           { path: 'clientes', element: <Clientes /> },
           { path: 'montadores', element: <Montadores /> },
+          { path: 'usuarios', element: <Usuarios /> },
           { path: 'conta', element: <Conta /> },
           { path: 'sobre', element: <Sobre /> },
         ],

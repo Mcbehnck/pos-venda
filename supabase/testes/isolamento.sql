@@ -156,4 +156,23 @@ select teste.ok((select count(*) from public.ambientes) + (select count(*) from 
 select teste.ok((select count(*) from public.arquivos_a_apagar) = 4, 'arquivos da obra excluída ficam para apagar');
 select teste.ok((select count(distinct tabela) from public.exclusoes) = 6, 'exclusões registradas de todas as tabelas');
 reset role;
+
+-- ───── responsável da loja ─────
+reset role;
+insert into auth.users values ('f0000000-0000-0000-0000-00000000000f');
+insert into public.usuarios (id, loja_id, email, papel, ativo) values
+  ('f0000000-0000-0000-0000-00000000000f', '10000000-0000-0000-0000-000000000001', 'r@a', 'responsavel', true);
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'a0000000-0000-0000-0000-00000000000a', false);
+select teste.ok(teste.linhas($$update public.usuarios set ativo = false where id = 'e0000000-0000-0000-0000-00000000000e'$$) = 0, 'equipe comum não ativa nem desativa ninguém');
+select teste.recusa($$update public.usuarios set ativo = false where id = 'a0000000-0000-0000-0000-00000000000a'$$, 'equipe comum não desativa a si mesma');
+select set_config('request.jwt.claim.sub', 'f0000000-0000-0000-0000-00000000000f', false);
+select teste.ok(public.minha_loja() = '10000000-0000-0000-0000-000000000001', 'responsável usa a própria loja');
+update public.usuarios set ativo = true where id = 'e0000000-0000-0000-0000-00000000000e';
+select teste.ok((select ativo from public.usuarios where id = 'e0000000-0000-0000-0000-00000000000e'), 'responsável reativa a equipe da própria loja');
+select teste.recusa($$update public.usuarios set ativo = false where id = 'f0000000-0000-0000-0000-00000000000f'$$, 'responsável não desativa a si mesmo');
+select teste.recusa($$update public.usuarios set papel = 'responsavel' where id = 'a0000000-0000-0000-0000-00000000000a'$$, 'responsável não concede papel');
+select teste.ok(teste.linhas($$update public.usuarios set ativo = false where id = 'b0000000-0000-0000-0000-00000000000b'$$) = 0, 'responsável não altera usuário de outra loja');
+reset role;
+delete from public.usuarios where id = 'f0000000-0000-0000-0000-00000000000f';
 \echo 'Todos os testes do banco passaram.'

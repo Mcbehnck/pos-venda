@@ -5,6 +5,14 @@ export interface Sessao {
   loja: Loja;
 }
 
+export interface UsuarioDaLoja {
+  id: Id;
+  nome: string;
+  email: string;
+  ativo: boolean;
+  responsavel: boolean;
+}
+
 export interface NovaVisita {
   tipo: TipoVisita;
   data: string;
@@ -66,6 +74,11 @@ export interface Repositorio {
   alterarNome(nome: string): Promise<void>;
   alterarCorAvatar(cor: number): Promise<void>;
   alterarSenha(atual: string, nova: string): Promise<void>;
+
+  // Usuários da loja (só o responsável; só com internet; indisponível na demonstração)
+  usuariosDaLoja?(): Promise<UsuarioDaLoja[]>;
+  convidarUsuario?(email: string): Promise<void>;
+  alterarAcessoUsuario?(id: Id, ativo: boolean): Promise<void>;
 
   // Cadastros
   salvarCliente(c: Cliente): Promise<void>;
