@@ -71,6 +71,16 @@
   --avatar-7: var(--azul-topus);
 }
 
+:root[data-fonte='inter'] {
+  --fonte: 'Inter', 'Segoe UI', sans-serif;
+}
+:root[data-fonte='source'] {
+  --fonte: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+:root[data-fonte='plex'] {
+  --fonte: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+}
+
 :root,
 [data-tema='claro'] {
   color-scheme: light;
