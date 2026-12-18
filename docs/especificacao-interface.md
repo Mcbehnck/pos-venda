@@ -62,9 +62,9 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 ### Obra
 
 - Cabeçalho: selo de status, nome do cliente (`--tipo-titulo-2`), endereço, montadores por ambiente; Ligar, WhatsApp e Mapa (3 colunas no celular, botões à direita no computador). Sem telefone: Ligar e WhatsApp desativados com motivo.
-- Computador: abas e galeria à esquerda (70%), próximo passo, andamento e resumo à direita (30%). No celular, o andamento é recolhível e aparece antes das abas. Editar obra abre Dados.
+- Computador: informações e contatos no topo, próximo passo em faixa própria abaixo; andamento e resumo à esquerda (cerca de 25%), abas e conteúdo à direita (cerca de 75%). No celular, informações, próxima ação, andamento recolhível e abas aparecem em sequência. Editar obra abre Dados.
 - Andamento vertical com seis marcadores arredondados. Verde para etapas realizadas, vermelho para atrasadas e cor da loja para a atual. Mostrar nome completo e data quando disponível. Selecionar uma etapa permite agendar, alterar ou consultar as visitas realizadas.
-- Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
+- Próximo passo: faixa com descrição, horário e ações lado a lado quando houver largura, empilhados no celular. Casos: visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}".
 - Abas sublinhadas com contagens de fotos, visitas, pendências abertas e ambientes. Fotos abre por padrão, seguida de Visitas, Pendências, Ambientes e Dados.
 - Fotos agrupadas por ambiente, com filtros e download ZIP. No celular, a câmera da barra inferior abre o envio diretamente. No computador, preserve o envio por arraste. A galeria vazia reúne instrução e botão de envio em uma área.
 

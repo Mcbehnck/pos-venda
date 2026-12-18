@@ -203,24 +203,24 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           </div>
         </header>
 
-        <div className={css.ficha}>
-          <aside className={css.lateral} aria-label="Acompanhamento da obra">
-            <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
+        <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
               <div>
                 <h2 id="proximo-passo" className={css.passoTitulo}>
                   {passo.alerta && <Icone nome="alerta" tamanho={18} />} {passo.titulo}
-                  {proxima && (
-                    <time dateTime={`${proxima.data}T${proxima.hora}`} className={css.horario}>
-                      {proxima.data === hoje ? proxima.hora : formatarDataHoraRelativa(proxima.data, proxima.hora, hoje)}
-                    </time>
-                  )}
                 </h2>
                 {passo.texto && <p className={css.passoTexto}>{passo.texto}</p>}
                 {montadorVisita && <div className={css.responsavel}><NomeMontador nome={montadorVisita} /></div>}
               </div>
+              {proxima && (
+                <time dateTime={`${proxima.data}T${proxima.hora}`} className={css.horario}>
+                  {proxima.data === hoje ? proxima.hora : formatarDataHoraRelativa(proxima.data, proxima.hora, hoje)}
+                </time>
+              )}
               {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
-            </section>
+        </section>
 
+        <div className={css.ficha}>
+          <aside className={css.lateral} aria-label="Acompanhamento da obra">
             {computador ? (
               <>
                 <section className={css.regua}>
