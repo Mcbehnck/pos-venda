@@ -5,11 +5,11 @@ O documento de requisitos do dono é a fonte da verdade: funções, regras de ne
 
 ## Ao retomar com o Claude
 
-O dono desenvolve o Topus com **Claude e Codex** e pode alternar entre eles na mesma rodada. O Codex já participou da revisão visual do PR #14 e da organização do projeto no PR #15. Nenhum assistente deve presumir que conhece a conversa do outro.
+O dono desenvolve o Topus com **Claude e Codex** e pode alternar entre eles na mesma rodada. Nenhum assistente deve presumir que conhece a conversa do outro.
 
 1. Leia [REGISTRO.md](REGISTRO.md) e [README.md](README.md). Confira a branch, mudanças locais, commits recentes e o PR da rodada no GitHub. Uma alteração pode estar só na branch do PR. Compare com a main antes de concluir que algo falta.
 2. Se for a mesma rodada, continue na branch do PR e preserve o trabalho existente. Se houver edições simultâneas ou decisões incompatíveis, combine com o dono antes de sobrescrever algo. Só ele faz o merge.
-3. Para interface, leia os guias de `docs/` e confira o código atual. A decisão mais recente do dono prevalece sobre propostas antigas. [AGENTS.md](AGENTS.md) orienta o Codex e complementa estas regras. O escopo atual é visual e depende de pedido específico.
+3. Para interface, leia os guias de `docs/` e confira o código atual. A decisão mais recente do dono prevalece sobre propostas antigas. [AGENTS.md](AGENTS.md) orienta o Codex e complementa estas regras. Mudanças visuais dependem de pedido específico do dono.
 4. Ao encerrar, deixe no registro uma nota curta com agente, PR, decisões, validações, limitações e próximo passo. Mantenha o detalhe técnico no PR. Uma verificação anterior não comprova o estado da nova entrega.
 
 ## Conduta
@@ -39,14 +39,14 @@ Confira a disponibilidade na sessão atual. Carregue as skills aplicáveis dispo
 
 | Skill | Quando usar | O que entregar |
 | --- | --- | --- |
-| frontend-design | Etapas 2 e 3: direção visual, tipografia, layout e marca neutra do produto | Direção visual justificada, que funcione com o logo e a cor de qualquer loja e não pareça template |
-| design:design-system | Etapa 2, antes das telas; etapa 5, marca por loja; auditoria nas etapas 3 a 5 | Tokens, temas claro e escuro, cores fixas dos 7 status, regra de ajuste automático da cor da loja para contraste AA e catálogo de componentes em docs/design-system.md; auditoria de valores fixos e nomes inconsistentes |
+| frontend-design | Direção visual, tipografia e layout | Direção visual justificada, que funcione com o logo de qualquer loja e não pareça template |
+| design:design-system | Antes de refazer telas; auditoria ao fim de cada entrega visual | Tokens, temas claro e escuro, cores fixas dos 7 status, azul de destaque único com contraste AA e catálogo de componentes em docs/design-system.md; auditoria de valores fixos e nomes inconsistentes |
 | design:ux-copy | Todo texto da interface | Textos curtos em pt-BR, sem supor que o montador usa o app e sem marca fixa |
 | dataviz | Números do dia, resumo por status, ocupação 07h–19h, contagens nos filtros | Indicadores legíveis nos dois temas, com as cores de status do sistema |
-| design:design-handoff | Fim da etapa 2, depois da aprovação | docs/especificacao-interface.md (layout, estados, 360 a 1920 px, casos-limite, animações e movimento reduzido) |
-| design:design-critique | Fim das etapas 2, 3 e 5 | Revisão em 360, 390, 768, 1280 e 1920 px, temas claro e escuro, correções antes do PR |
-| design:accessibility-review | Fim de toda entrega com interface (3, 4 e 5), com cores de lojas diferentes | WCAG 2.1 AA sem falhas pendentes + Lighthouse ≥ 90 |
-| design:user-research | Depois da aprovação da casca (etapa 3) | Roteiro de teste de usabilidade com a equipe de uma loja, no celular |
+| design:design-handoff | Depois da aprovação de uma direção visual nova | docs/especificacao-interface.md (layout, estados, 360 a 1920 px, casos-limite, animações e movimento reduzido) |
+| design:design-critique | Fim de cada entrega visual | Revisão em 360, 390, 768, 1280 e 1920 px, temas claro e escuro, correções antes do PR |
+| design:accessibility-review | Fim de toda entrega com interface | WCAG 2.1 AA sem falhas pendentes + Lighthouse ≥ 90 |
+| design:user-research | Quando o dono pedir testes com a equipe | Roteiro de teste de usabilidade com a equipe de uma loja, no celular |
 | design:research-synthesis | Depois dos testes com a equipe | Síntese dos problemas, com prioridade |
 
 Limite: as skills orientam interface, textos e revisão. Nenhuma recomendação delas muda funções, regras, entidades ou campos.
