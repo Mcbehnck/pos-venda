@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SeletorTema } from '../interface/SeletorTema';
+import { BotaoTema } from '../interface/BotaoTema';
 import { NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router';
 import { useSessaoAtiva } from '../app/sessao';
 import { useHoje } from '../app/hoje';
@@ -8,7 +8,7 @@ import { Icone, type NomeIcone } from '../interface/Icone';
 import { Avatar } from '../interface/Avatar';
 import { BarraConexao, resumoFila } from '../interface/BarraConexao';
 import { ContextoAcoes, type AcoesGlobais } from './acoes';
-import { MarcaProduto } from './acesso/MarcaProduto';
+import { MarcaProduto, SimboloTopus } from './acesso/MarcaProduto';
 import css from './moldura.module.css';
 import BuscaGlobal from './busca/BuscaGlobal';
 import EnviarFotos from './paineis/EnviarFotos';
@@ -20,6 +20,14 @@ const ITENS: { para: string; nome: string; icone: NomeIcone; fim?: boolean }[] =
   { para: '/agenda', nome: 'Agenda', icone: 'agenda' },
   { para: '/ajustes', nome: 'Ajustes', icone: 'ajustes' },
 ];
+
+function tituloDaTela(caminho: string): string {
+  const [, secao, sub] = caminho.split('/');
+  if (!secao) return 'Hoje';
+  if (secao === 'obras') return sub === 'nova' ? 'Nova obra' : sub ? 'Obra' : 'Obras';
+  if (secao === 'fila') return 'Fila de fotos';
+  return ITENS.find((i) => i.para === '/' + secao)?.nome ?? 'Topus';
+}
 
 function SeloFila() {
   const fila = useFilaFotos() ?? [];
@@ -78,37 +86,34 @@ export function Moldura() {
           <a href="#conteudo" className={css.pular}>
             Pular para o conteúdo
           </a>
-          <aside className={css.lateral} aria-label="Navegação">
-            <div className={css.lateralLogo}>
-              <MarcaProduto variante="cabecalho" />
+          <header className={css.topo}>
+            <div className={css.topoLogo}>
+              <span className={css.logoCelular}><SimboloTopus compacto /></span>
+              <span className={css.logoComputador}><MarcaProduto variante="cabecalho" /></span>
             </div>
-            <nav aria-label="Principal">
-              <ul className={css.lateralLista}>
-                {ITENS.filter(i => i.para !== '/fotos').map((i) => (
+            <p className={css.topoTitulo} aria-hidden="true">{tituloDaTela(local.pathname)}</p>
+            <nav aria-label="Principal" className={css.abas}>
+              <ul className={css.abasLista}>
+                {ITENS.map((i) => (
                   <li key={i.para}>
-                    <NavLink to={i.para} end={i.fim} className={css.lateralItem} title={i.nome}>
-                      <Icone nome={i.icone} />
+                    <NavLink to={i.para} end={i.fim} className={css.aba} onClick={i.para === '/fotos' ? fotos : undefined}>
                       <span>{i.nome}</span>
+                      {i.para === '/fotos' && <SeloFila />}
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </nav>
-            <button type="button" className={css.buscarLateral} onClick={() => setBusca(true)} aria-label="Buscar obra, cliente ou montador">
-              <Icone nome="buscar" tamanho={20} />
-              <span>Buscar obra, cliente ou montador</span>
-              <kbd>Ctrl K</kbd>
-            </button>
-            <div className={css.atalhos}>
+            <div className={css.topoAcoes}>
               <BarraConexao lateral />
-              <NavLink to="/fotos" className={css.fotos} onClick={fotos}>
-                <Icone nome="camera" tamanho={20} /> Fotos
-                <SeloFila />
+              <button type="button" className={css.iconeBotao} onClick={() => setBusca(true)} aria-label="Buscar obra, cliente ou montador" title="Buscar (Ctrl K)">
+                <Icone nome="buscar" tamanho={20} />
+              </button>
+              <NavLink to="/obras/nova" className={css.iconeBotao} aria-label="Nova obra" title="Nova obra" data-destaque>
+                <Icone nome="mais" tamanho={20} />
               </NavLink>
-              <NavLink to="/obras/nova" className={css.novaObra}>
-                <Icone nome="mais" tamanho={20} /> Nova obra
-              </NavLink>
-              <button type="button" className={css.avatar} popoverTarget="perfil" aria-label="Conta e aparência">
+              <BotaoTema />
+              <button type="button" className={css.avatar} popoverTarget="perfil" aria-label="Minha conta" title="Minha conta">
                 <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
               </button>
               <div id="perfil" ref={perfil} popover="auto" className={css.perfil}>
@@ -120,10 +125,10 @@ export function Moldura() {
                 <NavLink to="/fila" onClick={() => perfil.current?.hidePopover()}>
                   <Icone nome="camera" tamanho={20} /> Fila de fotos
                 </NavLink>
-                <div className={css.aparencia}>Tema <SeletorTema /></div>
               </div>
             </div>
-          </aside>
+          </header>
+
 
           <main id="conteudo" className={css.conteudo} data-secao={obraId ? 'obra' : local.pathname.split('/')[1]} key={local.pathname.startsWith('/obras') ? 'obras' : local.pathname}>
             <Outlet />
@@ -143,7 +148,7 @@ export function Moldura() {
                       <Icone nome={i.icone} />
                       {i.para === '/fotos' && <SeloFila />}
                     </span>
-                    <span className={i.para === '/fotos' ? 'so-leitor' : undefined}>{i.nome}</span>
+                    <span className="so-leitor">{i.nome}</span>
                   </NavLink>
                 </li>
               ))}

@@ -13,6 +13,7 @@ body {
   margin: 0;
   font-family: var(--fonte);
   font: var(--tipo-corpo);
+  font-variant-numeric: tabular-nums;
   color: var(--cor-texto);
   background: var(--cor-fundo);
   -webkit-font-smoothing: antialiased;

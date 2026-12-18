@@ -136,7 +136,7 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
 }
 .abas {
   position: sticky;
-  top: calc(var(--altura-topo) + env(safe-area-inset-top));
+  top: calc(var(--altura-topo) + env(safe-area-inset-top) + var(--altura-topo-global, 0px));
   z-index: 20;
   display: flex;
   margin: 0;

@@ -1,17 +1,17 @@
 /* Tokens do design system (docs/design-system.md). Nada de valor fixo fora daqui. */
 :root {
-  --fonte: 'Esquadro Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --tipo-titulo-1: 700 28px/34px var(--fonte);
-  --tipo-titulo-2: 700 22px/28px var(--fonte);
+  --tipo-titulo-1: 600 24px/30px var(--fonte);
+  --tipo-titulo-2: 600 20px/26px var(--fonte);
   --tipo-titulo-3: 600 18px/24px var(--fonte);
-  --tipo-corpo: 400 16px/24px var(--fonte);
-  --tipo-corpo-forte: 600 16px/24px var(--fonte);
+  --tipo-corpo: 400 15px/22px var(--fonte);
+  --tipo-corpo-forte: 500 15px/22px var(--fonte);
   --tipo-apoio: 400 14px/20px var(--fonte);
-  --tipo-detalhe: 600 13px/18px var(--fonte);
-  --tipo-numero: 700 32px/36px var(--fonte);
-  --tipo-rotulo-nav: 400 12px/16px var(--fonte);
-  --tipo-mini: 600 12px/16px var(--fonte);
+  --tipo-detalhe: 500 13px/18px var(--fonte);
+  --tipo-numero: 600 28px/32px var(--fonte);
+  --tipo-rotulo-nav: 500 12px/16px var(--fonte);
+  --tipo-mini: 500 12px/16px var(--fonte);
   --tipo-apoio-menor: 400 13px/18px var(--fonte);
 
   --esp-1: 4px;
@@ -23,11 +23,11 @@
   --esp-7: 48px;
   --toque-min: 44px;
 
-  --raio-1: 8px;
-  --raio-2: 14px;
-  --raio-3: 20px;
-  --raio-cartao: var(--raio-3);
-  --raio-janela: 24px;
+  --raio-1: 6px;
+  --raio-2: 10px;
+  --raio-3: 16px;
+  --raio-cartao: var(--raio-2);
+  --raio-janela: var(--raio-3);
   --esp-grupos: var(--esp-4);
   --raio-pilula: 999px;
 
@@ -40,6 +40,7 @@
   --largura-lateral: 216px;
   --largura-lista: 520px;
   --largura-painel: 600px;
+  --largura-conteudo: 1120px;
 
   /* visualizador de fotos: sempre escuro, nos dois temas */
   --visor-fundo: #000000;
@@ -53,112 +54,93 @@
   /* texto sobre avatar e sobre selo de perigo */
   --cor-sobre-cheio: #ffffff;
 
-  /* Mesmo azul do símbolo Topus nos dois temas. */
-  --azul-topus: #326fea;
-  --marca-acao: var(--azul-topus);
-  --marca-acao-texto: #ffffff;
-  --marca-texto: var(--azul-topus);
-  --status-em_montagem: var(--azul-topus);
-
-  /* Preserva os índices de avatar já salvos, inclusive o antigo índigo. */
+  /* Preserva os índices de avatar já salvos. */
   --avatar-0: #565656;
   --avatar-1: var(--azul-topus);
-  --avatar-2: #8e3b9e;
-  --avatar-3: #b3261e;
-  --avatar-4: #9a4a00;
-  --avatar-5: #2e6b30;
-  --avatar-6: #00695c;
+  --avatar-2: #7d4a8a;
+  --avatar-3: #a8352d;
+  --avatar-4: #8a4f12;
+  --avatar-5: #3a6b3c;
+  --avatar-6: #1f6b60;
   --avatar-7: var(--azul-topus);
-}
-
-:root[data-fonte='inter'] {
-  --fonte: 'Inter', 'Segoe UI', sans-serif;
-}
-:root[data-fonte='source'] {
-  --fonte: 'Source Sans 3', 'Segoe UI', sans-serif;
-}
-:root[data-fonte='plex'] {
-  --fonte: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-}
-:root[data-fonte='comic'] {
-  --fonte: 'Comic Sans MS', 'Comic Sans', cursive;
 }
 
 :root,
 [data-tema='claro'] {
   color-scheme: light;
-  --cor-fundo: #f3f3f5;
-  --cabecalho-acao: #466582;
-  --cabecalho-acao-texto: #ffffff;
-  --cabecalho-destaque: #466582;
+  --cor-fundo: #f6f6f4;
   --cor-superficie: #ffffff;
-  --cor-superficie-2: #e9e9ed;
+  --cor-superficie-2: #efefec;
+  --cor-superficie-3: #e6e6e2;
   --cor-controle: var(--cor-superficie-2);
   --cor-controle-hover: var(--cor-superficie-3);
-  --cor-superficie-3: #dedee3;
-  --cor-linha: #e5e5e7;
-  --cor-borda-campo: #8c8c8c;
-  --cor-texto: #171717;
-  --cor-texto-2: #565656;
-  --cor-foco: #171717;
+  --cor-linha: #e4e4e0;
+  --cor-borda-campo: #8a8d94;
+  --cor-texto: #1b1c1f;
+  --cor-texto-2: #5b5e66;
+  --cor-foco: #3d5f8f;
   --cor-perigo: #b42318;
   --cor-perigo-fundo: #fdecea;
   --cor-perigo-texto: #8a1c12;
   --cor-sucesso: #0f7a33;
-  --cor-produto: #28282a;
+  --cor-produto: var(--azul-topus);
   --cor-sobre-produto: #ffffff;
-  --cor-veu: rgb(0 0 0 / 0.4);
-  --sombra-1: 0 8px 24px rgb(0 0 0 / 0.14);
+  --cor-veu: rgb(20 21 23 / 0.4);
+  --sombra-1: 0 8px 24px rgb(20 21 23 / 0.12);
 
-  --status-aguardando_vistoria: #6a4ce2;
-  --status-em_producao: #ee7fac;
-  --status-obra_com_pendencia: #f2a600;
-  --status-liberada: #00b894;
-  --status-assistencia: #ec4647;
-  --status-concluida: #008a17;
+  /* Único azul de destaque: ações principais, aba ativa, foco e seleção. */
+  --azul-topus: #3d5f8f;
+  --marca-acao: var(--azul-topus);
+  --marca-acao-texto: #ffffff;
+  --marca-texto: var(--azul-topus);
+  --cabecalho-acao: var(--azul-topus);
+  --cabecalho-acao-texto: #ffffff;
+  --cabecalho-destaque: var(--azul-topus);
+
+  --status-aguardando_vistoria: #6552c9;
+  --status-em_producao: #b04477;
+  --status-obra_com_pendencia: #9a6200;
+  --status-liberada: #0b7f6b;
+  --status-assistencia: #c0392b;
+  --status-concluida: #2f7d3a;
+  --status-em_montagem: var(--azul-topus);
 }
 
 [data-tema='escuro'] {
   color-scheme: dark;
-  --cor-fundo: #121212;
-  --cabecalho-acao: #8da9c4;
-  --cabecalho-acao-texto: #17212b;
-  --cabecalho-destaque: #8da9c4;
-  --cor-superficie: #1c1c1e;
-  --cor-superficie-2: #28282a;
+  --cor-fundo: #141517;
+  --cor-superficie: #1c1d20;
+  --cor-superficie-2: #26272b;
+  --cor-superficie-3: #303136;
   --cor-controle: var(--cor-superficie-2);
   --cor-controle-hover: var(--cor-superficie-3);
-  --cor-superficie-3: #343436;
-  --cor-linha: #323235;
-  --cor-borda-campo: #858585;
-  --cor-texto: #ededed;
-  --cor-texto-2: #ababab;
-  --cor-foco: #ededed;
+  --cor-linha: #2c2d31;
+  --cor-borda-campo: #868991;
+  --cor-texto: #ececee;
+  --cor-texto-2: #a3a6ae;
+  --cor-foco: #8fa9cf;
   --cor-perigo: #f97066;
   --cor-perigo-fundo: #3a1714;
   --cor-perigo-texto: #ffb4ab;
   --cor-sucesso: #4ade80;
-  --cor-produto: #dadada;
-  --cor-sobre-produto: #171717;
+  --cor-produto: var(--azul-topus);
+  --cor-sobre-produto: #101820;
   --cor-veu: rgb(0 0 0 / 0.6);
   --sombra-1: 0 8px 24px rgb(0 0 0 / 0.5);
 
-  --status-aguardando_vistoria: #9887ef;
-  --status-em_producao: #e24d8b;
-  --status-obra_com_pendencia: #d28e05;
-  --status-liberada: #00a888;
-  --status-assistencia: #eb6263;
-  --status-concluida: #008a17;
-}
+  --azul-topus: #8fa9cf;
+  --marca-acao: var(--azul-topus);
+  --marca-acao-texto: #101820;
+  --marca-texto: var(--azul-topus);
+  --cabecalho-acao: var(--azul-topus);
+  --cabecalho-acao-texto: #101820;
+  --cabecalho-destaque: var(--azul-topus);
 
-/* Superfícies do computador com um leve tom azulado. */
-@media (min-width: 900px) {
-  [data-tema='escuro'] {
-    --cor-fundo: #191a21;
-    --cor-superficie: #22232c;
-    --cor-superficie-2: #2d2f3b;
-    --cor-superficie-3: #393c4b;
-    --cor-linha: #353743;
-    --cor-texto-2: #b5b7c6;
-  }
+  --status-aguardando_vistoria: #a597ea;
+  --status-em_producao: #e07aa6;
+  --status-obra_com_pendencia: #e0a63a;
+  --status-liberada: #3cc4a8;
+  --status-assistencia: #f0807a;
+  --status-concluida: #5fc274;
+  --status-em_montagem: var(--azul-topus);
 }

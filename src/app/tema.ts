@@ -24,7 +24,7 @@ function aplicar() {
   const p = preferenciaTema();
   const tema: Tema = p === 'sistema' ? (consulta().matches ? 'escuro' : 'claro') : p;
   document.documentElement.setAttribute('data-tema', tema);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'escuro' ? '#121416' : '#f2f3f4');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'escuro' ? '#141517' : '#f6f6f4');
   ouvintes.forEach((o) => o());
 }
 

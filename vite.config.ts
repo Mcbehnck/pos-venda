@@ -21,7 +21,7 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#f2f3f4',
+        background_color: '#f6f6f4',
         theme_color: '#2b3036',
         icons: [
           { src: '/topus-azul-192.png', sizes: '192x192', type: 'image/png' },

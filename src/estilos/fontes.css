@@ -1,44 +1,22 @@
-/* Esquadro Sans: Atkinson Hyperlegible Next com o zero sem traço (ver fontes/LEIAME.md) */
+/* Geist, hospedada localmente (ver fontes/LEIAME.md) */
 @font-face {
-  font-family: 'Esquadro Sans';
+  font-family: 'Geist';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url(./fontes/esquadro-sans-400.woff2) format('woff2');
+  src: url(./fontes/geist-400.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Esquadro Sans';
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./fontes/geist-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url(./fontes/esquadro-sans-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Esquadro Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(./fontes/esquadro-sans-700.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url(./fontes/source-sans-3-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./fontes/source-sans-3-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(./fontes/source-sans-3-700.woff2) format('woff2');
+  src: url(./fontes/geist-600.woff2) format('woff2');
 }
