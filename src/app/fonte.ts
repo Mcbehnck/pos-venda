@@ -20,7 +20,7 @@ function atual(): PreferenciaFonte {
 function aplicar(valor: PreferenciaFonte) {
   document.documentElement.setAttribute('data-fonte', valor);
   const fonte = FONTES.find((f) => f.valor === valor)!.css;
-  document.documentElement.style.setProperty('--fonte', fonte);
+  document.documentElement.style.setProperty('--fonte', fonte, 'important');
 }
 
 export function iniciarFonte() { aplicar(atual()); }

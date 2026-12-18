@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Reforçada a aplicação global da fonte escolhida em body, campos e botões, com prioridade no token `--fonte`. Testes, typecheck e build passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Seletor de fontes passou a aplicar explicitamente a família escolhida por `data-fonte`, garantindo a troca dos tokens tipográficos. Testes, typecheck e build passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Source Sans 3 incluída localmente nos pesos 400, 600 e 700, com licença, para o seletor temporário de fontes funcionar de verdade. Testes, typecheck e build passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Criado seletor temporário de fontes em Ajustes para comparar Esquadro/Atkinson, Inter, Source Sans 3 e IBM Plex Sans. Alternativas usam fontes do sistema quando disponíveis. Testes e typecheck passaram. Push não realizado.
