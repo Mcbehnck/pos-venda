@@ -90,7 +90,6 @@ export default function Hoje() {
   const proximas = naoFeitas.filter((v) => v.data > amanha).slice(0, 5);
   const agendaLivre = !deHoje.length && !deAmanha.length && !proximas.length;
   const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => a.aberta_em.localeCompare(b.aberta_em));
-  const fotosHoje = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) === hoje).length;
   const cliente = (obraId: Id) => dados.cliente.get(dados.obra.get(obraId)?.cliente_id ?? '');
 
   async function resolver(id: Id) {
@@ -139,10 +138,6 @@ export default function Hoje() {
       <div className={css.numero}>
         <dt>Pendências abertas <Icone nome="pendencias" tamanho={20} /></dt>
         <dd>{abertas.length}</dd>
-      </div>
-      <div className={css.numero}>
-        <dt>Fotos hoje <Icone nome="camera" tamanho={20} /></dt>
-        <dd>{fotosHoje}</dd>
       </div>
     </dl>
   );
