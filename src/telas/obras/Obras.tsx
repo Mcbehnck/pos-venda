@@ -12,7 +12,7 @@ import { useHoje } from '../../app/hoje';
 import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
-import { SeloStatus } from '../../interface/Status';
+import { IconeStatus } from '../../interface/Status';
 import { Miniatura } from '../../interface/Miniatura';
 import { Esqueleto, Vazio } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
@@ -38,11 +38,12 @@ function LinhaObra({ computador, o, d, hoje, ativa }: { computador: boolean; o: 
       <span className={css.textos}>
         <span className={css.cliente}>{o.cliente}</span>
         <span className={css.segunda}>
-          <SeloStatus status={o.status} compacto />
+          <IconeStatus status={o.status} tamanho={16} />
+          <span>{NOME_STATUS[o.status]}</span>
         </span>
         {o.montadores.length > 0 && (
           <span className={css.terceira}>
-            <NomeMontador selo nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />
+            <NomeMontador nome={o.montadores.map((m) => m.nome.split(' ')[0]).join(', ')} />
           </span>
         )}
       </span>
@@ -53,6 +54,7 @@ function LinhaObra({ computador, o, d, hoje, ativa }: { computador: boolean; o: 
           {computador || o.proxima.data === hoje ? formatarDataHoraRelativa(o.proxima.data, o.proxima.hora, hoje) : formatarDataRelativa(o.proxima.data, hoje)}
         </span>
       )}
+      {computador && !o.proxima && <span className={css.proxima}>Sem agendamento</span>}
     </Link>
   );
 }
@@ -187,7 +189,10 @@ export default function Obras() {
           }
         />
       ) : (
-        <ListaObras obras={lista} d={dados} hoje={hoje} ativa={id} />
+        <>
+          {computador && <div className={css.colunas} aria-hidden="true"><span /><span>Cliente</span><span>Status</span><span>Montador</span><span>Próxima visita</span></div>}
+          <ListaObras obras={lista} d={dados} hoje={hoje} ativa={id} />
+        </>
       )}
       {painel && dados && (
         <PainelFiltros dados={dados} filtros={filtros} busca={busca} hoje={hoje} aplicar={setFiltros} onFechar={() => setPainel(false)} />
