@@ -41,7 +41,7 @@
   color: var(--cor-superficie);
   box-shadow: var(--sombra-1);
   font: var(--tipo-apoio);
-  animation: entrar var(--mov-rapido) var(--curva);
+  animation: entrar var(--duration-fast) var(--ease-smooth-out);
 }
 .icone {
   flex: none;
@@ -67,7 +67,8 @@
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--distance-base));
+    filter: blur(var(--blur-small));
   }
 }
 @media (prefers-reduced-motion: reduce) {

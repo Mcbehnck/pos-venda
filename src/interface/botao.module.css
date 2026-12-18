@@ -12,7 +12,7 @@
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  transition: filter var(--mov-rapido) var(--curva), background-color var(--mov-rapido) var(--curva);
+  transition: transform var(--duration-micro) var(--ease-smooth-out), filter var(--mov-rapido) var(--curva), background-color var(--mov-rapido) var(--curva);
 }
 .compacto {
   min-height: var(--toque-min);
@@ -38,6 +38,7 @@
   background: var(--cor-perigo);
   color: var(--cor-superficie);
 }
+.botao:active:not([aria-disabled]) { transform: scale(var(--scale-small)); }
 .botao:active:not([aria-disabled]),
 .icone:active:not([aria-disabled]) {
   filter: brightness(0.92);

@@ -2,6 +2,8 @@
 
 ## Estado atual
 
+- **Claude, branch `redesign-visual`, etapa 7 (transições):** escala de movimento do transitions.dev nos tokens (`--duration-*`, `--ease-*`, `--distance-*`, `--scale-*`, `--blur-*`; nomes antigos `--mov-*` e `--curva` viraram apelidos). Janelas abrem em 250 ms e fecham em 150 ms (saída animada, fecha na hora com movimento reduzido). Entrada suave a cada troca de página, menu da conta com origem no avatar, avisos com desfoque leve, toque nos botões, abertura com fade e desfoque e as mesmas curvas. Removido `contraste.ts` (cor por loja) e o teste dele; título de Ajustes virou "Demonstração". Só CSS e um ajuste em Janela.tsx; sem biblioteca nova. Não usei transitions-ui-generation. Limite: movimentos não medidos em aparelho físico.
+
 - **Claude, branch `redesign-visual`, ajuste de Ajustes:** no computador o menu virou barra lateral à esquerda (com Sair no fim); no celular saiu a opção de tema (fica só o botão do cabeçalho). Rodapé novo com empresa vinculada, versão do app e "Topus 2026 · Todos os direitos reservados".
 
 - **Claude, branch `redesign-visual`, etapa 5 lote 3 (Fotos, Ajustes, Cadastros, Conta, Sobre, Fila):** Fotos e os cadastros de Clientes e Montadores usam a barra de ações (pesquisa local; Adicionar = Novo cliente/montador). Ajustes, Conta, Sobre e Fila sem barra de pesquisa. Telas de Acesso herdam os tokens novos (não reestilizadas à parte). Funções preservadas. Pendente: etapa 6 (revisão, Lighthouse, WCAG, abertura, ícones PNG do PWA, docs e AGENTS.md).

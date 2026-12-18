@@ -8,13 +8,13 @@
   place-items: center;
   overflow: hidden;
   background: var(--cor-fundo);
-  animation: revelarApp var(--duracao) ease-in-out both;
+  animation: revelarApp var(--duracao) var(--ease-in-out) both;
 }
 
 .conjunto {
   display: flex;
   align-items: center;
-  animation: deslocar var(--duracao) var(--deslize) both;
+  animation: deslocar var(--duracao) var(--ease-smooth-out) both;
 }
 
 /* O recorte acompanha o T. O nome desliza de dentro dele para a direita. */
@@ -25,7 +25,7 @@
 }
 
 .nome {
-  animation: revelarNome var(--duracao) var(--deslize) both;
+  animation: revelarNome var(--duracao) var(--ease-smooth-out) both;
 }
 
 .nome svg {
@@ -39,8 +39,9 @@
 }
 
 @keyframes deslocar {
-  0%, 74% { opacity: 1; }
-  87%, 100% { opacity: 0; }
+  0% { opacity: 0; filter: blur(var(--blur-medium)); }
+  12%, 74% { opacity: 1; filter: blur(0); }
+  87%, 100% { opacity: 0; filter: blur(var(--blur-small)); }
   0%, 16% { transform: translateX(calc(50% - 26px)); }
   66%, 100% { transform: translateX(0); }
 }

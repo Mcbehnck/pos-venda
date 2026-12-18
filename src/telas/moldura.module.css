@@ -15,6 +15,13 @@
 .pular:focus {
   top: var(--esp-2);
 }
+.conteudo > * { animation: paginaEntra var(--duration-fast) var(--ease-smooth-out) backwards; }
+@keyframes paginaEntra {
+  from { opacity: 0; transform: translateY(var(--distance-base)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conteudo > * { animation: none; }
+}
 .conteudo {
   padding-bottom: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom) + var(--esp-5));
 }
@@ -237,4 +244,18 @@
 @media (max-width: 899px) {
   .perfil { display: none; }
   .inferior { border-radius: var(--raio-3) var(--raio-3) 0 0; }
+}
+
+/* Menu da conta: abre a partir do avatar, rápido para fechar */
+@media (min-width: 900px) {
+  .perfil {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--distance-micro))) scale(var(--scale-medium));
+    transform-origin: top right;
+    transition: opacity var(--duration-quick) var(--ease-smooth-out), transform var(--duration-fast) var(--ease-smooth-out), display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
+  }
+  .perfil:popover-open { opacity: 1; transform: none; }
+  @starting-style {
+    .perfil:popover-open { opacity: 0; transform: translateY(calc(-1 * var(--distance-micro))) scale(var(--scale-medium)); }
+  }
 }

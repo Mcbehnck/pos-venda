@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { BotaoIcone } from './Botao';
 import css from './janela.module.css';
@@ -32,8 +32,22 @@ export function Janela({ titulo, sobretitulo, formato = 'painel', onFechar, roda
   const idTitulo = useId();
   const caixa = useRef<HTMLDivElement>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
-  const fechar = useRef(onFechar);
-  fechar.current = onFechar;
+  const [saindo, setSaindo] = useState(false);
+  const pedido = useRef(onFechar);
+  pedido.current = onFechar;
+  const timer = useRef<number>(0);
+  /** fecha com a saída animada (150 ms); com movimento reduzido fecha na hora */
+  const fechar = useRef(() => {
+    if (timer.current) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return pedido.current();
+    setSaindo(true);
+    timer.current = window.setTimeout(() => {
+      timer.current = 0;
+      pedido.current();
+      setSaindo(false);
+    }, 150);
+  });
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     const anterior = document.activeElement as HTMLElement | null;
@@ -69,7 +83,7 @@ export function Janela({ titulo, sobretitulo, formato = 'painel', onFechar, roda
   }
 
   return createPortal(
-    <div className={css.fundo} data-formato={formato} onKeyDown={teclas}>
+    <div className={css.fundo} data-formato={formato} data-saindo={saindo || undefined} onKeyDown={teclas}>
       <div className={css.veu} onClick={() => fechar.current()} aria-hidden="true" />
       <div
         ref={caixa}
