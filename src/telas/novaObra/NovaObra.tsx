@@ -57,7 +57,7 @@ export default function NovaObra() {
   const resultados = useMemo(
     () =>
       busca.trim()
-        ? clientes.filter((c) => combina(busca, [c.nome, c.cpf, c.telefone])).slice(0, 20)
+        ? clientes.filter((c) => combina(busca, [c.nome, c.telefone])).slice(0, 20)
         : [...clientes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
     [busca, clientes],
   );
@@ -147,11 +147,7 @@ export default function NovaObra() {
       ) : novo ? (
         <>
           <Campo rotulo="Nome" autoComplete="off" valor={novo.nome} onMudar={(v) => setNovo({ ...novo, nome: v })} erro={erros.nome} />
-          <div className={cssForm.lado}>
-            <Campo rotulo="CPF" mascara="cpf" valor={novo.cpf} onMudar={(v) => setNovo({ ...novo, cpf: v })} />
-            <Campo rotulo="Telefone" mascara="telefone" type="tel" valor={novo.telefone} onMudar={(v) => setNovo({ ...novo, telefone: v })} />
-          </div>
-          <Campo rotulo="E-mail" type="email" inputMode="email" valor={novo.email} onMudar={(v) => setNovo({ ...novo, email: v })} />
+          <Campo rotulo="Telefone" mascara="telefone" type="tel" valor={novo.telefone} onMudar={(v) => setNovo({ ...novo, telefone: v })} />
           <h3 className={css.subtitulo}>Endereço do cliente</h3>
           <CamposEndereco valor={enderecoDe(novo)} onMudar={(e) => setNovo({ ...novo, ...e })} />
           <Botao variante="fantasma" onClick={() => setNovo(null)}>
@@ -160,7 +156,7 @@ export default function NovaObra() {
         </>
       ) : (
         <>
-          <Campo rotulo="Buscar cliente" icone="buscar" type="search" placeholder="Nome, CPF ou telefone" valor={busca} onMudar={setBusca} erro={erros.cliente} />
+          <Campo rotulo="Buscar cliente" icone="buscar" type="search" placeholder="Nome ou telefone" valor={busca} onMudar={setBusca} erro={erros.cliente} />
           <Botao variante="secundario" icone="mais" onClick={() => setNovo({ ...CLIENTE_VAZIO, nome: /\d/.test(busca) ? '' : busca.trim() })}>
             Novo cliente
           </Botao>
@@ -179,7 +175,7 @@ export default function NovaObra() {
                     <li key={c.id}>
                       <button type="button" className={css.resultado} onClick={() => escolherCliente(c)}>
                         <span className={css.escolhidoNome}>{c.nome}</span>
-                        <span className={css.detalhe}>{[c.telefone, c.cpf, c.bairro].filter(Boolean).join(' · ')}</span>
+                        <span className={css.detalhe}>{[c.telefone, c.bairro].filter(Boolean).join(' · ')}</span>
                       </button>
                     </li>
                   ))}

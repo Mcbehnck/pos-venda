@@ -236,7 +236,7 @@ describe('exclusão', () => {
 
 describe('filtros de obras', () => {
   const r = (p: Partial<ResumoObra>): ResumoObra => ({
-    id: `r${++n}`, cliente: 'X', clienteTelefone: '', clienteCpf: '', rua: '', numero: '', bairro: '', cidade: 'Santa Maria',
+    id: `r${++n}`, cliente: 'X', clienteTelefone: '', rua: '', numero: '', bairro: '', cidade: 'Santa Maria',
     status: 'liberada', proxima: null, montadores: [], ambientes: [], criada_em: '2026-12-01T00:00:00Z', data_montagem: null, ...p,
   });
   const obras = [

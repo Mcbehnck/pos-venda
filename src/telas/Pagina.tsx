@@ -42,10 +42,10 @@ export function Pagina({ titulo, selo, topoCelular, abertura, voltar, acoes, chi
         {aoVoltar && <BotaoIcone icone="voltar" rotulo="Voltar" onClick={aoVoltar} className={css.voltar} />}
         <div className={css.titulos} data-selo={selo ? true : undefined}>
           {topoCelular && <div className={css.topoCelular}>{topoCelular}</div>}
-          {abertura && <p className={css.data}>{abertura.data}</p>}
           <h1 ref={h1} tabIndex={-1} className={[css.titulo, topoCelular ? css.tituloSoComputador : ''].join(' ')}>
             {abertura?.saudacao ?? titulo}
           </h1>
+          {abertura && <p className={css.data}>{abertura.data}</p>}
           {selo}
         </div>
         <div className={css.acoes}>

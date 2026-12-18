@@ -168,7 +168,7 @@
     padding-block: var(--esp-6) var(--esp-5);
     margin-bottom: 0;
   }
-  .data { font: var(--tipo-apoio); font-weight: 600; color: var(--cor-texto-2); margin-bottom: var(--esp-1); }
+  .data { font: var(--tipo-apoio); font-weight: 600; color: var(--cor-texto-2); margin-top: var(--esp-1); }
   .topo[data-abertura] .titulo {
     font-size: clamp(32px, 3vw, 42px);
     line-height: 1.15;

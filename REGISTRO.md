@@ -2,6 +2,9 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Na aba Hoje, a data da abertura passou para baixo da saudação.
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — CPF e e-mail de clientes, além de CPF e endereço de montadores, saíram da interface e das buscas; dados do banco preservados.
+
 Etapas 1 a 4 entregues. O dono autorizou a mudança do fluxo de captura no celular. Administração e Edge Functions da etapa 5 continuam fora do escopo. O dono decide o merge. Antes de editar, consulte o PR da rodada e o procedimento em [CLAUDE.md](CLAUDE.md).
 
 ## Entregas recentes

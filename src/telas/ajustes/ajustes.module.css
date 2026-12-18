@@ -100,7 +100,6 @@
 }
 
 
-.emailPessoa { display: none; }
 .temaCelular {
   display: flex;
   align-items: center;
@@ -208,15 +207,14 @@
   .cores { column-gap: 6px; }
   .listaPessoas { overflow: hidden; }
   .listaPessoas .linhaCadastro:focus-visible { outline-offset: -2px; }
-  .emailPessoa { display: block; font: var(--tipo-apoio); color: var(--cor-texto-2); }
-  .detalhe, .emailPessoa { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detalhe { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sobre [role='status']:not(:empty) { margin-top: var(--esp-3); }
 }
 
 @container (min-width: 740px) {
   .colunas, .listaPessoas .linhaCadastro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 148px minmax(0, 1.1fr) 72px 20px;
+    grid-template-columns: minmax(0, 1fr) 148px 72px 20px;
   }
   .listaPessoas .textos { display: contents; }
   .listaPessoas .contagem { text-align: right; }
