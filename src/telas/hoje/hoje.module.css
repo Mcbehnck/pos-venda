@@ -308,12 +308,12 @@
   .linha { min-height: 56px; }
 }
 
-.numeros { gap: 1px; border: 0; border-radius: var(--raio-cartao); background: var(--cor-linha); overflow: hidden; }
-.numero { border: 0; border-radius: 0; }
+.numeros { gap: var(--esp-3); border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.numero { border: 0; border-radius: var(--raio-cartao); }
 .numero dt { font-weight: 600; }
 .numero dd { font-size: 36px; line-height: 1.1; }
 @media (min-width: 900px) {
- .numeros { grid-template-columns: repeat(4,minmax(0,1fr)); }
+ .numeros { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 /* Colunas com conteúdo variável: botões nunca comprimem o nome ou ultrapassam o cartão. */
 .areaAgenda, .areaPendencias, .areaFotos { container-type: inline-size; }
