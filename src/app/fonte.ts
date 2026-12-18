@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export type PreferenciaFonte = 'esquadro' | 'inter' | 'source' | 'plex';
+export type PreferenciaFonte = 'esquadro' | 'inter' | 'source' | 'plex' | 'comic';
 
 const CHAVE = 'topus-fonte';
 const evento = new EventTarget();
@@ -10,6 +10,7 @@ export const FONTES: { valor: PreferenciaFonte; rotulo: string; css: string }[] 
   { valor: 'inter', rotulo: 'Inter', css: "'Inter', 'Segoe UI', sans-serif" },
   { valor: 'source', rotulo: 'Source Sans 3', css: "'Source Sans 3', 'Segoe UI', sans-serif" },
   { valor: 'plex', rotulo: 'IBM Plex Sans', css: "'IBM Plex Sans', 'Segoe UI', sans-serif" },
+  { valor: 'comic', rotulo: 'Comic Sans', css: "'Comic Sans MS', 'Comic Sans', cursive" },
 ];
 
 function atual(): PreferenciaFonte {

@@ -80,6 +80,9 @@
 :root[data-fonte='plex'] {
   --fonte: 'IBM Plex Sans', 'Segoe UI', sans-serif;
 }
+:root[data-fonte='comic'] {
+  --fonte: 'Comic Sans MS', 'Comic Sans', cursive;
+}
 
 :root,
 [data-tema='claro'] {
