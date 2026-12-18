@@ -112,8 +112,12 @@ export interface Pendencia {
   visita_id: Id | null;
   tipo: TipoPendencia;
   descricao: string;
+  /** Tipo digitado (usado quando o tipo escolhido é "Outro"). */
+  tipo_texto: string;
   aberta_em: Carimbo;
   resolvida_em: Carimbo | null;
+  /** Observação feita ao resolver. */
+  resolucao: string;
 }
 
 export interface Foto {
@@ -122,6 +126,9 @@ export interface Foto {
   obra_id: Id;
   ambiente_id: Id;
   legenda: string;
+  /** Foto ligada a uma pendência: na abertura ou na resolução. */
+  pendencia_id: Id | null;
+  etapa_pendencia: 'abertura' | 'resolucao' | null;
   autor_id: Id;
   autor_nome: string;
   tirada_em: Carimbo | null;

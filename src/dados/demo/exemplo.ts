@@ -101,7 +101,7 @@ export function gerarExemplo(agora: Date = new Date()): DadosExemplo {
     }
     for (const [tipo, iAmb, descricao, aberta, resolvida] of p.pendencias ?? []) {
       pendencias.push({
-        id: id('p'), loja_id: LOJA_ID, obra_id: obraId, ambiente_id: ambs[iAmb]!.id, visita_id: null, tipo, descricao,
+        id: id('p'), loja_id: LOJA_ID, obra_id: obraId, ambiente_id: ambs[iAmb]!.id, visita_id: null, tipo, descricao, tipo_texto: '', resolucao: '',
         aberta_em: carimbo(d(aberta), '18:30'), resolvida_em: resolvida === null ? null : carimbo(d(resolvida), '11:00'),
       });
     }
@@ -114,7 +114,7 @@ export function gerarExemplo(agora: Date = new Date()): DadosExemplo {
         rotulo: a.nome,
         tom: (seq * 37) % 360,
         foto: {
-          id: fid, loja_id: LOJA_ID, obra_id: obraId, ambiente_id: a.id, legenda: i % 3 === 0 ? 'Vista geral' : '',
+          id: fid, loja_id: LOJA_ID, obra_id: obraId, ambiente_id: a.id, legenda: i % 3 === 0 ? 'Vista geral' : '', pendencia_id: null, etapa_pendencia: null,
           autor_id: 'usuario-demo', autor_nome: 'Equipe de demonstração', tirada_em: carimbo(dia, '09:15'),
           caminho: `lojas/${LOJA_ID}/obras/${obraId}/${fid}.jpg`, caminho_mini: `lojas/${LOJA_ID}/obras/${obraId}/${fid}_mini.jpg`,
           criada_em: carimbo(dia, `1${i % 9}:00`),

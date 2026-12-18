@@ -36,12 +36,20 @@ export interface ProblemaRegistrado {
   tipo: string;
   ambiente_id: Id;
   descricao: string;
+  tipo_texto?: string;
+  /** Id reservado antes de gravar, para ligar as fotos. */
+  id?: Id;
 }
 
 export interface DadosVisitaFeita {
   visitaId: Id;
   problemas: ProblemaRegistrado[];
   proxima: NovaVisita | null;
+}
+
+export interface VinculoPendencia {
+  pendencia_id: Id;
+  etapa: 'abertura' | 'resolucao';
 }
 
 export interface FotoParaEnviar {
@@ -84,11 +92,11 @@ export interface Repositorio {
   excluirVisita(id: Id): Promise<void>;
   registrarVisitaFeita(d: DadosVisitaFeita): Promise<void>;
   novaPendencia(obraId: Id, p: ProblemaRegistrado): Promise<void>;
-  resolverPendencia(id: Id): Promise<void>;
+  resolverPendencia(id: Id, resolucao?: string): Promise<void>;
   reabrirPendencia(id: Id): Promise<void>;
 
   // Fotos
-  adicionarFotos(obraId: Id, ambienteId: Id, legenda: string, arquivos: FotoParaEnviar[]): Promise<void>;
+  adicionarFotos(obraId: Id, ambienteId: Id, legenda: string, arquivos: FotoParaEnviar[], vinculo?: VinculoPendencia): Promise<void>;
   alterarFoto(f: Pick<Foto, 'id' | 'ambiente_id' | 'legenda'>): Promise<void>;
   excluirFoto(id: Id): Promise<void>;
   urlDaFoto(f: Foto, miniatura: boolean): Promise<string | null>;

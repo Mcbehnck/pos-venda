@@ -10,6 +10,7 @@ import { Campo, CampoBotao } from '../../interface/Campo';
 import { Escolha } from '../../interface/Escolha';
 import { Icone } from '../../interface/Icone';
 import { useSalvar } from '../salvar';
+import { SeletorFotos } from './SeletorFotos';
 import css from './paineis.module.css';
 
 /** Nova pendência: a categoria segue o momento (depois da entrega técnica, assistência). */
@@ -23,16 +24,29 @@ export default function NovaPendencia({ obraId, onFechar }: { obraId: Id; onFech
   const [ambiente, setAmbiente] = useState<Id | null>(ambientes.length === 1 ? ambientes[0]!.id : null);
   const [tipo, setTipo] = useState<string | null>(null);
   const [descricao, setDescricao] = useState('');
+  const [tipoTexto, setTipoTexto] = useState('');
+  const [arquivos, setArquivos] = useState<File[]>([]);
   const [aberto, setAberto] = useState<'ambiente' | 'tipo' | null>(null);
-  const [erros, setErros] = useState<{ ambiente?: string; tipo?: string }>({});
+  const [erros, setErros] = useState<{ ambiente?: string; tipo?: string; tipoTexto?: string }>({});
   const cat = tipo ? categoria({ tipo, aberta_em: new Date().toISOString() }, entregaEm) : null;
+  const ehOutro = !!tipo && tipo.endsWith('.outro');
   const nomeTipo = tipos.find((t) => t.codigo === tipo);
 
   async function confirmar() {
-    const e = { ambiente: ambiente ? undefined : 'Escolha o ambiente.', tipo: tipo ? undefined : 'Escolha o tipo.' };
+    const e = {
+      ambiente: ambiente ? undefined : 'Escolha o ambiente.',
+      tipo: tipo ? undefined : 'Escolha o tipo.',
+      tipoTexto: ehOutro && !tipoTexto.trim() ? 'Digite o tipo da pendência.' : undefined,
+    };
     setErros(e);
-    if (e.ambiente || e.tipo) return;
-    const ok = await salvar(() => repo.novaPendencia(obraId, { tipo: tipo!, ambiente_id: ambiente!, descricao: descricao.trim() }));
+    if (e.ambiente || e.tipo || e.tipoTexto) return;
+    const id = crypto.randomUUID();
+    const ok = await salvar(async () => {
+      await repo.novaPendencia(obraId, { id, tipo: tipo!, ambiente_id: ambiente!, descricao: descricao.trim(), tipo_texto: ehOutro ? tipoTexto.trim() : '' });
+      if (arquivos.length) {
+        await repo.adicionarFotos(obraId, ambiente!, '', arquivos.map((a) => ({ arquivo: a, nome: a.name })), { pendencia_id: id, etapa: 'abertura' });
+      }
+    });
     if (ok) {
       avisar('Pendência registrada.');
       onFechar();
@@ -62,7 +76,9 @@ export default function NovaPendencia({ obraId, onFechar }: { obraId: Id; onFech
             Categoria: <strong>{NOME_CATEGORIA[cat]}</strong>
           </p>
         )}
+        {ehOutro && <Campo rotulo="Qual é o tipo?" valor={tipoTexto} onMudar={setTipoTexto} erro={erros.tipoTexto} />}
         <Campo rotulo="Descrição (opcional)" multilinha valor={descricao} onMudar={setDescricao} />
+        <SeletorFotos rotulo="Fotos (opcional)" onMudar={setArquivos} />
         {erro && (
           <p role="alert" className={css.erroGeral}>
             <Icone nome="alerta" tamanho={18} /> {erro}
