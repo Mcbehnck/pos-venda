@@ -20,41 +20,42 @@ function ItemMenu({ para, icone, nome, contagem }: { para: string; icone: NomeIc
 
 /**
  * Ajustes. Celular: cada parte é uma página, aberta pela lista de Ajustes.
- * Computador: menu fixo à esquerda (como a lista de Obras) e a parte escolhida ocupando o resto da tela.
+ * Computador: navegação agrupada no topo e conteúdo abaixo, com toda a largura disponível.
  */
 export default function AjustesMoldura() {
   const computador = useComputador();
   const contagens = useContagensGerais();
   const sair = useSair();
-  if (!computador) return <Outlet />;
+  if (!computador) return <div className={css.escopo}><Outlet /></div>;
   return (
-    <div className={css.dividido} data-altura-janela>
+    <div className={[css.escopo, css.dividido].join(' ')}>
       <nav className={css.menu} aria-label="Ajustes">
-        <p className={css.menuTitulo} aria-hidden="true">
-          Ajustes
-        </p>
+        <div className={css.menuCabecalho}>
+          <p className={css.menuTitulo} aria-hidden="true">Ajustes</p>
+          <button type="button" className={[css.itemMenu, css.sairMenu].join(' ')} onClick={() => void sair()}>
+            <Icone nome="sair" /><span>Sair</span>
+          </button>
+        </div>
+        <div className={css.menuGrupos}>
         {repo.modo === 'demonstracao' && (
-          <>
+          <div>
             <p className={css.menuGrupo}>Geral</p>
             <ul>
               <ItemMenu para="/ajustes" icone="ajustes" nome="Dados de demonstração" />
             </ul>
-          </>
+          </div>
         )}
-        <p className={css.menuGrupo}>Cadastros</p>
+        <div><p className={css.menuGrupo}>Cadastros</p>
         <ul>
           <ItemMenu para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
           <ItemMenu para="/ajustes/montadores" icone="montador" nome="Montadores" contagem={contagens?.montadores} />
-        </ul>
-        <p className={css.menuGrupo}>Você</p>
+        </ul></div>
+        <div><p className={css.menuGrupo}>Você</p>
         <ul>
           <ItemMenu para="/ajustes/conta" icone="cadeado" nome="Conta" />
           <ItemMenu para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
-        </ul>
-        <button type="button" className={[css.itemMenu, css.sairMenu].join(' ')} onClick={() => void sair()}>
-          <Icone nome="sair" />
-          <span className={css.itemMenuNome}>Sair</span>
-        </button>
+        </ul></div>
+        </div>
       </nav>
       <div className={css.painelAjustes}>
         <Outlet />

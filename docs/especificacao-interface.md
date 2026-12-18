@@ -106,7 +106,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 ### Ajustes, Cadastros, Conta, Painel do administrador
 
 - Tema do sistema, claro e escuro. Controles no cabeçalho do computador e no topo de Ajustes no celular.
-- Ajustes organiza cadastros, conta, informações do aplicativo e saída. Preserve as listas no computador e as páginas individuais no celular. Restaurar e apagar dados de exemplo são ações exclusivas da demonstração.
+- Ajustes organiza cadastros, conta, informações do aplicativo e saída. No computador, a navegação agrupada fica no topo, com a opção ativa sublinhada e conteúdo abaixo usando a largura disponível. No celular, preserve as páginas individuais e os grupos separados por superfícies discretas. Restaurar e apagar dados de exemplo são ações exclusivas da demonstração.
 
 - Clientes / Montadores: busca, linha com nome, telefone e "N obras"; formulário em página (celular) ou painel (computador); exclusão segue as regras de exclusão.
 - Conta: nome, 8 cores de avatar (botões de rádio 44 px), e-mail só leitura, "Alterar senha" (senha atual + nova), "Sair".
