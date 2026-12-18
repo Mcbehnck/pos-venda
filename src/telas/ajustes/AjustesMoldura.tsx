@@ -4,6 +4,7 @@ import { useContagensGerais } from '../../dados/consultas/dadosLoja';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { useSair } from './Ajustes';
 import { repo } from '../../app/repositorio';
+import { RodapeAjustes } from './RodapeAjustes';
 import css from './ajustes.module.css';
 
 function ItemMenu({ para, icone, nome, contagem }: { para: string; icone: NomeIcone; nome: string; contagem?: number }) {
@@ -30,12 +31,7 @@ export default function AjustesMoldura() {
   return (
     <div className={[css.escopo, css.dividido].join(' ')}>
       <nav className={css.menu} aria-label="Ajustes">
-        <div className={css.menuCabecalho}>
-          <p className={css.menuTitulo} aria-hidden="true">Ajustes</p>
-          <button type="button" className={[css.itemMenu, css.sairMenu].join(' ')} onClick={() => void sair()}>
-            <Icone nome="sair" /><span>Sair</span>
-          </button>
-        </div>
+        <p className={css.menuTitulo}>Ajustes</p>
         <div className={css.menuGrupos}>
         {repo.modo === 'demonstracao' && (
           <div>
@@ -56,9 +52,13 @@ export default function AjustesMoldura() {
           <ItemMenu para="/ajustes/sobre" icone="marca" nome="Sobre o app" />
         </ul></div>
         </div>
+        <button type="button" className={[css.itemMenu, css.sairMenu].join(' ')} onClick={() => void sair()}>
+          <Icone nome="sair" /><span>Sair</span>
+        </button>
       </nav>
       <div className={css.painelAjustes}>
         <Outlet />
+        <RodapeAjustes />
       </div>
     </div>
   );

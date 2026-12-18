@@ -152,23 +152,28 @@
 }
 .colunas span:last-child { text-align: right; padding-right: var(--esp-2); }
 
-/* Navegação no topo; a página rola como um documento único. */
+/* Computador: menu lateral à esquerda e conteúdo à direita. */
 @media (min-width: 900px) {
   .dividido {
-    padding-top: var(--esp-5);
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--esp-4);
+    padding: var(--esp-5) 0 0 var(--esp-5);
   }
   .menu {
-    margin: 0 var(--esp-5) var(--esp-5);
-    padding-bottom: var(--esp-4);
-    border-bottom: 1px solid var(--cor-linha);
+    position: sticky;
+    top: var(--esp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-4);
+    padding: var(--esp-4) var(--esp-3);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio-cartao);
+    background: var(--cor-superficie);
   }
-  .menuCabecalho { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--esp-4); }
-  .menuGrupos { display: flex; flex-wrap: wrap; gap: var(--esp-5); }
-  .menuGrupos ul { display: flex; flex-wrap: wrap; gap: var(--esp-1); }
-  .menuTitulo {
-    font: var(--tipo-titulo-1);
-    letter-spacing: -0.025em;
-  }
+  .menuGrupos { display: flex; flex-direction: column; gap: var(--esp-4); }
+  .menuTitulo { padding-inline: var(--esp-3); font: var(--tipo-titulo-3); }
   .menuGrupo {
     margin: 0 var(--esp-3) var(--esp-1);
     color: var(--cor-texto-2);
@@ -182,7 +187,7 @@
     min-height: var(--toque-min);
     padding: var(--esp-2) var(--esp-3);
     border: 0;
-    border-radius: var(--raio-2);
+    border-radius: var(--raio-1);
     background: transparent;
     color: var(--cor-texto);
     font: var(--tipo-apoio);
@@ -191,15 +196,15 @@
   }
   .itemMenu:hover { background: var(--cor-controle); }
   .itemMenu[aria-current='page'] {
-    background: var(--cor-superficie);
-    box-shadow: inset 0 -2px var(--marca-texto);
+    background: color-mix(in srgb, var(--marca-acao) 10%, transparent);
+    box-shadow: inset 3px 0 0 var(--marca-acao);
+    color: var(--marca-texto);
     font-weight: 600;
   }
-  .itemMenu[aria-current='page'] svg { color: var(--marca-acao); }
   .itemMenu svg { flex: none; }
   .itemMenuNome { flex: 1; }
 
-  .sairMenu { width: auto; color: var(--cor-perigo-texto); }
+  .sairMenu { border-top: 1px solid var(--cor-linha); border-radius: 0 0 var(--raio-1) var(--raio-1); color: var(--cor-perigo-texto); }
   .painelAjustes {
     min-width: 0;
     padding-bottom: var(--esp-6);
@@ -240,3 +245,15 @@
 @media (max-width: 387px) {
   .cores { display: grid; grid-template-columns: repeat(4, 44px); }
 }
+
+.rodape {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--esp-6);
+  padding: var(--esp-4);
+  border-top: 1px solid var(--cor-linha);
+  color: var(--cor-texto-2);
+  font: var(--tipo-detalhe);
+  text-align: center;
+}
+.rodapeLoja { color: var(--cor-texto); font: var(--tipo-corpo-forte); }
