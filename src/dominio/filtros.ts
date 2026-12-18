@@ -8,7 +8,6 @@ export interface ResumoObra {
   id: Id;
   cliente: string;
   clienteTelefone: string;
-  clienteCpf: string;
   rua: string;
   numero: string;
   bairro: string;

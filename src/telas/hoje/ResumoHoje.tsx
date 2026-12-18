@@ -4,6 +4,8 @@ import { dataDoCarimbo, formatarDataRelativa } from '../../dominio/datas';
 import { NOME_STATUS, ORDEM_STATUS } from '../../dominio/status';
 import { ResumoStatus } from '../../interface/ResumoStatus';
 import { Icone } from '../../interface/Icone';
+import { Miniatura } from '../../interface/Miniatura';
+import { iniciais } from '../../dominio/texto';
 import { Secao } from '../Pagina';
 import css from './hoje.module.css';
 
@@ -24,6 +26,21 @@ function Item({ obra, nome, texto, quando }: { obra: string; nome?: string; text
   );
 }
 
+function ObraSemAgenda({ dados, id, nome, status }: { dados: DadosLoja; id: string; nome: string; status: string }) {
+  const obra = dados.obra.get(id);
+  const foto = obra?.capa_foto_id ? dados.fotos.find((f) => f.id === obra.capa_foto_id) : undefined;
+  return (
+    <li>
+      <Link className={css.itemResumo} to={`/obras/${id}`}>
+        <span className={css.capaResumo}>
+          {foto ? <Miniatura foto={foto} alt="" /> : <span className={css.iniciaisResumo}>{iniciais(nome)}</span>}
+        </span>
+        <span className={css.textosResumo}><strong>{nome}</strong><span>{status}</span></span>
+      </Link>
+    </li>
+  );
+}
+
 export function Acompanhamento({ dados }: { dados: DadosLoja }) {
   const semAgenda = dados.resumos.filter((o) => o.status !== 'concluida' && !o.proxima)
     .sort((a, b) => a.criada_em.localeCompare(b.criada_em));
@@ -31,7 +48,7 @@ export function Acompanhamento({ dados }: { dados: DadosLoja }) {
     <Secao titulo="Obras sem agendamento" id="sem-agenda" contagem={semAgenda.length}>
       {semAgenda.length ? (
         <ul className={css.resumoLista}>
-          {semAgenda.map((o) => <Item key={o.id} obra={o.id} nome={o.cliente} texto={NOME_STATUS[o.status]} />)}
+          {semAgenda.map((o) => <ObraSemAgenda key={o.id} dados={dados} id={o.id} nome={o.cliente} status={NOME_STATUS[o.status]} />)}
         </ul>
       ) : <div className={css.vazio}><Icone nome="marca" tamanho={24} /><strong>Nada a agendar</strong></div>}
     </Secao>

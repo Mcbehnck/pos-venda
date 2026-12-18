@@ -38,7 +38,7 @@ export default function Conta() {
   }
 
   return (
-    <Pagina titulo="Conta" voltar={computador ? undefined : '/ajustes'} largura={computador ? 'ampla' : 'normal'}>
+    <Pagina semBusca titulo="Conta" voltar={computador ? undefined : '/ajustes'} largura={computador ? 'ampla' : 'normal'}>
       <div className={css.duasColunas}>
         <div>
           <Secao titulo="Perfil">

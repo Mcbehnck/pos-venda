@@ -5,11 +5,11 @@ import { useSessao } from '../../app/sessao';
 import { useAvisos } from '../../app/avisos';
 import { useComputador } from '../../app/tela';
 import { useContagensGerais } from '../../dados/consultas/dadosLoja';
-import { SeletorTema } from '../../interface/SeletorTema';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { Botao } from '../../interface/Botao';
 import { Confirmacao } from '../../interface/Confirmacao';
 import { Pagina, Secao } from '../Pagina';
+import { RodapeAjustes } from './RodapeAjustes';
 import css from './ajustes.module.css';
 
 function Item({ para, icone, nome, contagem }: { para: string; icone: NomeIcone; nome: string; contagem?: number }) {
@@ -70,19 +70,13 @@ export default function Ajustes() {
   if (computador && !demo) return <Navigate to="/ajustes/clientes" replace />;
 
   return (
-    <Pagina titulo={computador ? 'Dados de demonstração' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
+    <Pagina semBusca titulo={computador ? 'Demonstração' : 'Ajustes'} largura={computador ? 'ampla' : 'normal'}>
       {computador ? (
         <div className={css.duasColunas}>
           <div>{dados}</div>
         </div>
       ) : (
         <>
-          <div className={css.temaCelular}>
-            <span className={css.temaRotulo} aria-hidden="true">
-              Tema
-            </span>
-            <SeletorTema />
-          </div>
           <Secao titulo="Cadastros">
             <ul className={css.lista}>
               <Item para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
@@ -102,6 +96,7 @@ export default function Ajustes() {
             </ul>
           </Secao>
           {dados}
+          <RodapeAjustes />
         </>
       )}
       {confirmar === 'restaurar' && (

@@ -74,7 +74,6 @@ export function montarDados(
       id: o.id,
       cliente: c?.nome ?? '',
       clienteTelefone: c?.telefone ?? '',
-      clienteCpf: c?.cpf ?? '',
       rua: o.rua,
       numero: o.numero,
       bairro: o.bairro,

@@ -21,23 +21,25 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  border: 1px solid transparent;
+  border: 1px solid var(--cor-linha);
   border-radius: var(--raio-2);
-  background: var(--cor-controle);
+  background: var(--cor-superficie);
   font: var(--tipo-corpo);
   font-variant-numeric: tabular-nums;
 }
 .hora:hover:not([aria-disabled], [aria-pressed='true']) {
-  background: var(--cor-controle-hover);
+  background: var(--cor-controle);
+  border-color: var(--cor-borda-campo);
 }
 .hora[aria-pressed='true'] {
   background: var(--marca-acao);
   border-color: var(--marca-acao);
   color: var(--marca-acao-texto);
-  font-weight: 700;
+  font-weight: 600;
 }
 .hora[aria-disabled] {
-  background: transparent;
+  background: var(--cor-superficie-2);
+  border-style: dashed;
   color: var(--cor-texto-2);
   cursor: not-allowed;
 }

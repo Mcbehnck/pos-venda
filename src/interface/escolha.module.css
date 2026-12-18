@@ -24,6 +24,8 @@
 .opcao[aria-pressed='true'] {
   font-weight: 600;
   color: var(--marca-texto);
+  background: color-mix(in srgb, var(--marca-acao) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--marca-acao);
 }
 .textos {
   flex: 1;

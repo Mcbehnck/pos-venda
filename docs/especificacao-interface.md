@@ -4,10 +4,9 @@
 
 Consulte [Moldura.tsx](../src/telas/Moldura.tsx), [tela.ts](../src/app/tela.ts) e o [design system](design-system.md).
 
-- Celular até 899 px. Barra inferior com Hoje, Obras, Fotos, Agenda e Ajustes. A câmera central abre o envio na obra atual ou a escolha de obra. Preserve áreas seguras e espaço abaixo do conteúdo.
-- Computador a partir de 900 px. Cabeçalho horizontal com navegação, alternância de rótulos, busca, Nova obra, tema e conta. Fotos fica fora do menu principal do computador.
+- Celular até 899 px. Cabeçalho com logo, título da tela e botão de tema. Barra inferior só com ícones (Hoje, Obras, Fotos, Agenda, Ajustes); Fotos é circular e elevada e abre o envio na obra atual ou a escolha de obra. Preserve áreas seguras.
+- Computador a partir de 900 px. Cabeçalho único: logo, abas (Hoje, Obras, Fotos, Agenda, Ajustes), botão de tema e avatar com nome e loja. A busca global fica em Ctrl K; a barra de ações de cada página tem pesquisa local, Filtrar e Adicionar (só ícone, com aria-label e dica).
 - A partir de 1440 px, Obras pode mostrar a lista e a obra lado a lado.
-
 ### Tema
 
 `<html data-tema="claro|escuro">` aplicado por script no `<head>` antes do primeiro desenho; "Sistema" segue `prefers-color-scheme` e muda ao vivo.
@@ -18,7 +17,7 @@ Use textos curtos em português brasileiro, dirigidos à equipe da loja. Mantenh
 
 ### Entrar, Nova senha, Seu nome
 
-- Coluna única, máx. 400 px, centralizada no computador. Marca do produto (56 px) + "Topus" + título.
+- Coluna única, máx. 400 px, centralizada no computador. Marca do produto (símbolo e logotipo no azul do tema, 56 px) + "Topus" + título.
 - Campos com `<label>` visível, 52 px de altura, `--tipo-corpo`. Senha com botão Mostrar/Ocultar (`aria-pressed`).
 - Erro: caixa `role="alert"` acima do botão Entrar. Botão em "Entrando…" e desativado enquanto espera.
 - Esqueci minha senha: usa o e-mail digitado; sem e-mail, mostra erro no campo "Digite seu e-mail para receber o link.".
@@ -62,9 +61,9 @@ Seções na ordem: Ordenar por (escolha única) · Próxima visita (escolha úni
 ### Obra
 
 - Cabeçalho: selo de status, nome do cliente (`--tipo-titulo-2`), endereço, montadores por ambiente; Ligar, WhatsApp e Mapa (3 colunas no celular, botões à direita no computador). Sem telefone: Ligar e WhatsApp desativados com motivo.
-- Computador: abas e galeria à esquerda (70%), próximo passo, andamento e resumo à direita (30%). No celular, o andamento é recolhível e aparece antes das abas. Editar obra abre Dados.
-- Andamento vertical com seis marcadores arredondados. Verde para etapas realizadas, vermelho para atrasadas e cor da loja para a atual. Mostrar nome completo e data quando disponível. Selecionar uma etapa permite agendar, alterar ou consultar as visitas realizadas.
-- Próximo passo: cartão com um dos casos (visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}").
+- Computador: informações e contatos no topo, próximo passo em faixa própria abaixo; andamento e resumo à esquerda (cerca de 25%), abas e conteúdo à direita (cerca de 75%). No celular, informações, próxima ação, andamento recolhível e abas aparecem em sequência. Editar obra abre Dados.
+- Andamento vertical com seis marcadores arredondados. Verde para etapas realizadas, vermelho para atrasadas e o azul do Topus para a atual. Mostrar nome completo e data quando disponível. Selecionar uma etapa permite agendar, alterar ou consultar as visitas realizadas.
+- Próximo passo: faixa com descrição, horário e ações lado a lado quando houver largura, empilhados no celular. Casos: visita de hoje ou atrasada: Visita feita / Reagendar; próxima visita: Alterar; pendências abertas: Ver pendências; obra concluída: só texto; nenhum: "Agendar {tipo sugerido}".
 - Abas sublinhadas com contagens de fotos, visitas, pendências abertas e ambientes. Fotos abre por padrão, seguida de Visitas, Pendências, Ambientes e Dados.
 - Fotos agrupadas por ambiente, com filtros e download ZIP. No celular, a câmera da barra inferior abre o envio diretamente. No computador, preserve o envio por arraste. A galeria vazia reúne instrução e botão de envio em uma área.
 
@@ -105,8 +104,8 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 ### Ajustes, Cadastros, Conta, Painel do administrador
 
-- Tema do sistema, claro e escuro. Controles no cabeçalho do computador e no topo de Ajustes no celular.
-- Ajustes organiza cadastros, conta, informações do aplicativo e saída. Preserve as listas no computador e as páginas individuais no celular. Restaurar e apagar dados de exemplo são ações exclusivas da demonstração.
+- Tema do sistema, claro e escuro: botão no cabeçalho; no celular não há seletor em Ajustes.
+- Computador: menu lateral à esquerda (Demonstração, Clientes, Montadores, Conta, Sobre o app, Sair no fim) e conteúdo à direita. Celular: página de Ajustes com grupos e páginas individuais. Rodapé com empresa, versão e "Topus 2026 · Todos os direitos reservados". Restaurar e apagar dados de exemplo são exclusivas da demonstração.
 
 - Clientes / Montadores: busca, linha com nome, telefone e "N obras"; formulário em página (celular) ou painel (computador); exclusão segue as regras de exclusão.
 - Conta: nome, 8 cores de avatar (botões de rádio 44 px), e-mail só leitura, "Alterar senha" (senha atual + nova), "Sair".
@@ -116,7 +115,7 @@ Celular: página com campo no topo e resultados enquanto digita. Computador: jan
 
 | Componente | Estado | Comportamento |
 | --- | --- | --- |
-| Botão principal | normal / pressionado / foco / desativado / salvando | `--marca-acao`; pressionado escurece 8% de luminosidade; foco anel `--cor-foco` 2 px com folga 2 px; desativado 40% opacidade + motivo; salvando: texto "Salvando…" e indicador, mantém a largura |
+| Botão principal | normal / pressionado / foco / desativado / salvando | `--marca-acao` (azul único); pressionado escurece 8% de luminosidade; foco anel `--cor-foco` 2 px com folga 2 px; desativado 55% opacidade + motivo; salvando: texto "Salvando…" e indicador, mantém a largura |
 | Campo | livre / foco / erro | Use `--cor-borda-campo`, foco visível e mensagem ligada por `aria-describedby`. |
 | Janela de escolha | aberta / com busca / vazia | celular: folha de baixo, tela cheia, título + fechar; computador: janela 480 px; opção vazia opcional no topo ("Nenhum") |
 | Calendário | dia / semana | semana começa no domingo; "Hoje" e "Limpar data" no rodapé |
@@ -157,13 +156,13 @@ Com `prefers-reduced-motion: reduce`: só opacidade, sem deslocamento nem escala
 - Botões de ícone com `aria-label` ("Buscar obra", "WhatsApp do cliente", "Visita feita", "Baixar fotos deste ambiente em .zip").
 - Avisos em `aria-live`; barra de conexão em `role="status"`; resultados de busca anunciam a quantidade.
 - Régua: `<ol>` com o estado de cada etapa em texto.
-- Contraste conferido com cores de loja claras, escuras e saturadas (regra em `docs/design-system.md`).
+- Contraste AA conferido nos dois temas com o azul único (valores em `docs/design-system.md`). Não há cor por loja.
 - Tudo por teclado, inclusive reordenar ambientes (Subir/Descer) e o visualizador (setas, +/−, Esc).
 
 ## 7. Revisão de mudanças visuais
 
 Use dados de demonstração em 360, 390, 768, 1280 e 1920 px, nos dois temas. Verifique também 900 e 1440 px se alterar a navegação ou o painel de Obras. Compare antes e depois com as mesmas condições.
 
-- Teste cores de loja claras, escuras e saturadas, nomes longos, listas vazias, erros e fila offline. Confira alvos de 44 px, teclado, foco, leitura por tecnologia assistiva e movimento reduzido.
+- Teste nomes longos, listas vazias, erros e fila offline. Confira alvos de 44 px, teclado, foco, leitura por tecnologia assistiva e movimento reduzido.
 - Confira WCAG 2.1 AA com revisão manual e automação disponível. No build de demonstração, meça o JavaScript inicial (até 200 KB gzip) e o Lighthouse móvel (mínimo de 90 em Desempenho, Acessibilidade e Boas práticas).
 - Registre escopo, resultados e lacunas no PR. Diferencie testes automáticos, inspeção visual e medições.

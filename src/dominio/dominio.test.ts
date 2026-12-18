@@ -10,7 +10,6 @@ import { HORARIOS, horariosOcupados, horariosPorPeriodo, ocupacao, posicaoNaFaix
 import { adicionarAmbiente, moverAmbiente, removerAmbiente, renomearAmbiente, validarAmbientes, type AmbienteEditavel } from './ambientes';
 import { confirmacaoExcluirMontador, confirmacaoExcluirObra, podeExcluirCliente } from './exclusao';
 import { aplicarFiltros, contarOpcoes, FILTROS_PADRAO, type ResumoObra } from './filtros';
-import { contraste, coresDaLoja } from './contraste';
 
 const HOJE = '2026-12-15';
 let n = 0;
@@ -236,7 +235,7 @@ describe('exclusão', () => {
 
 describe('filtros de obras', () => {
   const r = (p: Partial<ResumoObra>): ResumoObra => ({
-    id: `r${++n}`, cliente: 'X', clienteTelefone: '', clienteCpf: '', rua: '', numero: '', bairro: '', cidade: 'Santa Maria',
+    id: `r${++n}`, cliente: 'X', clienteTelefone: '', rua: '', numero: '', bairro: '', cidade: 'Santa Maria',
     status: 'liberada', proxima: null, montadores: [], ambientes: [], criada_em: '2026-12-01T00:00:00Z', data_montagem: null, ...p,
   });
   const obras = [
@@ -265,23 +264,5 @@ describe('filtros de obras', () => {
     expect(c.montadores.get('sem')).toBeUndefined();
     expect(c.montadores.get('m1')).toBe(1);
     expect(c.cidades.get('Santa Maria')).toBe(2);
-  });
-});
-
-describe('cor da loja (contraste AA)', () => {
-  const casos = ['#F2C200', '#1B2A4A', '#E6007E', '#8BC34A', '#FF6A00', '#FFFFFF', '#000000', '#00FF00'];
-  for (const cor of casos) {
-    it(`${cor} passa AA nos dois temas`, () => {
-      for (const tema of ['claro', 'escuro'] as const) {
-        const c = coresDaLoja(cor, tema);
-        expect(contraste(c.acao, c.acaoTexto)).toBeGreaterThanOrEqual(4.5);
-        expect(contraste(c.texto, tema === 'claro' ? '#FFFFFF' : '#1B1E21')).toBeGreaterThanOrEqual(4.5);
-      }
-      expect(contraste(coresDaLoja(cor, 'escuro').acao, '#1B1E21')).toBeGreaterThanOrEqual(3);
-    });
-  }
-  it('mantém a cor quando já passa', () => {
-    expect(coresDaLoja('#F2C200', 'claro')).toEqual({ acao: '#F2C200', acaoTexto: '#16191C', texto: '#907307' });
-    expect(coresDaLoja('#1B2A4A', 'claro').acao).toBe('#1B2A4A');
   });
 });

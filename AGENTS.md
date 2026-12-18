@@ -6,7 +6,7 @@ O dono alterna entre Claude e Codex. Antes de trabalhar, leia integralmente [CLA
 
 - Faça apenas as mudanças solicitadas. A fase visual prioriza consistência, legibilidade, hierarquia e usabilidade. Preserve funções, fluxos, entidades, campos, integrações e dependências. Registre sugestões separadamente.
 - Confira a disponibilidade das skills listadas em CLAUDE.md a cada rodada. Se faltarem, aplique os critérios manualmente e informe as limitações.
-- Consulte `src/estilos/tokens.css`, `base.css`, componentes de `src/interface/`, telas e configurações antes de editar. Preserve os temas, a identidade de cada loja, o contraste automático, as cores semânticas e os nomes acessíveis.
+- Consulte `src/estilos/tokens.css`, `base.css`, componentes de `src/interface/`, telas e configurações antes de editar. Preserve os temas claro e escuro, o azul único de destaque (`--azul-topus`; não há cor por loja), as cores fixas dos sete status, o contraste AA e os nomes acessíveis.
 - Respeite as fronteiras de `src/app/`, `src/dominio/` e `src/dados/`. Preserve React, TypeScript estrito, Supabase com RLS, Dexie, sincronização, fotos, service worker e Cloudflare.
 
 ## Entrega

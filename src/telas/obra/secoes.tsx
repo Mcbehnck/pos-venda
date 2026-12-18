@@ -379,7 +379,7 @@ export function SecaoDados({ obraId }: { obraId: Id }) {
         <div className={css.clienteResumo}>
           <p className={css.itemSobre}>Cliente</p>
           <p className={css.itemTitulo}>{cliente.nome}</p>
-          <p className={css.itemDetalhe}>{[cliente.telefone, cliente.cpf && `CPF ${cliente.cpf}`, cliente.email].filter(Boolean).join(' · ')}</p>
+          <p className={css.itemDetalhe}>{cliente.telefone || 'Sem telefone'}</p>
         </div>
       )}
       <h3 className={css.subtitulo}>Endereço da obra</h3>

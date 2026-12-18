@@ -11,7 +11,9 @@ html {
 }
 body {
   margin: 0;
+  font-family: var(--fonte);
   font: var(--tipo-corpo);
+  font-variant-numeric: tabular-nums;
   color: var(--cor-texto);
   background: var(--cor-fundo);
   -webkit-font-smoothing: antialiased;
@@ -25,6 +27,7 @@ ul, ol {
   list-style: none;
 }
 button, input, textarea {
+  font-family: var(--fonte);
   font: inherit;
   color: inherit;
 }

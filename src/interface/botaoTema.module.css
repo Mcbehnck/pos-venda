@@ -1,0 +1,16 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  color: var(--cor-texto-2);
+  transition: background var(--mov-rapido), color var(--mov-rapido);
+}
+.botao:hover {
+  background: var(--cor-controle);
+  color: var(--cor-texto);
+}

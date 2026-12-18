@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { BotaoIcone } from '../interface/Botao';
+import { Icone } from '../interface/Icone';
 import { BarraConexao } from '../interface/BarraConexao';
 import { useAcoes } from './acoes';
 import css from './pagina.module.css';
@@ -10,11 +11,15 @@ let primeiraTela = true;
 interface Props {
   titulo: string;
   selo?: ReactNode;
-  /** título visível só no computador; no celular o topo mostra outro conteúdo (ex.: logo) */
-  topoCelular?: ReactNode;
   abertura?: { data: string; saudacao: string };
   voltar?: string | (() => void);
   acoes?: ReactNode;
+  /** barra de ações: [Filtrar] só ícone, só onde precisa */
+  /** pesquisa da própria página (filtra a lista); sem isso, abre a busca global */
+  buscaLocal?: { valor: string; onMudar: (v: string) => void; placeholder: string; rotulo: string };
+  filtrar?: { rotulo: string; onClick: () => void; ativo?: boolean };
+  /** barra de ações: [Adicionar] só ícone; `para` navega, `onClick` abre painel */
+  adicionar?: { rotulo: string; para?: string; onClick?: () => void };
   children: ReactNode;
   /** ampla: como larga no celular; no computador ocupa toda a largura, com margens. */
   largura?: 'normal' | 'larga' | 'ampla' | 'total' | 'coluna';
@@ -22,7 +27,7 @@ interface Props {
 }
 
 /** Página dentro da moldura: topo com título e Buscar (celular), título grande (computador). Foco no título ao trocar de tela. */
-export function Pagina({ titulo, selo, topoCelular, abertura, voltar, acoes, children, largura = 'normal', semBusca }: Props) {
+export function Pagina({ titulo, selo, abertura, voltar, acoes, buscaLocal, filtrar, adicionar, children, largura = 'normal', semBusca }: Props) {
   const navigate = useNavigate();
   const { abrirBusca } = useAcoes();
   const h1 = useRef<HTMLHeadingElement>(null);
@@ -36,23 +41,55 @@ export function Pagina({ titulo, selo, topoCelular, abertura, voltar, acoes, chi
   }, [titulo]);
   const aoVoltar = typeof voltar === 'string' ? () => navigate(voltar) : voltar;
 
+  const temBarra = !semBusca || !!buscaLocal || !!filtrar || !!adicionar;
+
   return (
     <div className={css.pagina} data-largura={largura}>
-      <header className={css.topo} data-abertura={abertura ? true : undefined}>
+      <header className={css.topo} data-abertura={abertura ? true : undefined} data-titulo={abertura || aoVoltar || selo ? 'visivel' : undefined}>
         {aoVoltar && <BotaoIcone icone="voltar" rotulo="Voltar" onClick={aoVoltar} className={css.voltar} />}
         <div className={css.titulos} data-selo={selo ? true : undefined}>
-          {topoCelular && <div className={css.topoCelular}>{topoCelular}</div>}
-          {abertura && <p className={css.data}>{abertura.data}</p>}
-          <h1 ref={h1} tabIndex={-1} className={[css.titulo, topoCelular ? css.tituloSoComputador : ''].join(' ')}>
+          <h1 ref={h1} tabIndex={-1} className={css.titulo}>
             {abertura?.saudacao ?? titulo}
           </h1>
+          {abertura && <p className={css.data}>{abertura.data}</p>}
           {selo}
         </div>
-        <div className={css.acoes}>
-          {acoes}
-          {!semBusca && <BotaoIcone icone="buscar" rotulo="Buscar obra" onClick={abrirBusca} className={css.buscar} />}
-        </div>
+        {!temBarra && acoes && <div className={css.acoes}>{acoes}</div>}
       </header>
+      {temBarra && (
+        <div className={css.barra}>
+          {buscaLocal && (
+            <label className={css.busca} data-campo>
+              <Icone nome="buscar" tamanho={20} />
+              <input type="search" value={buscaLocal.valor} onChange={(e) => buscaLocal.onMudar(e.target.value)} placeholder={buscaLocal.placeholder} aria-label={buscaLocal.rotulo} />
+            </label>
+          )}
+          {!semBusca && !buscaLocal && (
+            <button type="button" className={css.busca} onClick={abrirBusca} title="Buscar (Ctrl K)">
+              <Icone nome="buscar" tamanho={20} />
+              <span>Buscar obra, cliente ou montador</span>
+            </button>
+          )}
+          <div className={css.acoes}>
+            {acoes}
+            {filtrar && (
+              <button type="button" className={css.icone} onClick={filtrar.onClick} aria-label={filtrar.rotulo} title={filtrar.rotulo} data-ativo={filtrar.ativo || undefined}>
+                <Icone nome="filtro" tamanho={20} />
+              </button>
+            )}
+            {adicionar &&
+              (adicionar.para ? (
+                <Link to={adicionar.para} className={css.adicionar} aria-label={adicionar.rotulo} title={adicionar.rotulo}>
+                  <Icone nome="mais" tamanho={20} />
+                </Link>
+              ) : (
+                <button type="button" className={css.adicionar} onClick={adicionar.onClick} aria-label={adicionar.rotulo} title={adicionar.rotulo}>
+                  <Icone nome="mais" tamanho={20} />
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
       <div className={css.conexao}>
         <BarraConexao />
       </div>

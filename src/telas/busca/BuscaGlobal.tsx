@@ -9,7 +9,7 @@ import { Campo } from '../../interface/Campo';
 import { SeloStatus } from '../../interface/Status';
 import css from './busca.module.css';
 
-/** Busca global (Ctrl K): cliente, telefone, CPF, endereço, montador, ambiente. */
+/** Busca global (Ctrl K): cliente, telefone, endereço, montador, ambiente. */
 export default function BuscaGlobal({ onFechar }: { onFechar: () => void }) {
   const dados = useDadosLoja();
   const navigate = useNavigate();
@@ -28,10 +28,9 @@ export default function BuscaGlobal({ onFechar }: { onFechar: () => void }) {
       let bateu: string | null = null;
       if (combina(termo, [c?.nome, endereco])) bateu = null;
       else if (c && combina(termo, [c.telefone])) bateu = `Telefone: ${c.telefone}`;
-      else if (c && combina(termo, [c.cpf])) bateu = `CPF: ${c.cpf}`;
       else if (montadores.some((m) => combina(termo, [m]))) bateu = `Montador: ${montadores.find((m) => combina(termo, [m]))}`;
       else if (ambs.some((a) => combina(termo, [a.nome]))) bateu = `Ambiente: ${ambs.find((a) => combina(termo, [a.nome]))!.nome}`;
-      else if (!combina(termo, [c?.nome, c?.telefone, c?.cpf, endereco, ...montadores, ...ambs.map((a) => a.nome)])) continue;
+      else if (!combina(termo, [c?.nome, c?.telefone, endereco, ...montadores, ...ambs.map((a) => a.nome)])) continue;
       lista.push({ id: o.id, cliente: c?.nome ?? '', endereco, bateu, status: dados.status.get(o.id) });
     }
     return lista.sort((a, b) => a.cliente.localeCompare(b.cliente, 'pt-BR')).slice(0, 50);
@@ -63,7 +62,7 @@ export default function BuscaGlobal({ onFechar }: { onFechar: () => void }) {
           rotuloOculto
           icone="buscar"
           type="search"
-          placeholder="Cliente, telefone, CPF, endereço, montador ou ambiente"
+          placeholder="Cliente, telefone, endereço, montador ou ambiente"
           valor={termo}
           onMudar={(v) => {
             setTermo(v);

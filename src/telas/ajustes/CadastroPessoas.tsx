@@ -80,12 +80,8 @@ function Formulario({ tipo, pessoa, onFechar }: { tipo: Tipo; pessoa: Pessoa; on
     >
       <div className={css.formulario}>
         <Campo rotulo="Nome" valor={p.nome} onMudar={(v) => (setP({ ...p, nome: v }), setErroNome(null))} erro={erroNome} {...(computador && !existe ? { 'data-foco-inicial': true } : {})} />
-        <div className={cssForm.lado}>
-          <Campo rotulo="CPF" mascara="cpf" valor={p.cpf} onMudar={(v) => setP({ ...p, cpf: v })} />
-          <Campo rotulo="Telefone" mascara="telefone" type="tel" valor={p.telefone} onMudar={(v) => setP({ ...p, telefone: v })} />
-        </div>
-        <Campo rotulo="E-mail" type="email" inputMode="email" valor={p.email} onMudar={(v) => setP({ ...p, email: v })} />
-        <CamposEndereco valor={enderecoDe(p)} onMudar={(e) => setP({ ...p, ...e })} />
+        <Campo rotulo="Telefone" mascara="telefone" type="tel" valor={p.telefone} onMudar={(v) => setP({ ...p, telefone: v })} />
+        {tipo === 'cliente' && <CamposEndereco valor={enderecoDe(p)} onMudar={(e) => setP({ ...p, ...e })} />}
         {erro && (
           <p role="alert" className={cssForm.erroGeral}>
             {erro}
@@ -142,7 +138,7 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
   }, [dados]);
 
   const pessoas: Pessoa[] = dados ? (tipo === 'cliente' ? dados.clientes : dados.montadores) : [];
-  const lista = pessoas.filter((p) => combina(busca, [p.nome, p.telefone, p.cpf, p.email]));
+  const lista = pessoas.filter((p) => combina(busca, [p.nome, p.telefone]));
   const novo = (): Pessoa => ({ id: novoId(), loja_id: loja.id, nome: '', cpf: '', telefone: '', email: '', ...ENDERECO_VAZIO });
   const qtd = (p: Pessoa) => (tipo === 'cliente' ? dados?.obrasDoCliente.get(p.id) ?? 0 : obrasPorMontador.get(p.id) ?? 0);
 
@@ -151,13 +147,9 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       titulo={t.titulo}
       voltar={computador ? undefined : '/ajustes'}
       largura={computador ? 'ampla' : 'normal'}
-      acoes={
-        <Botao variante="principal" compacto icone="mais" onClick={() => setEditando(novo())}>
-          {computador ? t.novo : 'Novo'}
-        </Botao>
-      }
+      buscaLocal={{ valor: busca, onMudar: setBusca, placeholder: 'Nome ou telefone', rotulo: `Buscar ${t.um}` }}
+      adicionar={{ rotulo: t.novo, onClick: () => setEditando(novo()) }}
     >
-      <Campo rotulo={`Buscar ${t.um}`} rotuloOculto icone="buscar" type="search" placeholder="Nome, telefone, CPF ou e-mail" valor={busca} onMudar={setBusca} />
       <p className={css.resultado} aria-live="polite">
         {dados && busca.trim() && `${lista.length} de ${pessoas.length} ${pessoas.length === 1 ? t.um : t.titulo.toLowerCase()}`}
       </p>
@@ -170,7 +162,7 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
       ) : (
         <div className={css.listaPessoas}>
           <div className={css.colunas} aria-hidden="true">
-            <span>Nome</span><span>Telefone</span><span>E-mail</span><span>Obras</span>
+            <span>Nome</span><span>Telefone</span><span>Obras</span>
           </div>
           <ul className={css.lista}>
             {lista.map((p) => (
@@ -179,7 +171,6 @@ export function CadastroPessoas({ tipo }: { tipo: Tipo }) {
                   <span className={css.textos}>
                     <span className={css.nome}>{p.nome}</span>
                     <span className={css.detalhe}>{telefoneCompleto(p.telefone) ? mascararTelefone(p.telefone) : p.telefone || 'Sem telefone'}</span>
-                    <span className={css.emailPessoa}>{p.email || 'Sem e-mail'}</span>
                   </span>
                   <span className={css.contagem}>{qtd(p) === 1 ? '1 obra' : `${qtd(p)} obras`}</span>
                   <Icone nome="avancar" tamanho={20} />

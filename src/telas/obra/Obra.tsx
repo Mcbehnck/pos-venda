@@ -13,7 +13,8 @@ import { useConectado } from '../../app/conexao';
 import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { NomeMontador } from '../../interface/Montador';
-import { SeloStatus } from '../../interface/Status';
+import { IconeStatus } from '../../interface/Status';
+import { NOME_STATUS } from '../../dominio/status';
 import { Regua } from '../../interface/Regua';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina } from '../Pagina';
@@ -61,7 +62,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
 
   if (!dados) {
     return (
-      <Pagina titulo="Obra" voltar="/obras">
+      <Pagina titulo="Obra" voltar="/obras" semBusca>
         <Esqueleto linhas={4} altura={96} />
       </Pagina>
     );
@@ -79,7 +80,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   const semTelefone = 'Cliente sem telefone cadastrado';
   const wa = cliente ? linkWhatsapp(cliente.telefone) : null;
 
-  // um selo por montador, com os ambientes dele ao lado
+  // um nome por montador, com os ambientes dele ao lado
   const porMontador = new Map<string, string[]>();
   for (const a of ambientes) if (a.montador_id) porMontador.set(a.montador_id, [...(porMontador.get(a.montador_id) ?? []), a.nome]);
   const montadoresPorAmbiente =
@@ -87,7 +88,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
       <>
         {[...porMontador].map(([mid, ambs]) => (
           <span key={mid} className={css.montadorObra}>
-            <NomeMontador selo nome={dados.montador.get(mid)?.nome ?? ''} />
+            <NomeMontador nome={dados.montador.get(mid)?.nome ?? ''} />
             <span className={css.montadorAmbientes}>{ambs.join(', ')}</span>
           </span>
         ))}
@@ -168,6 +169,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
     ambientes: ambientes.length,
     dados: null,
   };
+  const identificacaoStatus = <span className={css.status}><IconeStatus status={status} />{NOME_STATUS[status]}</span>;
   const andamento = <Regua atual={proxima?.tipo ?? tipoSugerido(visitas)} situacao={situacao} hoje={hoje} onMarca={aoMarca} />;
   const secoes: Record<Aba, React.ReactNode> = {
     fotos: <SecaoFotos obraId={id} />,
@@ -180,17 +182,18 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   return (
     <Pagina
       titulo={cliente?.nome ?? 'Obra'}
-      selo={computador && <SeloStatus status={status} />}
+      semBusca
+      selo={computador && identificacaoStatus}
       voltar={embutida ? undefined : '/obras'}
       largura={embutida ? 'coluna' : 'larga'}
       acoes={computador
-        ? <Botao compacto icone="editar" onClick={() => irPara('dados')}>Editar obra</Botao>
+        ? <Botao compacto icone="editar" className={css.editar} onClick={() => irPara('dados')}>Editar obra</Botao>
         : <BotaoIcone icone="editar" rotulo="Editar obra" onClick={() => irPara('dados')} />}
     >
       <div className={css.obra}>
         <header className={css.cabecalho}>
           <div className={css.cabecalhoTextos}>
-            {!computador && <SeloStatus status={status} />}
+            {!computador && identificacaoStatus}
             <p className={css.endereco}>{enderecoEmLinha(obra)}</p>
             {montadoresPorAmbiente && <div className={css.montadores}>{montadoresPorAmbiente}</div>}
           </div>
@@ -201,24 +204,24 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
           </div>
         </header>
 
-        <div className={css.ficha}>
-          <aside className={css.lateral} aria-label="Acompanhamento da obra">
-            <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
+        <section className={css.passo} data-alerta={passo.alerta || undefined} aria-labelledby="proximo-passo">
               <div>
                 <h2 id="proximo-passo" className={css.passoTitulo}>
                   {passo.alerta && <Icone nome="alerta" tamanho={18} />} {passo.titulo}
-                  {proxima && (
-                    <time dateTime={`${proxima.data}T${proxima.hora}`} className={css.horario}>
-                      {proxima.data === hoje ? proxima.hora : formatarDataHoraRelativa(proxima.data, proxima.hora, hoje)}
-                    </time>
-                  )}
                 </h2>
                 {passo.texto && <p className={css.passoTexto}>{passo.texto}</p>}
-                {montadorVisita && <div className={css.responsavel}><NomeMontador selo nome={montadorVisita} /></div>}
+                {montadorVisita && <div className={css.responsavel}><NomeMontador nome={montadorVisita} /></div>}
               </div>
+              {proxima && (
+                <time dateTime={`${proxima.data}T${proxima.hora}`} className={css.horario}>
+                  {proxima.data === hoje ? proxima.hora : formatarDataHoraRelativa(proxima.data, proxima.hora, hoje)}
+                </time>
+              )}
               {passo.acoes && <div className={css.passoAcoes}>{passo.acoes}</div>}
-            </section>
+        </section>
 
+        <div className={css.ficha}>
+          <aside className={css.lateral} aria-label="Acompanhamento da obra">
             {computador ? (
               <>
                 <section className={css.regua}>

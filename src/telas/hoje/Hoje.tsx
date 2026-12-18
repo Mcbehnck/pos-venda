@@ -1,9 +1,9 @@
-import { Acompanhamento, Atividade } from './ResumoHoje';
+import { Acompanhamento } from './ResumoHoje';
 import { useComputador } from '../../app/tela';
 import { useSessaoAtiva } from '../../app/sessao';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import type { Foto, Id, Visita } from '../../dominio/tipos';
+import type { Id, Visita } from '../../dominio/tipos';
 import { etapa } from '../../dominio/etapas';
 import { dataDoCarimbo, diferencaDias, formatarData, formatarDataRelativa, deData, nomeDoDia, somarDias } from '../../dominio/datas';
 import { estaAberta, nomeDoTipo } from '../../dominio/pendencias';
@@ -16,17 +16,12 @@ import { repo } from '../../app/repositorio';
 import { mensagemDeErro } from '../../dados/erros';
 import { Botao, BotaoIcone } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
-import { Miniatura } from '../../interface/Miniatura';
 import { NomeMontador } from '../../interface/Montador';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
-import { MarcaProduto } from '../acesso/MarcaProduto';
 import css from './hoje.module.css';
 import VisitaFeita from '../paineis/VisitaFeita';
 import AgendarVisita from '../paineis/AgendarVisita';
-import Visualizador from '../obra/Visualizador';
-
-const LIMITE_FOTOS = 8;
 
 function tempoAberta(dias: number) {
   return dias <= 0 ? 'Aberta hoje' : dias === 1 ? 'Há 1 dia' : `Há ${dias} dias`;
@@ -62,8 +57,6 @@ export default function Hoje() {
   const conectado = useConectado();
   const [feita, setFeita] = useState<Id | null>(null);
   const [reagendar, setReagendar] = useState<Visita | null>(null);
-  const [todasFotos, setTodasFotos] = useState(false);
-  const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
 
   useEffect(() => {
     if (!computador) return;
@@ -75,13 +68,13 @@ export default function Hoje() {
   const nome = usuario.nome?.trim().split(/\s+/)[0];
   const abertura = computador ? {
     data: nomeDoDia(hoje) + ', ' + deData(hoje).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }),
-    saudacao: nome ? saudacao + ', ' + nome : saudacao,
+    saudacao: nome ? saudacao + ', ' + nome + '!' : saudacao,
   } : undefined;
   const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
     return (
-      <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />}>
-        {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
+      <Pagina titulo={titulo} abertura={abertura} adicionar={{ rotulo: 'Nova obra', para: '/obras/nova' }}>
+        {!computador && <div className={css.cabecalho}><p>{dataCompleta}</p></div>}
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -95,11 +88,7 @@ export default function Hoje() {
   const deAmanha = naoFeitas.filter((v) => v.data === amanha);
   const proximas = naoFeitas.filter((v) => v.data > amanha).slice(0, 5);
   const agendaLivre = !deHoje.length && !deAmanha.length && !proximas.length;
-  const fotosNaAgenda = computador && agendaLivre && atrasadas.length === 0;
   const abertas = dados.pendencias.filter(estaAberta).sort((a, b) => a.aberta_em.localeCompare(b.aberta_em));
-  const limite = somarDias(hoje, -6);
-  const fotos7 = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) >= limite);
-  const fotosHoje = dados.fotos.filter((f) => dataDoCarimbo(f.criada_em) === hoje).length;
   const cliente = (obraId: Id) => dados.cliente.get(dados.obra.get(obraId)?.cliente_id ?? '');
 
   async function resolver(id: Id) {
@@ -148,10 +137,6 @@ export default function Hoje() {
       <div className={css.numero}>
         <dt>Pendências abertas <Icone nome="pendencias" tamanho={20} /></dt>
         <dd>{abertas.length}</dd>
-      </div>
-      <div className={css.numero}>
-        <dt>Fotos hoje <Icone nome="camera" tamanho={20} /></dt>
-        <dd>{fotosHoje}</dd>
       </div>
     </dl>
   );
@@ -238,18 +223,6 @@ export default function Hoje() {
           )}
         </Secao>
       )}
-      {(computador || deAmanha.length > 0) && (
-        <Secao titulo="Visitas de amanhã" id="amanha" contagem={deAmanha.length}>
-          {deAmanha.length ? <ul className={css.lista}>{deAmanha.map((v) => linhaVisita(v, false))}</ul> : (
-            <div className={css.vazio}><Icone nome="calendario" tamanho={24} /><strong>Agenda livre amanhã</strong></div>
-          )}
-        </Secao>
-      )}
-      {proximas.length > 0 && (
-        <Secao titulo="Próximas visitas" id="proximas">
-          <ul className={css.lista}>{proximas.map((v) => linhaVisita(v, false))}</ul>
-        </Secao>
-      )}
     </>
   );
 
@@ -281,60 +254,23 @@ export default function Hoje() {
     </>
   );
 
-  const fotosVisiveis = todasFotos ? fotos7 : fotos7.slice(0, LIMITE_FOTOS);
-  const fotos = (
-    <>
-      <Secao
-        titulo="Fotos dos últimos 7 dias"
-        id="fotos"
-        contagem={fotos7.length}
-        acao={fotos7.length > LIMITE_FOTOS && (
-          <button type="button" className={css.alternarFotos} aria-controls="fotos-recentes"
-            aria-expanded={todasFotos} onClick={() => setTodasFotos((valor) => !valor)}>
-            {todasFotos ? 'Ver menos' : 'Ver todas'}
-          </button>
-        )}
-      >
-        {fotos7.length === 0 ? (
-          <div className={css.vazio}><Icone nome="galeria" tamanho={24} /><strong>Sem fotos recentes</strong></div>
-        ) : (
-          <ul className={css.grade} id="fotos-recentes">
-            {fotosVisiveis.map((f, i) => (
-              <li key={f.id}>
-                <button type="button" className={css.foto} onClick={() => setVisor({ fotos: fotos7, indice: i })}>
-                  <Miniatura foto={f} alt={`${cliente(f.obra_id)?.nome ?? ''}, ${dados.ambiente.get(f.ambiente_id)?.nome ?? ''}`} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Secao>
-    </>
-  );
-
   return (
-    <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />} largura="ampla">
-      {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
+    <Pagina titulo={titulo} abertura={abertura} adicionar={{ rotulo: 'Nova obra', para: '/obras/nova' }} largura="ampla">
+      {!computador && <div className={css.cabecalho}><p>{dataCompleta}</p></div>}
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
         <div className={css.areaAgenda}>
           {agenda}
-          {fotosNaAgenda && fotos}
         </div>
         <div className={css.resumos}>
           <div className={css.areaPendencias} data-abertas={abertas.length > 0 || undefined}>
             {lateral}
             <Acompanhamento dados={dados} />
           </div>
-          <div className={css.areaFotos}>
-            {!fotosNaAgenda && fotos}
-            <Atividade dados={dados} hoje={hoje} />
-          </div>
         </div>
       </div>
       {feita && <VisitaFeita visitaId={feita} onFechar={() => setFeita(null)} />}
       {reagendar && <AgendarVisita obraId={reagendar.obra_id} visitaId={reagendar.id} onFechar={() => setReagendar(null)} />}
-      {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
     </Pagina>
   );
 }
