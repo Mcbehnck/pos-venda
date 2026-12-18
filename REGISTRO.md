@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removada a exclamação da saudação da aba Hoje, conforme ajuste solicitado. Testes e typecheck passaram. Push não realizado.
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigida a saudação para usar `!` somente depois do nome, como em “Bom dia, Mateus!”. Validações ainda não executadas. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigida a posição do `!` para aparecer depois do nome na saudação da aba Hoje. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Adicionado `!` ao fim da saudação da aba Hoje. Validações ainda não executadas. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Adicionada opção temporária Comic Sans ao seletor para verificar visualmente se a troca de fonte alcança toda a interface. Testes e typecheck passaram. Push não realizado.
