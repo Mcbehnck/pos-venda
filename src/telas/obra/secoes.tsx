@@ -274,6 +274,8 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
   const avisar = useAvisos();
   const [nova, setNova] = useState(false);
   const [resolvendo, setResolvendo] = useState<Id | null>(null);
+  const [editando, setEditando] = useState<Id | null>(null);
+  const [excluindo, setExcluindo] = useState<Id | null>(null);
   const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
   const fotosDaObra = dados.fotosDaObra.get(obraId) ?? [];
   const visitas = dados.visitasDaObra.get(obraId) ?? [];
@@ -324,6 +326,12 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
                   <Botao variante="secundario" compacto onClick={() => alternar(p.id, aberta)}>
                     {aberta ? 'Resolver' : 'Reabrir'}
                   </Botao>
+                  <Botao variante="secundario" compacto onClick={() => setEditando(p.id)}>
+                    Editar
+                  </Botao>
+                  <Botao variante="secundario" compacto onClick={() => setExcluindo(p.id)}>
+                    Excluir
+                  </Botao>
                 </div>
               </li>
             );
@@ -331,6 +339,22 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
         </ul>
       )}
       {nova && <NovaPendencia obraId={obraId} onFechar={() => setNova(false)} />}
+      {editando && lista.find((p) => p.id === editando) && <NovaPendencia obraId={obraId} pendencia={lista.find((p) => p.id === editando)} onFechar={() => setEditando(null)} />}
+      {excluindo && (
+        <Confirmacao
+          titulo="Excluir esta pendência?"
+          confirmar="Excluir pendência"
+          perigo
+          onFechar={() => setExcluindo(null)}
+          onConfirmar={async () => {
+            for (const f of fotosDaObra.filter((x) => x.pendencia_id === excluindo)) await repo.excluirFoto(f.id);
+            await repo.excluirPendencia(excluindo);
+            avisar('Pendência excluída.');
+          }}
+        >
+          <p>As fotos ligadas a ela também serão excluídas. Não dá para desfazer.</p>
+        </Confirmacao>
+      )}
       {resolvendo && <ResolverPendencia pendenciaId={resolvendo} onFechar={() => setResolvendo(null)} />}
       {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
     </>

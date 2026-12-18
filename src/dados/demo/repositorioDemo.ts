@@ -281,6 +281,14 @@ export function criarRepositorioDemo(): Repositorio {
       await esperar();
       await banco.pendencias.update(id, { resolvida_em: agora(), resolucao });
     },
+    async alterarPendencia(id, c) {
+      await esperar();
+      await banco.pendencias.update(id, c);
+    },
+    async excluirPendencia(id) {
+      await esperar();
+      await banco.pendencias.delete(id);
+    },
     async reabrirPendencia(id) {
       await esperar();
       await banco.pendencias.update(id, { resolvida_em: null });

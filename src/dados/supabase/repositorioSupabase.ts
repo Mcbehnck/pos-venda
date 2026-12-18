@@ -409,6 +409,12 @@ export function criarRepositorioSupabase(): Repositorio {
       const campos = { resolvida_em: agora(), resolucao };
       await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
     },
+    async alterarPendencia(id, campos) {
+      await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
+    },
+    async excluirPendencia(id) {
+      await gravar(['pendencias'], () => banco.pendencias.delete(id), [{ tipo: 'excluir', tabela: 'pendencias', id }]);
+    },
     async reabrirPendencia(id) {
       const campos = { resolvida_em: null };
       await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);

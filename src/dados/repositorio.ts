@@ -94,6 +94,9 @@ export interface Repositorio {
   novaPendencia(obraId: Id, p: ProblemaRegistrado): Promise<void>;
   resolverPendencia(id: Id, resolucao?: string): Promise<void>;
   reabrirPendencia(id: Id): Promise<void>;
+  alterarPendencia(id: Id, c: Pick<Pendencia, 'tipo' | 'tipo_texto' | 'ambiente_id' | 'descricao' | 'resolucao'>): Promise<void>;
+  /** Exclui só a pendência; as fotos ligadas são excluídas por quem chama. */
+  excluirPendencia(id: Id): Promise<void>;
 
   // Fotos
   adicionarFotos(obraId: Id, ambienteId: Id, legenda: string, arquivos: FotoParaEnviar[], vinculo?: VinculoPendencia): Promise<void>;
