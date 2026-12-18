@@ -87,7 +87,7 @@ export default function Agenda() {
           const situacao = estado(v, hoje);
           return (
             <li key={v.id}>
-              <button type="button" className={css.visita} data-estado={situacao} onClick={() => setDetalhe(v.id)}>
+              <button type="button" className={css.visita} data-estado={situacao} data-montador={v.montador_id ? true : undefined} onClick={() => setDetalhe(v.id)}>
                 <strong className={css.hora}>
                   {v.hora}
                   {situacao !== 'Agendada' && <Icone nome={v.feita ? 'feito' : 'alerta'} tamanho={16} />}
@@ -154,7 +154,12 @@ export default function Agenda() {
   );
 
   return (
-    <Pagina titulo="Agenda" largura={computador ? 'ampla' : 'normal'}>
+    <Pagina
+      titulo="Agenda"
+      largura={computador ? 'ampla' : 'normal'}
+      filtrar={{ rotulo: `Filtrar por montador: ${selecionado?.rotulo ?? 'Todos'}`, onClick: () => setFiltrando(true), ativo: !!selecionado }}
+      adicionar={{ rotulo: 'Agendar visita', onClick: () => setPedido({ montadorId: grupos.length === 1 ? grupos[0]!.id : null, data: dataInicial }) }}
+    >
       <div className={css.barra}>
         <div className={css.navegacao}>
           <BotaoIcone icone="voltar" rotulo={semanal ? 'Semana anterior' : 'Dia anterior'} onClick={() => setDia(somarDias(dia, semanal ? -7 : -1))} />
@@ -170,10 +175,6 @@ export default function Agenda() {
             <button type="button" aria-pressed={semanal} onClick={() => setModo('semana')}>Semana</button>
           </div>
         )}
-        <Botao compacto className={css.filtro} onClick={() => setFiltrando(true)} aria-label={`Filtrar por montador, ${selecionado?.rotulo ?? 'Todos'}`}>
-          <span className={css.rotuloFiltro}><Icone nome="montador" tamanho={16} /><span>{selecionado?.rotulo ?? 'Todos'}</span></span>
-        </Botao>
-        <Botao compacto variante="principal" icone="mais" onClick={() => setPedido({ montadorId: grupos.length === 1 ? grupos[0]!.id : null, data: dataInicial })}>Agendar visita</Botao>
       </div>
       <Resumo visitas={visitas} hoje={hoje} />
       {semanal ? (

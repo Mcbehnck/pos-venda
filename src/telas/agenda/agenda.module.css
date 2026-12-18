@@ -18,10 +18,6 @@
 .modo { gap: 0; padding: 2px; background: var(--cor-superficie-2); border-radius: var(--raio-2); }
 .modo button { padding-inline: var(--esp-3); font-weight: 600; }
 .modo button[aria-pressed='true'] { background: var(--cor-superficie); }
-.filtro { max-width: 220px; min-width: 0; }
-.filtro span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.filtro .rotuloFiltro { display: flex; align-items: center; gap: var(--esp-2); }
-.filtro svg { flex: none; }
 .resumo, .rolagem, .grupo, .faixa {
   border: 0;
   background: var(--cor-superficie);
@@ -132,6 +128,7 @@
 .cartoes [data-estado='Realizada'] .hora { color: var(--cor-sucesso); }
 .cartoes [data-estado='Atrasada'] { background: var(--cor-perigo-fundo); }
 .cartoes [data-estado='Atrasada'] .hora { color: var(--cor-perigo-texto); }
+.cartoes .visita[data-montador] { box-shadow: inset 3px 0 0 var(--marca-acao); }
 .cartoes .visita:hover { background: color-mix(in srgb, var(--marca-acao) 12%, var(--cor-superficie-2)); }
 .faixa { display: grid; grid-template-columns: repeat(7, 1fr); padding: var(--esp-1); }
 .faixa button { width: 100%; display: grid; justify-items: center; padding: var(--esp-2) 0; gap: 2px; font: var(--tipo-detalhe); }

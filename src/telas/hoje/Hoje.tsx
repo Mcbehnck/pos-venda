@@ -19,7 +19,6 @@ import { Icone } from '../../interface/Icone';
 import { NomeMontador } from '../../interface/Montador';
 import { Esqueleto } from '../../interface/EstadoLista';
 import { Pagina, Secao } from '../Pagina';
-import { MarcaProduto } from '../acesso/MarcaProduto';
 import css from './hoje.module.css';
 import VisitaFeita from '../paineis/VisitaFeita';
 import AgendarVisita from '../paineis/AgendarVisita';
@@ -74,8 +73,8 @@ export default function Hoje() {
   const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
     return (
-      <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />}>
-        {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
+      <Pagina titulo={titulo} abertura={abertura} adicionar={{ rotulo: 'Nova obra', para: '/obras/nova' }}>
+        {!computador && <div className={css.cabecalho}><p>{dataCompleta}</p></div>}
         <Esqueleto linhas={5} />
       </Pagina>
     );
@@ -256,8 +255,8 @@ export default function Hoje() {
   );
 
   return (
-    <Pagina titulo={titulo} abertura={abertura} topoCelular={<MarcaProduto variante="cabecalho" />} largura="ampla">
-      {!computador && <div className={css.cabecalho}><span className={css.tituloCelular}>Hoje</span><p>{dataCompleta}</p></div>}
+    <Pagina titulo={titulo} abertura={abertura} adicionar={{ rotulo: 'Nova obra', para: '/obras/nova' }} largura="ampla">
+      {!computador && <div className={css.cabecalho}><p>{dataCompleta}</p></div>}
       <div className={css.painel}>
         <div className={css.areaNumeros}>{numeros}</div>
         <div className={css.areaAgenda}>

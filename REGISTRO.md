@@ -2,6 +2,8 @@
 
 ## Estado atual
 
+- **Claude, branch `redesign-visual`, etapa 5 lote 1 (Hoje e Agenda):** `Pagina` ganhou a barra de ações (pesquisa à esquerda; Filtrar e Adicionar só com ícone, com aria-label e tooltip) e o topo sem logo/título duplicado no celular. Hoje: Adicionar = Nova obra. Agenda: Filtrar = montador, Adicionar = Agendar visita; visita de montador com barra azul de 3 px. Funções preservadas. Pendente: lotes 2 e 3 (as demais páginas mostram a barra com pesquisa até serem revisadas).
+
 - **Claude, branch `redesign-visual`, etapa 4:** cabeçalho do computador sem busca e sem + (ficam para a barra de ações da etapa 5; busca segue em Ctrl K), avatar com nome e loja, botão de tema em caixa com borda. Calendário, seletor de horário, opções de montador e botões reestilizados (azul só em seleção e ação). Funcionamento, teclado e componentes já existentes preservados. Typecheck, 73 testes e build ok; conferido em demonstração. Limites: Lighthouse e revisão WCAG completa ficam para a etapa 6.
 
 - 2026-12-18 · Codex · Commit local em `codex/cabecalho-sobrio` — Ajustes reformulado com navegação agrupada no topo do computador, conteúdo em largura total e rolagem única. Cadastros, Conta, Sobre, demonstração e saída preservados. Celular mantém páginas individuais com grupos delimitados. Azul sóbrio, cantos de 8 px, contagens sem caixas e seletores que permitem quebra de linha. Guia de interface atualizado. 73 testes, typecheck e build de demonstração passaram; revisão estática manual sem skills específicas do CLAUDE, capturas novas, Lighthouse ou auditoria WCAG. Conferência visual pendente pelo bloqueio de navegador registrado. Apenas commit local, sem push ou atualização do PR #46. Próximo passo: conferir as seções de Ajustes em ambos os temas e tamanhos.
