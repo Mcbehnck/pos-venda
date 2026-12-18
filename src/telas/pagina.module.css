@@ -173,6 +173,7 @@
     font-size: clamp(32px, 3vw, 42px);
     line-height: 1.15;
     letter-spacing: -0.035em;
+    text-align: center;
     white-space: normal;
     overflow-wrap: anywhere;
   }

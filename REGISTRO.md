@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Saudação da aba Hoje centralizada horizontalmente no cabeçalho do computador. Testes e typecheck passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Os três indicadores restantes da aba Hoje passaram a ficar em caixas separadas, também no computador. Testes e typecheck passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removido o indicador numérico Fotos hoje da aba Hoje. Os demais números foram preservados. Testes e typecheck passaram.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removidos da aba Hoje os blocos Visitas de amanhã e Próximas visitas; atrasadas e visitas de hoje foram preservadas. Testes e typecheck passaram.
