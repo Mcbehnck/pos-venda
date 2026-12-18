@@ -8,6 +8,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* sem faixa de cor atrás do cabeçalho ao puxar a tela */
+  background: var(--cor-superficie);
+  overscroll-behavior-y: none;
 }
 body {
   margin: 0;
@@ -25,6 +28,10 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
 ul, ol {
   padding: 0;
   list-style: none;
+}
+/* 16px evita o zoom automático do iPhone ao focar um campo */
+input, textarea {
+  font-size: 16px !important;
 }
 button, input, textarea {
   font-family: var(--fonte);
