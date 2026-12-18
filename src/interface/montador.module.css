@@ -11,9 +11,9 @@
 /* selo: o montador em destaque (lista de Obras e topo da obra) */
 .selo {
   padding: 1px var(--esp-2) 1px 6px;
-  border: 1px solid transparent;
+  border: 1px solid var(--cor-linha);
   border-radius: var(--raio-pilula);
   color: var(--cor-texto);
   font: var(--tipo-detalhe);
-  background: var(--cor-controle);
+  background: var(--cor-superficie);
 }

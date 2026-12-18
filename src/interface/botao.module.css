@@ -26,7 +26,8 @@
   color: var(--marca-acao-texto);
 }
 .secundario {
-  background: var(--cor-controle);
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda-campo);
   color: var(--cor-texto);
 }
 .fantasma {
@@ -43,7 +44,7 @@
 }
 .fantasma:hover:not([aria-disabled]),
 .secundario:hover:not([aria-disabled]) {
-  background: var(--cor-controle-hover);
+  background: var(--cor-controle);
 }
 .botao[aria-disabled]:not([aria-busy]),
 .icone[aria-disabled] {

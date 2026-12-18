@@ -106,15 +106,13 @@ export function Moldura() {
             </nav>
             <div className={css.topoAcoes}>
               <BarraConexao lateral />
-              <button type="button" className={css.iconeBotao} onClick={() => setBusca(true)} aria-label="Buscar obra, cliente ou montador" title="Buscar (Ctrl K)">
-                <Icone nome="buscar" tamanho={20} />
-              </button>
-              <NavLink to="/obras/nova" className={css.iconeBotao} aria-label="Nova obra" title="Nova obra" data-destaque>
-                <Icone nome="mais" tamanho={20} />
-              </NavLink>
               <BotaoTema />
               <button type="button" className={css.avatar} popoverTarget="perfil" aria-label="Minha conta" title="Minha conta">
                 <Avatar nome={usuario.nome || usuario.email} cor={usuario.cor_avatar} />
+                <span className={css.avatarTexto}>
+                  <strong>{usuario.nome || usuario.email}</strong>
+                  <span>{loja.nome}</span>
+                </span>
               </button>
               <div id="perfil" ref={perfil} popover="auto" className={css.perfil}>
                 <strong>{usuario.nome || usuario.email}</strong>

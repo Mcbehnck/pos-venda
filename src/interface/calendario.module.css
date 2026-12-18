@@ -19,8 +19,8 @@
   border-radius: var(--raio-2);
 }
 .semanaEscolhida {
-  background: var(--cor-superficie-2);
-  box-shadow: inset 0 0 0 2px var(--marca-texto);
+  background: color-mix(in srgb, var(--marca-acao) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--marca-acao) 45%, transparent);
 }
 .cabecalho {
   display: flex;
@@ -28,6 +28,7 @@
   padding: var(--esp-1) 0;
   font: var(--tipo-detalhe);
   color: var(--cor-texto-2);
+  text-transform: uppercase;
 }
 .cabecalho abbr {
   text-decoration: none;
@@ -48,12 +49,14 @@
   color: var(--cor-texto-2);
 }
 .hoje {
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--cor-texto);
+  font-weight: 600;
+  color: var(--marca-texto);
+  box-shadow: inset 0 0 0 1px var(--marca-acao);
 }
 .escolhido,
 .escolhido:hover {
   background: var(--marca-acao);
   color: var(--marca-acao-texto);
-  font-weight: 700;
+  font-weight: 600;
+  box-shadow: none;
 }

@@ -48,7 +48,7 @@
   gap: var(--esp-1);
 }
 /* No celular só o tema fica à direita; busca, nova obra e conta ficam nas páginas */
-.topoAcoes > .iconeBotao, .topoAcoes > .avatar { display: none; }
+.topoAcoes > .avatar { display: none; }
 
 .selo {
   position: absolute;
@@ -186,33 +186,22 @@
   .aba .selo { position: static; box-shadow: none; }
 
   .topoAcoes { flex: none; gap: var(--esp-2); }
-  .topoAcoes > .iconeBotao, .topoAcoes > .avatar { display: inline-flex; }
-  .iconeBotao {
-    display: inline-flex;
+  .topoAcoes > .avatar { display: inline-flex; }
+  .avatar {
     align-items: center;
-    justify-content: center;
-    width: var(--toque-min);
-    height: var(--toque-min);
+    gap: var(--esp-2);
+    min-height: var(--toque-min);
+    padding: 0 var(--esp-2) 0 var(--esp-1);
     border: 0;
     border-radius: var(--raio-2);
     background: transparent;
-    color: var(--cor-texto-2);
-    text-decoration: none;
+    color: var(--cor-texto);
+    text-align: left;
   }
-  .iconeBotao:hover { background: var(--cor-controle); color: var(--cor-texto); }
-  .iconeBotao[data-destaque] { background: var(--marca-acao); color: var(--marca-acao-texto); }
-  .iconeBotao[data-destaque]:hover { background: color-mix(in srgb, var(--marca-acao) 88%, var(--cor-texto)); color: var(--marca-acao-texto); }
-  .avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--toque-min);
-    height: var(--toque-min);
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-  }
+  .avatar:hover { background: var(--cor-controle); }
+  .avatarTexto { display: grid; min-width: 0; max-width: 180px; line-height: 1.25; }
+  .avatarTexto strong { font: var(--tipo-corpo-forte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avatarTexto span { font: var(--tipo-detalhe); color: var(--cor-texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .perfil {
     position: fixed;
     inset: 70px var(--esp-5) auto auto;
