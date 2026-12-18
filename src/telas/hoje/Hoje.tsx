@@ -45,7 +45,7 @@ function detalheVisita(v: Visita, d: DadosLoja) {
 
 function saudacaoAtual() {
   const hora = new Date().getHours();
-  return hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+  return hora < 12 ? 'Bom dia!' : hora < 18 ? 'Boa tarde!' : 'Boa noite!';
 }
 
 export default function Hoje() {

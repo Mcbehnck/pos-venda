@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Adicionado `!` ao fim da saudação da aba Hoje. Validações ainda não executadas. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Adicionada opção temporária Comic Sans ao seletor para verificar visualmente se a troca de fonte alcança toda a interface. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Reforçada a aplicação global da fonte escolhida em body, campos e botões, com prioridade no token `--fonte`. Testes, typecheck e build passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Seletor de fontes passou a aplicar explicitamente a família escolhida por `data-fonte`, garantindo a troca dos tokens tipográficos. Testes, typecheck e build passaram. Push não realizado.
