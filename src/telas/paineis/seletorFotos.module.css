@@ -1,0 +1,38 @@
+.seletor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+.rotulo {
+  font: var(--tipo-corpo-forte);
+}
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-2);
+}
+.botoes button {
+  min-height: 52px;
+}
+.grade {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-2);
+  padding: 0;
+}
+.miniatura {
+  position: relative;
+}
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--raio-1);
+}
+.tirar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--cor-superficie);
+}

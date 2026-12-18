@@ -456,3 +456,25 @@ details.regua summary { padding-block: var(--esp-3); min-height: var(--toque-min
   .fotosTopo > [role="group"] button { padding-inline: var(--esp-1); min-width: var(--toque-min); }
   .fotosTopo { gap: var(--esp-2); }
 }
+
+.fotosPendencia {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+  padding: 0;
+}
+.fotosPendencia li {
+  width: 64px;
+  height: 64px;
+}
+.fotosPendencia button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-1);
+  overflow: hidden;
+  background: var(--cor-superficie-2);
+}

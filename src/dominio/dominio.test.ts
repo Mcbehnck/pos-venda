@@ -19,7 +19,7 @@ const visita = (p: Partial<Visita>): Visita => ({
 });
 const pend = (p: Partial<Pendencia>): Pendencia => ({
   id: `p${++n}`, loja_id: 'l1', obra_id: 'o1', ambiente_id: 'a1', visita_id: null, tipo: 'cliente.piso',
-  descricao: '', aberta_em: '2026-12-10T10:00:00-03:00', resolvida_em: null, ...p,
+  descricao: '', tipo_texto: '', resolucao: '', aberta_em: '2026-12-10T10:00:00-03:00', resolvida_em: null, ...p,
 });
 const amb = (p: Partial<Ambiente>): Ambiente => ({
   id: `a${++n}`, loja_id: 'l1', obra_id: 'o1', nome: 'Cozinha', ordem: 0, montador_id: null, data_implantacao: null, nome_automatico: true, ...p,

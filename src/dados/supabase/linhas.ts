@@ -15,8 +15,8 @@ export const COLUNAS: Record<TabelaLoja | 'lojas' | 'usuarios', string> = {
   obras: `id,loja_id,cliente_id,data_contrato,data_montagem,observacao,criada_em,${ENDERECO},total_fotos,capa_foto_id`,
   ambientes: 'id,loja_id,obra_id,nome,ordem,montador_id,data_implantacao,nome_automatico',
   visitas: 'id,loja_id,obra_id,tipo,data,hora,montador_id,observacao,feita,feita_em',
-  pendencias: 'id,loja_id,obra_id,ambiente_id,visita_id,tipo,descricao,aberta_em,resolvida_em',
-  fotos: 'id,loja_id,obra_id,ambiente_id,legenda,autor_id,autor_nome,tirada_em,caminho,caminho_mini,criada_em',
+  pendencias: 'id,loja_id,obra_id,ambiente_id,visita_id,tipo,tipo_texto,descricao,aberta_em,resolvida_em,resolucao',
+  fotos: 'id,loja_id,obra_id,ambiente_id,legenda,pendencia_id,etapa_pendencia,autor_id,autor_nome,tirada_em,caminho,caminho_mini,criada_em',
 };
 
 /** Campos que só o banco mantém: o app nunca os envia numa alteração. */

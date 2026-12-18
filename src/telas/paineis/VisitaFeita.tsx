@@ -15,6 +15,7 @@ import { Escolha } from '../../interface/Escolha';
 import { Icone } from '../../interface/Icone';
 import { Interruptor, Marcar, Segmentado } from '../../interface/Escolhas';
 import { useSalvar } from '../salvar';
+import { SeletorFotos } from './SeletorFotos';
 import { CamposAgendamento, mensagemConflito, type ValorAgendamento } from './CamposAgendamento';
 import css from './paineis.module.css';
 
@@ -22,6 +23,8 @@ interface Problema {
   marcado: boolean;
   ambiente_id: Id | null;
   descricao: string;
+  tipo_texto: string;
+  fotos: File[];
 }
 
 export default function VisitaFeita({ visitaId, onFechar }: { visitaId: Id; onFechar: () => void }) {
@@ -56,7 +59,7 @@ export default function VisitaFeita({ visitaId, onFechar }: { visitaId: Id; onFe
     );
   }
 
-  const prob = (codigo: string): Problema => problemas[codigo] ?? { marcado: false, ambiente_id: ambientes.length === 1 ? ambientes[0]!.id : null, descricao: '' };
+  const prob = (codigo: string): Problema => problemas[codigo] ?? { marcado: false, ambiente_id: ambientes.length === 1 ? ambientes[0]!.id : null, descricao: '', tipo_texto: '', fotos: [] };
   const mudarProb = (codigo: string, p: Partial<Problema>) => setProblemas((s) => ({ ...s, [codigo]: { ...prob(codigo), ...p } }));
   const marcados = tipos.filter((t) => prob(t.codigo).marcado);
   const conflito = agendar ? mensagemConflito(proxima, dados.visitas, dados.montadores) : null;
@@ -66,18 +69,27 @@ export default function VisitaFeita({ visitaId, onFechar }: { visitaId: Id; onFe
     if (!encontrou) e.encontrou = 'Responda se encontrou pendências.';
     if (encontrou === 'sim' && marcados.length === 0) e.problemas = 'Marque pelo menos uma pendência.';
     if (encontrou === 'sim' && marcados.some((t) => !prob(t.codigo).ambiente_id)) e.problemas = 'Escolha o ambiente de cada pendência.';
+    if (encontrou === 'sim' && marcados.some((t) => t.codigo.endsWith('.outro') && !prob(t.codigo).tipo_texto.trim())) e.problemas = 'Digite o tipo de cada pendência "Outro".';
     if (agendar && !proxima.data) e.data = 'Escolha a data.';
     if (agendar && !proxima.hora) e.hora = 'Escolha a hora.';
     setErros(e);
     setErro(null);
     if (Object.keys(e).length > 0 || conflito) return;
-    const ok = await salvar(() =>
-      repo.registrarVisitaFeita({
+    const lista = encontrou === 'sim' ? marcados.map((t) => ({ id: crypto.randomUUID(), t })) : [];
+    const ok = await salvar(async () => {
+      await repo.registrarVisitaFeita({
         visitaId,
-        problemas: encontrou === 'sim' ? marcados.map((t) => ({ tipo: t.codigo, ambiente_id: prob(t.codigo).ambiente_id!, descricao: prob(t.codigo).descricao.trim() })) : [],
+        problemas: lista.map(({ id, t }) => ({
+          id, tipo: t.codigo, ambiente_id: prob(t.codigo).ambiente_id!, descricao: prob(t.codigo).descricao.trim(),
+          tipo_texto: t.codigo.endsWith('.outro') ? prob(t.codigo).tipo_texto.trim() : '',
+        })),
         proxima: agendar ? { tipo: proxima.tipo, data: proxima.data!, hora: proxima.hora!, montador_id: proxima.montador_id, observacao: '' } : null,
-      }),
-    );
+      });
+      for (const { id, t } of lista) {
+        const p = prob(t.codigo);
+        if (p.fotos.length) await repo.adicionarFotos(obraId, p.ambiente_id!, '', p.fotos.map((a) => ({ arquivo: a, nome: a.name })), { pendencia_id: id, etapa: 'abertura' });
+      }
+    });
     if (ok) {
       avisar('Visita registrada.');
       onFechar();
@@ -137,7 +149,9 @@ export default function VisitaFeita({ visitaId, onFechar }: { visitaId: Id; onFe
                     {p.marcado && (
                       <div className={css.problemaCampos}>
                         <CampoBotao rotulo="Ambiente" texto={amb?.nome ?? ''} marcador="Escolher ambiente" onAbrir={() => setEscolhendoAmbiente(t.codigo)} />
+                        {t.codigo.endsWith('.outro') && <Campo rotulo="Qual é o tipo?" valor={p.tipo_texto} onMudar={(x) => mudarProb(t.codigo, { tipo_texto: x })} />}
                         <Campo rotulo="Descrição (opcional)" multilinha valor={p.descricao} onMudar={(d) => mudarProb(t.codigo, { descricao: d })} />
+                        <SeletorFotos rotulo="Fotos (opcional)" onMudar={(f) => mudarProb(t.codigo, { fotos: f })} />
                       </div>
                     )}
                   </li>
