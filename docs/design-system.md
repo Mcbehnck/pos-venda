@@ -49,4 +49,4 @@ Espaço `--esp-1..7` (4, 8, 12, 16, 24, 32, 48). Raios: `--raio-1` 6, `--raio-2`
 
 ## 7. Auditoria (etapa 6)
 
-Contraste de texto medido por script em 7 telas nos dois temas: sem falhas após o ajuste do avatar azul no escuro. `src/dominio/contraste.ts` (cor por loja) ficou sem uso na interface.
+Contraste de texto medido por script em 7 telas nos dois temas: sem falhas após o ajuste do avatar azul no escuro.
