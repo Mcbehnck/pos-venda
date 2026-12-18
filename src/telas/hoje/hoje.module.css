@@ -56,8 +56,8 @@
 }
 .lista,
 .cartoes {
-  border-radius: var(--raio-2);
-  background: var(--cor-superficie);
+  border-radius: 0;
+  background: transparent;
   border: 0;
   overflow: hidden;
 }
@@ -137,7 +137,7 @@
   justify-content: center;
   width: var(--toque-min);
   height: var(--toque-min);
-  border-radius: var(--raio-2);
+  border-radius: var(--raio-1);
   color: var(--cor-texto);
 }
 .botaoIcone:hover {
@@ -148,9 +148,11 @@
 }
 .cartao {
   padding: var(--esp-3) var(--esp-4);
-  border-radius: var(--raio-2);
-  background: var(--cor-perigo-fundo);
+  border-radius: 0;
+  border-inline-start: 2px solid var(--cor-perigo);
+  background: transparent;
 }
+.cartao + .cartao { border-top: 1px solid var(--cor-linha); }
 .cartaoLink {
   display: flex;
   flex-direction: column;
@@ -230,7 +232,7 @@
     flex: none;
   }
 }
-/* Painel operacional: superfícies independentes e hierarquia por atividade. */
+/* Superfícies discretas agrupam cada atividade sem cartões dentro de cartões. */
 .cabecalho {
   margin-bottom: var(--esp-5);
   color: var(--cor-texto-2);
@@ -261,7 +263,7 @@
 .numero dt {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--esp-2);
 }
 .numero dt svg { flex-shrink: 0; }
@@ -272,8 +274,8 @@
 .numero[data-alerta] dd { color: var(--cor-perigo-texto); }
 .areaAgenda > section, .areaPendencias > section, .areaFotos > section {
   background: var(--cor-superficie);
-  border: 0;
-  border-radius: var(--raio-cartao);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-1);
   padding: var(--esp-4);
   margin-top: var(--esp-4);
   min-width: 0;
@@ -291,7 +293,13 @@
 .vazio > svg { flex-shrink: 0; }
 .vazio strong { font: var(--tipo-corpo-forte); color: var(--cor-texto); }
 .areaAgenda, .areaPendencias, .areaFotos { min-width: 0; }
-.painel { padding-bottom: var(--esp-5); }
+.painel {
+  --marca-acao: var(--cabecalho-acao);
+  --marca-acao-texto: var(--cabecalho-acao-texto);
+  --marca-texto: var(--cabecalho-destaque);
+  padding-bottom: var(--esp-5);
+}
+.linha > button, .acoesLinha > button, .cartaoAcoes > button { border-radius: var(--raio-1); }
 @media (max-width: 599px) {
   .numero { padding: var(--esp-3); }
   .numero dt { flex: 1; font: var(--tipo-detalhe); }
@@ -301,17 +309,17 @@
   .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); }
 }
 @media (min-width: 900px) {
-  .numero { gap: var(--esp-2); padding: var(--esp-5); }
+  .numero { gap: var(--esp-2); padding: var(--esp-4); }
   .areaAgenda > section, .areaPendencias > section, .areaFotos > section {
-    padding: var(--esp-2) var(--esp-5) var(--esp-4);
+    padding: var(--esp-4);
     margin-top: var(--esp-5);
   }
   .linha { min-height: 56px; }
 }
 
 .numeros { gap: var(--esp-3); border: 0; border-radius: 0; background: transparent; overflow: visible; }
-.numero { border: 0; border-radius: var(--raio-cartao); }
-.numero dt { font-weight: 600; }
+.numero { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-1); }
+.numero dt { font-weight: 400; }
 .numero dd { font-size: 36px; line-height: 1.1; }
 @media (min-width: 900px) {
  .numeros { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -320,7 +328,7 @@
 .areaAgenda, .areaPendencias, .areaFotos { container-type: inline-size; }
 .linhaTextos, .cartaoLink { min-width: 0; }
 .linhaLink { padding-left: var(--esp-2); }
-.lista { border-radius: var(--raio-2); }
+.lista { border-radius: 0; }
 .detalhePendencia { overflow-wrap: anywhere; }
 @container (max-width: 460px) {
   .linha, .cartao { flex-wrap: wrap; padding: var(--esp-2); }
@@ -348,7 +356,7 @@
   justify-content: space-between;
   gap: var(--esp-2);
   padding: var(--esp-2);
-  border-radius: var(--raio-2);
+  border-radius: var(--raio-1);
   overflow-wrap: anywhere;
   text-decoration: none;
 }
@@ -396,24 +404,24 @@
   display: inline-block;
   vertical-align: middle;
   margin-inline-start: var(--esp-2);
-  min-width: 24px;
-  padding: 2px var(--esp-2);
-  border-radius: var(--raio-1);
-  background: var(--cor-superficie-2);
+  padding: 0;
+  background: transparent;
   color: var(--cor-texto-2);
   text-align: center;
   font: var(--tipo-detalhe);
   font-variant-numeric: tabular-nums;
 }
+.painel h2 > span::before { content: '('; }
+.painel h2 > span::after { content: ')'; }
 .areaAgenda :global(#atrasadas) h2 { color: var(--cor-perigo-texto); }
 .areaAgenda :global(#atrasadas) h2 > span {
-  background: var(--cor-perigo-fundo);
+  background: transparent;
   color: var(--cor-perigo-texto);
 }
 .areaPendencias[data-abertas] :global(#pendencias) h2 > span,
 .areaPendencias :global(#sem-agenda):has(ul) h2 > span {
-  background: var(--marca-acao);
-  color: var(--marca-acao-texto);
+  background: transparent;
+  color: var(--cor-texto-2);
 }
 
 .progresso {
