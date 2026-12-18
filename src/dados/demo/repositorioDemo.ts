@@ -259,8 +259,8 @@ export function criarRepositorioDemo(): Repositorio {
         await banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
         for (const p of d.problemas) {
           await banco.pendencias.add({
-            id: novoId(), loja_id: LOJA_ID, obra_id: v.obra_id, ambiente_id: p.ambiente_id, visita_id: v.id, tipo: p.tipo,
-            descricao: p.descricao, tipo_texto: '', resolucao: '', aberta_em: feitaEm, resolvida_em: null,
+            id: p.id ?? novoId(), loja_id: LOJA_ID, obra_id: v.obra_id, ambiente_id: p.ambiente_id, visita_id: v.id, tipo: p.tipo,
+            descricao: p.descricao, tipo_texto: p.tipo_texto ?? '', resolucao: '', aberta_em: feitaEm, resolvida_em: null,
           });
         }
         if (d.proxima) {

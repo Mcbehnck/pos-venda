@@ -388,11 +388,11 @@ export function criarRepositorioSupabase(): Repositorio {
       const nova = d.proxima ? novaVisitaRegistro(v.obra_id, d.proxima) : null;
       if (nova) await validarConflito(nova);
       const feitaEm = agora();
-      const problemas = d.problemas.map((p) => ({ id: novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, descricao: p.descricao }));
+      const problemas = d.problemas.map((p) => ({ id: p.id ?? novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, tipo_texto: p.tipo_texto ?? '', descricao: p.descricao }));
       await gravar(['visitas', 'pendencias'], () => {
         void banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
         void banco.pendencias.bulkAdd(
-          problemas.map((p): Pendencia => ({ ...p, tipo_texto: '', resolucao: '', loja_id: v.loja_id, obra_id: v.obra_id, visita_id: v.id, aberta_em: feitaEm, resolvida_em: null })),
+          problemas.map((p): Pendencia => ({ ...p, resolucao: '', loja_id: v.loja_id, obra_id: v.obra_id, visita_id: v.id, aberta_em: feitaEm, resolvida_em: null })),
         );
         if (nova) void banco.visitas.add(nova);
       }, [{ tipo: 'rpc', nome: 'registrar_visita_feita', args: { visita: v.id, feita_em: feitaEm, problemas, proxima: nova ? visitaParaServidor(nova) : null } }]);
