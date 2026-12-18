@@ -232,7 +232,7 @@
     flex: none;
   }
 }
-/* Hierarquia por títulos e divisórias, mantendo a organização do painel. */
+/* Superfícies discretas agrupam cada atividade sem cartões dentro de cartões. */
 .cabecalho {
   margin-bottom: var(--esp-5);
   color: var(--cor-texto-2);
@@ -263,21 +263,20 @@
 .numero dt {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--esp-2);
 }
 .numero dt svg { flex-shrink: 0; }
 .numero[data-alerta] {
-  background: transparent;
-  border-bottom-color: var(--cor-perigo);
+  background: var(--cor-perigo-fundo);
 }
 .numero[data-alerta] dt { color: var(--cor-perigo-texto); }
 .numero[data-alerta] dd { color: var(--cor-perigo-texto); }
 .areaAgenda > section, .areaPendencias > section, .areaFotos > section {
-  background: transparent;
-  border-top: 1px solid var(--cor-linha);
-  border-radius: 0;
-  padding: var(--esp-3) 0;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-1);
+  padding: var(--esp-4);
   margin-top: var(--esp-4);
   min-width: 0;
 }
@@ -307,19 +306,19 @@
   .numero dt svg { width: 16px; height: 16px; }
   .numeros .numero dd { font-size: 28px; }
   .numeros .numero { gap: var(--esp-1); }
-  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3) 0; }
+  .areaAgenda > section, .areaPendencias > section, .areaFotos > section { padding: var(--esp-3); }
 }
 @media (min-width: 900px) {
-  .numero { gap: var(--esp-2); padding: var(--esp-5); }
+  .numero { gap: var(--esp-2); padding: var(--esp-4); }
   .areaAgenda > section, .areaPendencias > section, .areaFotos > section {
-    padding: var(--esp-2) 0 var(--esp-4);
+    padding: var(--esp-4);
     margin-top: var(--esp-5);
   }
   .linha { min-height: 56px; }
 }
 
 .numeros { gap: var(--esp-3); border: 0; border-radius: 0; background: transparent; overflow: visible; }
-.numero { background: transparent; border: 0; border-bottom: 1px solid var(--cor-linha); border-radius: 0; }
+.numero { background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio-1); }
 .numero dt { font-weight: 400; }
 .numero dd { font-size: 36px; line-height: 1.1; }
 @media (min-width: 900px) {
@@ -412,6 +411,8 @@
   font: var(--tipo-detalhe);
   font-variant-numeric: tabular-nums;
 }
+.painel h2 > span::before { content: '('; }
+.painel h2 > span::after { content: ')'; }
 .areaAgenda :global(#atrasadas) h2 { color: var(--cor-perigo-texto); }
 .areaAgenda :global(#atrasadas) h2 > span {
   background: transparent;

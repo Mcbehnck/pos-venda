@@ -170,11 +170,11 @@ export default function Hoje() {
               </a>
             )}
             {computador ? (
-              <Botao variante="fantasma" compacto icone="feito" aria-label={`Visita feita: ${c?.nome}`} onClick={() => setFeita(v.id)}>
+              <Botao variante="secundario" compacto icone="feito" aria-label={`Visita feita: ${c?.nome}`} onClick={() => setFeita(v.id)}>
                 Feita
               </Botao>
             ) : (
-              <BotaoIcone icone="feito" rotulo={`Visita feita: ${c?.nome}`} variante="fantasma" onClick={() => setFeita(v.id)} />
+              <BotaoIcone icone="feito" rotulo={`Visita feita: ${c?.nome}`} variante="secundario" onClick={() => setFeita(v.id)} />
             )}
           </span>
         )}
@@ -202,7 +202,7 @@ export default function Hoje() {
                     <Botao variante="principal" compacto onClick={() => setFeita(v.id)}>
                       Visita feita
                     </Botao>
-                    <Botao variante="fantasma" compacto onClick={() => setReagendar(v)}>
+                    <Botao variante="secundario" compacto onClick={() => setReagendar(v)}>
                       Reagendar
                     </Botao>
                   </div>
@@ -244,7 +244,7 @@ export default function Hoje() {
                     </span>
                   </span>
                 </Link>
-                <Botao variante="fantasma" compacto onClick={() => resolver(p.id)}>
+                <Botao variante="secundario" compacto onClick={() => resolver(p.id)}>
                   Resolver
                 </Botao>
               </li>
