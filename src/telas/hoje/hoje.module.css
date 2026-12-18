@@ -206,10 +206,21 @@
     display: grid;
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     column-gap: var(--esp-5);
-    align-items: start;
+    align-items: stretch;
   }
   .areaNumeros { grid-column: 1 / -1; }
-  .resumos { min-width: 0; }
+  .areaAgenda, .resumos, .areaPendencias {
+    display: flex;
+    flex-direction: column;
+  }
+  .resumos, .areaPendencias { min-width: 0; }
+  .resumos > .areaPendencias { flex: 1; }
+  .areaPendencias > section:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .areaPendencias > section:last-child > .vazio { flex: 1; }
   /* atrasadas viram linhas, como as de hoje e amanhã, com as ações à direita */
   .cartao {
     display: flex;
