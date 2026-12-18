@@ -11,6 +11,8 @@ export interface ItemFilaFoto {
   obra_id: string;
   ambiente_id: string;
   legenda: string;
+  pendencia_id?: string | null;
+  etapa_pendencia?: 'abertura' | 'resolucao' | null;
   autor_id: string;
   autor_nome: string;
   original: Blob;

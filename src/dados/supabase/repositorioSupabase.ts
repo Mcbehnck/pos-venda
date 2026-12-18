@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { banco } from '../banco';
-import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao, UsuarioDaLoja } from '../repositorio';
+import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, VinculoPendencia, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao, UsuarioDaLoja } from '../repositorio';
 import type { Cliente, Foto, Id, Loja, Montador, Obra, Pendencia, Usuario, Visita } from '../../dominio/tipos';
 import { novoId } from '../../dominio/ids';
 import { validarAmbientes, mensagemErroAmbientes } from '../../dominio/ambientes';
@@ -161,6 +161,7 @@ export function criarRepositorioSupabase(): Repositorio {
       const base = `lojas/${loja}/obras/${item.obra_id}/${item.id}`;
       const foto: Foto = {
         id: item.id, loja_id: loja, obra_id: item.obra_id, ambiente_id: item.ambiente_id, legenda: item.legenda,
+        pendencia_id: item.pendencia_id ?? null, etapa_pendencia: item.etapa_pendencia ?? null,
         autor_id: item.autor_id, autor_nome: item.autor_nome, tirada_em: item.tirada_em ? new Date(item.tirada_em).toISOString() : null,
         caminho: `${base}.jpg`, caminho_mini: `${base}_mini.jpg`, criada_em: agora(),
       };
@@ -406,37 +407,44 @@ export function criarRepositorioSupabase(): Repositorio {
       const nova = d.proxima ? novaVisitaRegistro(v.obra_id, d.proxima) : null;
       if (nova) await validarConflito(nova);
       const feitaEm = agora();
-      const problemas = d.problemas.map((p) => ({ id: novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, descricao: p.descricao }));
+      const problemas = d.problemas.map((p) => ({ id: p.id ?? novoId(), ambiente_id: p.ambiente_id, tipo: p.tipo, tipo_texto: p.tipo_texto ?? '', descricao: p.descricao }));
       await gravar(['visitas', 'pendencias'], () => {
         void banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
         void banco.pendencias.bulkAdd(
-          problemas.map((p): Pendencia => ({ ...p, loja_id: v.loja_id, obra_id: v.obra_id, visita_id: v.id, aberta_em: feitaEm, resolvida_em: null })),
+          problemas.map((p): Pendencia => ({ ...p, resolucao: '', loja_id: v.loja_id, obra_id: v.obra_id, visita_id: v.id, aberta_em: feitaEm, resolvida_em: null })),
         );
         if (nova) void banco.visitas.add(nova);
       }, [{ tipo: 'rpc', nome: 'registrar_visita_feita', args: { visita: v.id, feita_em: feitaEm, problemas, proxima: nova ? visitaParaServidor(nova) : null } }]);
     },
     async novaPendencia(obraId, p: ProblemaRegistrado) {
       const linha: Pendencia = {
-        id: novoId(), loja_id: lojaId(), obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
+        id: p.id ?? novoId(), loja_id: lojaId(), obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
+        tipo_texto: p.tipo_texto ?? '', resolucao: '',
         descricao: p.descricao, aberta_em: agora(), resolvida_em: null,
       };
       await gravar(['pendencias'], () => banco.pendencias.add(linha), [{ tipo: 'inserir', tabela: 'pendencias', linha: linha as unknown as Linha }]);
     },
-    async resolverPendencia(id) {
-      const campos = { resolvida_em: agora() };
+    async resolverPendencia(id, resolucao = '') {
+      const campos = { resolvida_em: agora(), resolucao };
       await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
+    },
+    async alterarPendencia(id, campos) {
+      await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
+    },
+    async excluirPendencia(id) {
+      await gravar(['pendencias'], () => banco.pendencias.delete(id), [{ tipo: 'excluir', tabela: 'pendencias', id }]);
     },
     async reabrirPendencia(id) {
       const campos = { resolvida_em: null };
       await gravar(['pendencias'], () => banco.pendencias.update(id, campos), [{ tipo: 'alterar', tabela: 'pendencias', id, campos }]);
     },
 
-    async adicionarFotos(obraId, ambienteId, legenda, arquivos: FotoParaEnviar[]) {
+    async adicionarFotos(obraId, ambienteId, legenda, arquivos: FotoParaEnviar[], vinculo?: VinculoPendencia) {
       const s = atual!;
       const criada = Date.now();
       await banco.filaFotos.bulkAdd(
         arquivos.map((a, i) => ({
-          id: novoId(), obra_id: obraId, ambiente_id: ambienteId, legenda, autor_id: s.usuario.id,
+          id: novoId(), obra_id: obraId, ambiente_id: ambienteId, legenda, pendencia_id: vinculo?.pendencia_id ?? null, etapa_pendencia: vinculo?.etapa ?? null, autor_id: s.usuario.id,
           autor_nome: s.usuario.nome || s.usuario.email, original: a.arquivo, nome_arquivo: a.nome, comprimida: null,
           miniatura: null, tirada_em: null, estado: 'na_fila' as const, progresso: 0, erro: null,
           criada_em: new Date(criada + i).toISOString(),

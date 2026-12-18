@@ -1,5 +1,5 @@
 import { banco } from '../banco';
-import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao } from '../repositorio';
+import type { DadosNovaObra, DadosVisitaFeita, FotoParaEnviar, VinculoPendencia, NovaVisita, NovoAmbiente, ProblemaRegistrado, Repositorio, Sessao } from '../repositorio';
 import type { Cliente, Foto, Id, Montador, Obra, Visita } from '../../dominio/tipos';
 import { novoId } from '../../dominio/ids';
 import { validarAmbientes, mensagemErroAmbientes } from '../../dominio/ambientes';
@@ -85,6 +85,7 @@ export function criarRepositorioDemo(): Repositorio {
       const caminho = `lojas/${LOJA_ID}/obras/${item.obra_id}/${item.id}.jpg`;
       const foto: Foto = {
         id: item.id, loja_id: LOJA_ID, obra_id: item.obra_id, ambiente_id: item.ambiente_id, legenda: item.legenda,
+        pendencia_id: item.pendencia_id ?? null, etapa_pendencia: item.etapa_pendencia ?? null,
         autor_id: item.autor_id, autor_nome: item.autor_nome, tirada_em: item.tirada_em ? new Date(item.tirada_em).toISOString() : null,
         caminho, caminho_mini: caminho.replace(/\.jpg$/, '_mini.jpg'), criada_em: agora(),
       };
@@ -258,8 +259,8 @@ export function criarRepositorioDemo(): Repositorio {
         await banco.visitas.update(v.id, { feita: true, feita_em: feitaEm });
         for (const p of d.problemas) {
           await banco.pendencias.add({
-            id: novoId(), loja_id: LOJA_ID, obra_id: v.obra_id, ambiente_id: p.ambiente_id, visita_id: v.id, tipo: p.tipo,
-            descricao: p.descricao, aberta_em: feitaEm, resolvida_em: null,
+            id: p.id ?? novoId(), loja_id: LOJA_ID, obra_id: v.obra_id, ambiente_id: p.ambiente_id, visita_id: v.id, tipo: p.tipo,
+            descricao: p.descricao, tipo_texto: p.tipo_texto ?? '', resolucao: '', aberta_em: feitaEm, resolvida_em: null,
           });
         }
         if (d.proxima) {
@@ -272,25 +273,33 @@ export function criarRepositorioDemo(): Repositorio {
     async novaPendencia(obraId, p: ProblemaRegistrado) {
       await esperar();
       await banco.pendencias.add({
-        id: novoId(), loja_id: LOJA_ID, obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
+        id: p.id ?? novoId(), tipo_texto: p.tipo_texto ?? '', resolucao: '', loja_id: LOJA_ID, obra_id: obraId, ambiente_id: p.ambiente_id, visita_id: null, tipo: p.tipo,
         descricao: p.descricao, aberta_em: agora(), resolvida_em: null,
       });
     },
-    async resolverPendencia(id) {
+    async resolverPendencia(id, resolucao = '') {
       await esperar();
-      await banco.pendencias.update(id, { resolvida_em: agora() });
+      await banco.pendencias.update(id, { resolvida_em: agora(), resolucao });
+    },
+    async alterarPendencia(id, c) {
+      await esperar();
+      await banco.pendencias.update(id, c);
+    },
+    async excluirPendencia(id) {
+      await esperar();
+      await banco.pendencias.delete(id);
     },
     async reabrirPendencia(id) {
       await esperar();
       await banco.pendencias.update(id, { resolvida_em: null });
     },
 
-    async adicionarFotos(obraId, ambienteId, legenda, arquivos: FotoParaEnviar[]) {
+    async adicionarFotos(obraId, ambienteId, legenda, arquivos: FotoParaEnviar[], vinculo?: VinculoPendencia) {
       const s = await sessao();
       const criada = Date.now();
       await banco.filaFotos.bulkAdd(
         arquivos.map((a, i) => ({
-          id: novoId(), obra_id: obraId, ambiente_id: ambienteId, legenda, autor_id: s.usuario.id,
+          id: novoId(), obra_id: obraId, ambiente_id: ambienteId, legenda, pendencia_id: vinculo?.pendencia_id ?? null, etapa_pendencia: vinculo?.etapa ?? null, autor_id: s.usuario.id,
           autor_nome: s.usuario.nome || s.usuario.email, original: a.arquivo, nome_arquivo: a.nome, comprimida: null,
           miniatura: null, tirada_em: null, estado: 'na_fila' as const, progresso: 0, erro: null,
           criada_em: new Date(criada + i).toISOString(),

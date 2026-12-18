@@ -29,6 +29,7 @@ import css from './obra.module.css';
 import cssForm from '../formulario.module.css';
 import Visualizador from './Visualizador';
 import NovaPendencia from '../paineis/NovaPendencia';
+import ResolverPendencia from '../paineis/ResolverPendencia';
 import EditarAmbientes from '../paineis/EditarAmbientes';
 import EnviarFotos from '../paineis/EnviarFotos';
 
@@ -253,10 +254,30 @@ export function SecaoVisitas({ obraId, abrir }: { obraId: Id; abrir: (a: Abrir) 
 
 /* ---------- Pendências ---------- */
 
+function FotosDaPendencia({ fotos, rotulo, onAbrir }: { fotos: Foto[]; rotulo: string; onAbrir: (f: Foto[], i: number) => void }) {
+  if (fotos.length === 0) return null;
+  return (
+    <ul className={css.fotosPendencia} aria-label={rotulo}>
+      {fotos.map((f, i) => (
+        <li key={f.id}>
+          <button type="button" onClick={() => onAbrir(fotos, i)} aria-label={`${rotulo}: abrir foto ${i + 1}`}>
+            <Miniatura foto={f} alt="" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function SecaoPendencias({ obraId }: { obraId: Id }) {
   const dados = useDadosLoja()!;
   const avisar = useAvisos();
   const [nova, setNova] = useState(false);
+  const [resolvendo, setResolvendo] = useState<Id | null>(null);
+  const [editando, setEditando] = useState<Id | null>(null);
+  const [excluindo, setExcluindo] = useState<Id | null>(null);
+  const [visor, setVisor] = useState<{ fotos: Foto[]; indice: number } | null>(null);
+  const fotosDaObra = dados.fotosDaObra.get(obraId) ?? [];
   const visitas = dados.visitasDaObra.get(obraId) ?? [];
   const entregaEm = entregaTecnicaFeitaEm(visitas);
   const lista = [...(dados.pendenciasDaObra.get(obraId) ?? [])].sort(
@@ -265,8 +286,7 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
   async function alternar(id: Id, aberta: boolean) {
     try {
       if (aberta) {
-        await repo.resolverPendencia(id);
-        avisar('Pendência resolvida.', { desfazer: () => void repo.reabrirPendencia(id) });
+        setResolvendo(id);
       } else {
         await repo.reabrirPendencia(id);
         avisar('Pendência reaberta.');
@@ -292,16 +312,25 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
               <li key={p.id} className={css.item} data-resolvida={!aberta || undefined}>
                 <div className={css.itemTextos}>
                   <p className={css.itemSobre}>{NOME_CATEGORIA[categoria(p, entregaEm)]}</p>
-                  <p className={css.itemTitulo}>{nomeDoTipo(p.tipo)}</p>
+                  <p className={css.itemTitulo}>{p.tipo_texto || nomeDoTipo(p.tipo)}</p>
                   <p className={css.itemDetalhe}>
                     {dados.ambiente.get(p.ambiente_id)?.nome} · Aberta em {formatarData(dataDoCarimbo(p.aberta_em))}
                     {!aberta && p.resolvida_em && ` · Resolvida em ${formatarData(dataDoCarimbo(p.resolvida_em))}`}
                   </p>
                   {p.descricao && <p className={css.itemDescricao}>{p.descricao}</p>}
+                  <FotosDaPendencia fotos={fotosDaObra.filter((f) => f.pendencia_id === p.id && f.etapa_pendencia === 'abertura')} rotulo="Fotos do problema" onAbrir={(fs, i) => setVisor({ fotos: fs, indice: i })} />
+                  {!aberta && p.resolucao && <p className={css.itemDescricao}>Resolução: {p.resolucao}</p>}
+                  <FotosDaPendencia fotos={fotosDaObra.filter((f) => f.pendencia_id === p.id && f.etapa_pendencia === 'resolucao')} rotulo="Fotos da resolução" onAbrir={(fs, i) => setVisor({ fotos: fs, indice: i })} />
                 </div>
                 <div className={css.itemAcoes}>
                   <Botao variante="secundario" compacto onClick={() => alternar(p.id, aberta)}>
                     {aberta ? 'Resolver' : 'Reabrir'}
+                  </Botao>
+                  <Botao variante="secundario" compacto onClick={() => setEditando(p.id)}>
+                    Editar
+                  </Botao>
+                  <Botao variante="secundario" compacto onClick={() => setExcluindo(p.id)}>
+                    Excluir
                   </Botao>
                 </div>
               </li>
@@ -310,6 +339,24 @@ export function SecaoPendencias({ obraId }: { obraId: Id }) {
         </ul>
       )}
       {nova && <NovaPendencia obraId={obraId} onFechar={() => setNova(false)} />}
+      {editando && lista.find((p) => p.id === editando) && <NovaPendencia obraId={obraId} pendencia={lista.find((p) => p.id === editando)} onFechar={() => setEditando(null)} />}
+      {excluindo && (
+        <Confirmacao
+          titulo="Excluir esta pendência?"
+          confirmar="Excluir pendência"
+          perigo
+          onFechar={() => setExcluindo(null)}
+          onConfirmar={async () => {
+            for (const f of fotosDaObra.filter((x) => x.pendencia_id === excluindo)) await repo.excluirFoto(f.id);
+            await repo.excluirPendencia(excluindo);
+            avisar('Pendência excluída.');
+          }}
+        >
+          <p>As fotos ligadas a ela também serão excluídas. Não dá para desfazer.</p>
+        </Confirmacao>
+      )}
+      {resolvendo && <ResolverPendencia pendenciaId={resolvendo} onFechar={() => setResolvendo(null)} />}
+      {visor && <Visualizador fotos={visor.fotos} inicial={visor.indice} onFechar={() => setVisor(null)} />}
     </>
   );
 }
