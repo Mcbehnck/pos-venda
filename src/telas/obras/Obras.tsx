@@ -1,7 +1,7 @@
 import { ResumoStatus } from '../../interface/ResumoStatus';
 import { useComputador } from '../../app/tela';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { aplicarFiltros, FILTROS_PADRAO, NOME_ORDEM, NOME_PROXIMA, quantidadeFiltrosAtivos, resumoPorStatus, SEM_MONTADOR, type Filtros, type ResumoObra } from '../../dominio/filtros';
 import { NOME_STATUS, type Status } from '../../dominio/status';
 import { formatarDataHoraRelativa, formatarDataRelativa } from '../../dominio/datas';
@@ -9,7 +9,6 @@ import { iniciais } from '../../dominio/texto';
 import { useDadosLoja, type DadosLoja } from '../../dados/consultas/dadosLoja';
 import { gravarPreferencia, lerPreferencia } from '../../dados/preferencias';
 import { useHoje } from '../../app/hoje';
-import { Campo } from '../../interface/Campo';
 import { Botao } from '../../interface/Botao';
 import { Icone } from '../../interface/Icone';
 import { IconeStatus } from '../../interface/Status';
@@ -103,7 +102,6 @@ export default function Obras() {
   const { id } = useParams();
   const dados = useDadosLoja();
   const hoje = useHoje();
-  const navigate = useNavigate();
   const [busca, setBusca] = useState('');
   const [filtros, setFiltrosEstado] = useState<Filtros>(() => ({ ...FILTROS_PADRAO, ...lerPreferencia<Partial<Filtros>>('filtros-obras', {}) }));
   const [painel, setPainel] = useState(false);
@@ -138,21 +136,10 @@ export default function Obras() {
       ]
     : [];
 
-  const botaoFiltros = (
-    <Botao compacto={!computador} variante="secundario" icone="filtro" onClick={() => setPainel(true)}>
-      {ativos > 0 ? `Filtros · ${ativos}` : 'Filtros'}
-    </Botao>
-  );
-
   const conteudoLista = (
     <>
-      <div className={css.ferramentas}>
-        <Campo rotulo="Buscar obras" rotuloOculto icone="buscar" type="search" placeholder="Cliente, endereço ou montador" valor={busca} onMudar={setBusca} />
-        {computador && botaoFiltros}
-      </div>
       {contagem && <ResumoStatus contagem={contagem} />}
       <div className={css.filtrosLinha}>
-        {!computador && botaoFiltros}
         <p aria-live="polite">
           {dados ? `${lista.length} ${lista.length === 1 ? 'obra' : 'obras'}` : ''}
         </p>
@@ -200,14 +187,14 @@ export default function Obras() {
     </>
   );
 
-  const novaObra = computador ? undefined : (
-    <Botao variante="principal" compacto icone="mais" onClick={() => navigate('/obras/nova')}>
-      Nova obra
-    </Botao>
-  );
-
   return (
-    <Pagina titulo="Obras" acoes={novaObra} largura="ampla">
+    <Pagina
+      titulo="Obras"
+      largura="ampla"
+      buscaLocal={{ valor: busca, onMudar: setBusca, placeholder: 'Buscar obras', rotulo: 'Buscar obras' }}
+      filtrar={{ rotulo: ativos > 0 ? `Filtros, ${ativos} ativos` : 'Filtrar', onClick: () => setPainel(true), ativo: ativos > 0 }}
+      adicionar={{ rotulo: 'Nova obra', para: '/obras/nova' }}
+    >
       {conteudoLista}
     </Pagina>
   );

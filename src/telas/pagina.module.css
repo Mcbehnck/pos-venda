@@ -47,6 +47,11 @@
   text-align: left;
 }
 .busca:hover { background: var(--cor-controle); }
+.busca[data-campo] { cursor: text; color: var(--cor-texto-2); }
+.busca[data-campo]:hover { background: var(--cor-superficie); }
+.busca[data-campo]:focus-within { border-color: var(--marca-acao); }
+.busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--cor-texto); font: inherit; }
+.busca input:focus-visible { outline: 0; }
 .busca span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .busca svg { flex: none; }
 .acoes { display: flex; align-items: center; gap: var(--esp-2); margin-left: auto; }

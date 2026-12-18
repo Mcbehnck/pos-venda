@@ -15,6 +15,8 @@ interface Props {
   voltar?: string | (() => void);
   acoes?: ReactNode;
   /** barra de ações: [Filtrar] só ícone, só onde precisa */
+  /** pesquisa da própria página (filtra a lista); sem isso, abre a busca global */
+  buscaLocal?: { valor: string; onMudar: (v: string) => void; placeholder: string; rotulo: string };
   filtrar?: { rotulo: string; onClick: () => void; ativo?: boolean };
   /** barra de ações: [Adicionar] só ícone; `para` navega, `onClick` abre painel */
   adicionar?: { rotulo: string; para?: string; onClick?: () => void };
@@ -25,7 +27,7 @@ interface Props {
 }
 
 /** Página dentro da moldura: topo com título e Buscar (celular), título grande (computador). Foco no título ao trocar de tela. */
-export function Pagina({ titulo, selo, abertura, voltar, acoes, filtrar, adicionar, children, largura = 'normal', semBusca }: Props) {
+export function Pagina({ titulo, selo, abertura, voltar, acoes, buscaLocal, filtrar, adicionar, children, largura = 'normal', semBusca }: Props) {
   const navigate = useNavigate();
   const { abrirBusca } = useAcoes();
   const h1 = useRef<HTMLHeadingElement>(null);
@@ -39,6 +41,8 @@ export function Pagina({ titulo, selo, abertura, voltar, acoes, filtrar, adicion
   }, [titulo]);
   const aoVoltar = typeof voltar === 'string' ? () => navigate(voltar) : voltar;
 
+  const temBarra = !semBusca || !!buscaLocal || !!filtrar || !!adicionar;
+
   return (
     <div className={css.pagina} data-largura={largura}>
       <header className={css.topo} data-abertura={abertura ? true : undefined} data-titulo={abertura || aoVoltar || selo ? 'visivel' : undefined}>
@@ -50,10 +54,17 @@ export function Pagina({ titulo, selo, abertura, voltar, acoes, filtrar, adicion
           {abertura && <p className={css.data}>{abertura.data}</p>}
           {selo}
         </div>
+        {!temBarra && acoes && <div className={css.acoes}>{acoes}</div>}
       </header>
-      {(!semBusca || filtrar || adicionar || acoes) && (
+      {temBarra && (
         <div className={css.barra}>
-          {!semBusca && (
+          {buscaLocal && (
+            <label className={css.busca} data-campo>
+              <Icone nome="buscar" tamanho={20} />
+              <input type="search" value={buscaLocal.valor} onChange={(e) => buscaLocal.onMudar(e.target.value)} placeholder={buscaLocal.placeholder} aria-label={buscaLocal.rotulo} />
+            </label>
+          )}
+          {!semBusca && !buscaLocal && (
             <button type="button" className={css.busca} onClick={abrirBusca} title="Buscar (Ctrl K)">
               <Icone nome="buscar" tamanho={20} />
               <span>Buscar obra, cliente ou montador</span>

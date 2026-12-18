@@ -62,7 +62,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
 
   if (!dados) {
     return (
-      <Pagina titulo="Obra" voltar="/obras">
+      <Pagina titulo="Obra" voltar="/obras" semBusca>
         <Esqueleto linhas={4} altura={96} />
       </Pagina>
     );
@@ -182,6 +182,7 @@ export default function Obra({ id, embutida }: { id: Id; embutida?: boolean }) {
   return (
     <Pagina
       titulo={cliente?.nome ?? 'Obra'}
+      semBusca
       selo={computador && identificacaoStatus}
       voltar={embutida ? undefined : '/obras'}
       largura={embutida ? 'coluna' : 'larga'}

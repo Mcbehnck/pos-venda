@@ -95,5 +95,5 @@
 }
 
 
-.botao { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.botao { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
 .botao > svg { flex-shrink: 0; }
