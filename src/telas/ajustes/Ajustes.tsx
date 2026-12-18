@@ -6,6 +6,7 @@ import { useAvisos } from '../../app/avisos';
 import { useComputador } from '../../app/tela';
 import { useContagensGerais } from '../../dados/consultas/dadosLoja';
 import { SeletorTema } from '../../interface/SeletorTema';
+import { SeletorFonte } from '../../interface/SeletorFonte';
 import { Icone, type NomeIcone } from '../../interface/Icone';
 import { Botao } from '../../interface/Botao';
 import { Confirmacao } from '../../interface/Confirmacao';
@@ -46,6 +47,12 @@ export default function Ajustes() {
 
   const dados = (
     <>
+      {demo && (
+        <Secao titulo="Teste de fontes">
+          <p className={css.nota}>Alterne temporariamente entre opções para comparar a leitura.</p>
+          <SeletorFonte />
+        </Secao>
+      )}
       {demo && (
         <Secao titulo="Modo de demonstração">
           <p className={css.nota}>Os dados ficam só neste aparelho.</p>

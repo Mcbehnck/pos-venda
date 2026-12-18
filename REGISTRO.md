@@ -2,6 +2,7 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Criado seletor temporário de fontes em Ajustes para comparar Esquadro/Atkinson, Inter, Source Sans 3 e IBM Plex Sans. Alternativas usam fontes do sistema quando disponíveis. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Caixas de Pendências abertas e Obras sem agendamento voltaram a ter altura natural, removendo o espaço vazio criado pelo alinhamento vertical. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Removida a caixa cinza das obras sem agendamento; miniatura, nome do cliente e status foram preservados. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Cada obra sem agendamento recebeu uma caixa cinza própria na aba Hoje, com estado de hover preservado. Testes e typecheck passaram. Push não realizado.
