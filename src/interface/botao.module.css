@@ -48,7 +48,7 @@
 }
 .botao[aria-disabled]:not([aria-busy]),
 .icone[aria-disabled] {
-  opacity: 0.4;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 .botao[aria-busy] {

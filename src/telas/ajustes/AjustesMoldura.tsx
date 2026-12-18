@@ -37,7 +37,7 @@ export default function AjustesMoldura() {
           <div>
             <p className={css.menuGrupo}>Geral</p>
             <ul>
-              <ItemMenu para="/ajustes" icone="ajustes" nome="Dados de demonstração" />
+              <ItemMenu para="/ajustes" icone="ajustes" nome="Demonstração" />
             </ul>
           </div>
         )}
