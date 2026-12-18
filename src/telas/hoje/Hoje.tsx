@@ -69,7 +69,7 @@ export default function Hoje() {
   const nome = usuario.nome?.trim().split(/\s+/)[0];
   const abertura = computador ? {
     data: nomeDoDia(hoje) + ', ' + deData(hoje).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }),
-    saudacao: nome ? saudacao + ', ' + nome + '!' : saudacao,
+    saudacao: nome ? saudacao + ', ' + nome : saudacao,
   } : undefined;
   const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(deData(hoje));
   if (!dados) {
