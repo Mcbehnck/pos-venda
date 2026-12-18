@@ -88,6 +88,9 @@
 [data-tema='claro'] {
   color-scheme: light;
   --cor-fundo: #f3f3f5;
+  --cabecalho-acao: #466582;
+  --cabecalho-acao-texto: #ffffff;
+  --cabecalho-destaque: #466582;
   --cor-superficie: #ffffff;
   --cor-superficie-2: #e9e9ed;
   --cor-controle: var(--cor-superficie-2);
@@ -118,6 +121,9 @@
 [data-tema='escuro'] {
   color-scheme: dark;
   --cor-fundo: #121212;
+  --cabecalho-acao: #8da9c4;
+  --cabecalho-acao-texto: #17212b;
+  --cabecalho-destaque: #8da9c4;
   --cor-superficie: #1c1c1e;
   --cor-superficie-2: #28282a;
   --cor-controle: var(--cor-superficie-2);

@@ -2,6 +2,8 @@
 
 ## Estado atual
 
+- 2026-12-18 · Codex · `codex/cabecalho-sobrio` (base `minhas-alteracoes`) — Primeira aplicação da direção aprovada: cabeçalho do computador com azul sóbrio nos dois temas, navegação com sublinhado fino, busca e Fotos sem fundo permanente, controles e menu de conta com raio de 8 px. Organização de Hoje e conteúdo das abas preservados. 73 testes, typecheck e build de demonstração passaram; contraste calculado de Nova obra: 6,10:1 claro e 6,68:1 escuro. Revisão estática com terminal, sem skills específicas do CLAUDE disponíveis; sem novas capturas, Lighthouse ou auditoria WCAG completa (navegador integrado sem acesso local e Chrome não autorizado nesta sessão). Próximo passo: conferir visualmente o cabeçalho antes de avançar para Obras. PR destinado a `minhas-alteracoes`, sem merge automático.
+
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigida a saudação para usar `!` somente depois do nome, como em “Bom dia, Mateus!”. Validações ainda não executadas. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Corrigida a posição do `!` para aparecer depois do nome na saudação da aba Hoje. Testes e typecheck passaram. Push não realizado.
 - 2026-12-18 · Codex · Em andamento na branch `minhas-alteracoes` — Adicionado `!` ao fim da saudação da aba Hoje. Validações ainda não executadas. Push não realizado.

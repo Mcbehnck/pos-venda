@@ -117,9 +117,10 @@
     gap: var(--esp-4);
     padding-inline: var(--esp-5);
     background: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-linha);
     font: var(--tipo-apoio);
   }
-  .lateralLogo { flex: none; }
+  .lateralLogo { flex: none; --azul-topus: var(--cabecalho-destaque); }
   .lateralLista, .atalhos, .lateralItem, .buscarLateral, .novaObra, .fotos, .avatar, .perfil a, .aparencia {
     display: flex;
     align-items: center;
@@ -130,11 +131,11 @@
     min-height: var(--toque-min);
     padding-inline: var(--esp-3);
     border: 0;
-    border-radius: var(--raio-2);
+    border-radius: var(--raio-1);
     text-decoration: none;
     white-space: nowrap;
     color: var(--cor-texto);
-    font-weight: 600;
+    font-weight: 400;
   }
   .lateralItem {
     position: relative;
@@ -143,31 +144,32 @@
     border-radius: 0;
   }
   .lateralItem:is(:hover, [aria-current]) { color: var(--cor-texto); }
-  .lateralItem[aria-current] svg { color: var(--azul-topus); }
+  .lateralItem[aria-current] { font-weight: 600; }
   .lateralItem[aria-current]::after {
     content: '';
     position: absolute;
     inset: auto var(--esp-3) 0;
-    height: 3px;
-    border-radius: var(--raio-pilula);
-    background: var(--azul-topus);
+    height: 2px;
+    background: var(--cabecalho-destaque);
   }
   .lateralItem:focus-visible { outline-offset: -3px; }
   .buscarLateral {
     flex: 1 1 390px;
     min-width: 44px;
     max-width: 390px;
-    background: var(--cor-fundo);
+    background: transparent;
     color: var(--cor-texto-2);
     font-weight: 400;
   }
   .buscarLateral svg { flex: none; }
   .buscarLateral span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-  .buscarLateral kbd { font: var(--tipo-detalhe); padding: 2px 6px; background: var(--cor-superficie); border-radius: var(--raio-1); }
+  .buscarLateral kbd { font: var(--tipo-apoio-menor); padding: 2px 6px; }
   .atalhos { margin-left: auto; }
-  .novaObra { background: var(--marca-acao); color: var(--marca-acao-texto); }
-  .fotos { position: relative; background: var(--cor-controle); }
-  .fotos:is(:hover, [aria-current]), .buscarLateral:hover { background: var(--cor-controle-hover); }
+  .novaObra { background: var(--cabecalho-acao); color: var(--cabecalho-acao-texto); font-weight: 600; }
+  .novaObra:hover { background: color-mix(in srgb, var(--cabecalho-acao) 90%, var(--cor-texto)); }
+  .fotos { position: relative; background: transparent; color: var(--cor-texto-2); }
+  .fotos[aria-current] { color: var(--cor-texto); text-decoration: underline; text-underline-offset: 6px; }
+  .fotos:hover, .buscarLateral:hover { background: var(--cor-fundo); color: var(--cor-texto); }
   .avatar { padding: 0; width: var(--toque-min); background: transparent; justify-content: center; border-radius: 50%; }
   .perfil {
     position: fixed;
@@ -177,9 +179,9 @@
     max-height: calc(100dvh - 84px);
     overflow: auto;
     overflow-wrap: anywhere;
-    border: 0;
+    border: 1px solid var(--cor-linha);
     padding: var(--esp-4);
-    border-radius: var(--raio-cartao);
+    border-radius: var(--raio-1);
     box-shadow: var(--sombra-1);
     background: var(--cor-superficie);
     color: var(--cor-texto);
