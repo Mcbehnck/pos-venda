@@ -37,6 +37,8 @@ export function useSair() {
 
 export default function Ajustes() {
   const sair = useSair();
+  const { sessao } = useSessao();
+  const mostrarUsuarios = !!sessao?.usuario.responsavel && !!repo.usuariosDaLoja;
   const avisar = useAvisos();
   const computador = useComputador();
   const contagens = useContagensGerais();
@@ -81,6 +83,7 @@ export default function Ajustes() {
             <ul className={css.lista}>
               <Item para="/ajustes/clientes" icone="obras" nome="Clientes" contagem={contagens?.clientes} />
               <Item para="/ajustes/montadores" icone="montador" nome="Montadores" contagem={contagens?.montadores} />
+              {mostrarUsuarios && <Item para="/ajustes/usuarios" icone="montador" nome="Usuários" />}
             </ul>
           </Secao>
           <Secao titulo="Você">

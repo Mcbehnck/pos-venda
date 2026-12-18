@@ -35,6 +35,8 @@ export interface Usuario {
   email: string;
   ativo: boolean;
   cor_avatar: number;
+  /** Responsável da loja: libera e desativa acessos. */
+  responsavel?: boolean;
 }
 
 export interface Cliente extends Endereco {
